@@ -1,271 +1,64 @@
-# Making Your SD.Next Faster with MIOpen Tuning
-
-If you're running SD.Next on an AMD GPU, this guide helps you improve generation speed. It also explains what MIOpen does, so tuning is easier to understand.
-
----
+# AMD MIOpen in SD.Next
 
 ## What is MIOpen?
 
-MIOpen is AMD's open-source deep-learning primitive library, similar in role to NVIDIA cuDNN. It provides optimized implementations of operations such as convolutions, pooling, normalization, and activations.
-
-When SD.Next generates an image, it doesn't talk to your GPU directly. The request travels through several layers:
-
-```text
-┌─────────────────────────────────┐
-│   SD.Next                       │  ← User Interface
-└────────────┬────────────────────┘
-             │
-┌────────────▼────────────────────┐
-│   PyTorch (with ROCm backend)   │  ← Deep Learning Framework
-└────────────┬────────────────────┘
-             │
-┌────────────▼────────────────────┐
-│   MIOpen Library                │  ← Optimized GPU Kernels
-└────────────┬────────────────────┘
-             │
-┌────────────▼────────────────────┐
-│   AMD GPU (7900 XTX, 9070 XT…)  │  ← Hardware
-└─────────────────────────────────┘
-```
-
-MIOpen sits between PyTorch and your GPU. Every time a convolution runs in the U-Net or VAE, MIOpen is the one deciding *how* to execute it.
-
----
-
-## How MIOpen Selects an Algorithm
-
-For any given operation, MIOpen has multiple **solvers** (algorithm implementations) that can produce the same result, but at very different speeds. For example, a single 3×3 convolution might be handled by:
-
-- **Winograd** — fast for small kernels, low memory usage
-- **Implicit GEMM** — very fast on modern AMD GPUs using matrix cores
-- **Direct GEMM** — general purpose, moderate speed
-- **Naive Direct** — always works, extremely slow (100× slower in some cases)
-
-The "right" choice depends on your specific GPU, the tensor dimensions, and the data type. MIOpen's job is to pick the fastest one.
-
-### The Solver Selection Flow
-
-```text
-                 You generate an image
-                          │
-                          ▼
-         ┌────────────────────────────────┐
-         │  MIOpen receives GPU operation  │
-         │  (e.g. U-Net convolution)       │
-         └────────────────┬───────────────┘
-                          │
-                          ▼
-         ┌────────────────────────────────┐
-         │    Check local tuning cache    │
-         │    (~/.miopen/ or AppData)     │
-         └──────────┬─────────────────────┘
-                    │
-         ┌──────────┴──────────┐
-         │                     │
-     FOUND ✓               NOT FOUND ✗
-   (warm run)              (cold run)
-         │                     │
-         ▼                     ▼
-┌─────────────────┐   ┌────────────────────────────┐
-│  Load optimal   │   │  Benchmark all solvers:    │
-│  algorithm from │   │                            │
-│  cache instantly│   │  Winograd:      0.12 ms ✓  │
-└────────┬────────┘   │  Implicit GEMM: 0.15 ms    │
-         │            │  Direct GEMM:   2.15 ms    │
-         │            │  Naive Direct: 156.30 ms   │
-         │            │                            │
-         │            │  → Save winner to cache    │
-         │            └────────────────┬───────────┘
-         │                             │
-         └─────────────┬───────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │  Execute optimal GPU kernel │
-         └─────────────────────────────┘
-```
-
-**This is why the first run is slow.** MIOpen benchmarks every solver for each unique convolution shape. A single generation can touch hundreds of shapes across the text encoder, U-Net, and VAE. Each benchmark is short, but together they add up.
-
-Once the cache is built, every subsequent run skips benchmarking entirely and jumps straight to the winner.
-
----
-
-## What to Expect: Before and After
-
-### First Run (Cold Start — Slow)
+In brief, MIOpen is AMD's equivalent to Nvidia cuDNN, The NVIDIA CUDA Deep Neural Network library. Instead of requiring developers to write low-level C++ code to execute complex neural network operations directly on the GPU hardware, cuDNN & MIOpen provide optimized implementations of common machine learning neural network routines, which are solutions for common calculations, such as Matrix Multiplication.  
+In SD.Next the use of MIOpen is limited. Used mostly on VAE Decode and operation pass-through,  
+Pass-through for operations that carry & preserve data between image and video inference stages, including resizers, detailers, LoRa's etc.  
+So MIOpen in this case can be seen as a carrier method for these data.  
 
-- Your first generation will be **much slower than usual** — potentially several minutes
-- The GPU will be active but no image progress is visible yet
-- SD.Next may appear "stuck"
-- Console messages like `Find Start`, `Evaluating Solver`, or `compiling kernels` are normal
-
-**This only happens once per unique operation shape.** A "shape" is defined by the combination of:
-- The model (SD 1.5, SDXL, Flux, etc.)
-- The image resolution (512×512 and 768×768 each need their own tuning)
-- The batch size
+> [!NOTE]
+> SD.Next has it's own method for configuring MIOpen already bundled into the program, see the ROCm Advanced Configuration Script details below.  
 
-### After First Run (Warm Cache — Fast)
+By default on Linux and Windows MIOpen is enabled. SD.Next does not rely on MIOpen and it can be disabled.  
+Whether MIOpen accelerates these processes or not depends on how MIOpen is set and the type of processes in question.  
+It is up to the user to decide whether their operation benefits from MIOpen's solutions, research shows that most of the time, when correctly used, AMD users benefit from MIOpen's features, extracting a non-negligable performance improvement.  
 
-- Image generation is noticeably faster
-- Performance is consistent
-- The cache is reused automatically on every subsequent launch — you don't need to redo it
+## How to enable or disable AMD MIOpen
 
----
+In order to enable or disable MIOpen, Edit the radio buttons for `cuDNN Enabled` found under `Compute Settings` in the SD.Next UI.  
+By `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommended, setting it to `false` will disable MIOpen.  
 
-## How to Enable Tuning
+![How to Enable / Disable MIOpen](https://github.com/user-attachments/assets/f798dd2f-455c-449e-bc50-9ab6e45ec19b)
 
-Set these two environment variables before launching SD.Next:
+## ROCm Advanced Configuration Script
 
-### MIOPEN_FIND_MODE
+How to configure MIOpen for best performance.  
+The ROCm Advanced Configuration Script is found under `Extras` on the left pane of the SD.Next modern ui.  
 
-Controls *how* MIOpen searches for the best solver:
+![How to Configure MIOpen](https://github.com/user-attachments/assets/b864f95f-8250-414f-a6fe-8a9861c5feee)
 
-| Value | Mode   | Behavior                                                                                            |
-| ----- | ------ | --------------------------------------------------------------------------------------------------- |
-| `2`   | Fast   | Uses heuristics — guesses a good solver without testing. Fast startup, suboptimal performance.      |
-| `3`   | Hybrid | Checks the cache first; if not found, benchmarks all solvers and saves the winner. **Recommended.** |
+### SD.Next Integrated MIOpen logging
 
-### MIOPEN_FIND_ENFORCE
+SD.Next has an integrated MIOpen logging method to take the large amount of console spam MIOpen generates and make it usable in the SD.Next console.  
+In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.  
+When logging is enabled it is possible to see the difference in performance / latency between the operations done by `Fast Mode` and `Normal Mode`.  
 
-Controls *when* MIOpen is allowed to update the cache:
+### MIOpen Fast and Normal modes
 
-| Value | Behavior                                                                 |
-| ----- | ------------------------------------------------------------------------ |
-| `1`   | Never update the cache (read-only)                                       |
-| `3`   | Update the cache when new results are found. **Recommended for tuning.** |
+By default MIOpen is set to `Fast Mode` where no benchmarking of your GPU hardware is done. This method is easiest for novice users, as such MIOpen will remain silent performing its tasks, this is recommended for most operations.  
+"Fast Mode" is represented by 2 drop-down boxes `MIOpen Find Mode` set to `2 - FAST` and `MIOpen Find Enforce` set to `1 - NONE` as seen in the screenshot above.  
 
-### Commands
+> [!TIP]
+> It may be beneficial to the user to enable `Normal Mode` where MIOpen will benchmark operations and store best performance solutions to a database in the users `.miopen` folder.
+>
+> In order to set `Normal Mode` set `MIOpen Find Mode` = `1 - NORMAL` and set `MIOpen Find Enforce` to `2 - DB_UPDATE` hit the `Apply` button above and restart SD.Next for the settings to take effect.  
 
-**Linux (temporary, current session only):**
+However `Normal Mode` will have an initial cache warm-up phase per operation which will take longer at first than just leaving things on `Fast Mode`.  
+After the initial cache warm-up and DB update MIOpen will read saved solutions from the database and utilize the performance improvement but only on subsequent runs of the exact same operation.  
+Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up phase because of the difference in the operation.  
+On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution based on the shape of the operation.  
 
-```bash
-export MIOPEN_FIND_MODE=3
-export MIOPEN_FIND_ENFORCE=3
-```
+### MIOpen System & Tensile Library path
 
-**Linux (persistent, add to `~/.bashrc` or `~/.profile`):**
+These two fields are intentionally left blank in the current implementation and are meant for advanced users. Normal users should not need these, they have been included for users who have datacenter hardware and can leverage the more advanced MIOpen solvers.  
 
-```bash
-echo 'export MIOPEN_FIND_MODE=3' >> ~/.bashrc
-echo 'export MIOPEN_FIND_ENFORCE=3' >> ~/.bashrc
-source ~/.bashrc
-```
+### MIOpen Hybrid Search & GEMM-backend settings
 
-**Windows — Command Prompt (temporary):**
+`MIOpen Find Mode` and `MIOpen Find Enforce` have other available modes but these are suited to datacenter grade AMD hardware and should not be used on consumer grade RDNA graphics cards.  
+There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS though it must be noted that hipBLASlt implementation for RDNA cards is still in development and may have bugs and unforseen issues if used on RDNA 3 or 4 cards, hipBLASlt is not enabled for RDNA 2 cards and should not be used.  
+Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS, these both are used by MIOpen in the background as solution parsers.  
 
-```cmd
-set MIOPEN_FIND_MODE=3
-set MIOPEN_FIND_ENFORCE=3
-```
+### MIOpen Workspace size  
 
-**Windows — PowerShell (temporary):**
-
-```powershell
-$env:MIOPEN_FIND_MODE = "3"
-$env:MIOPEN_FIND_ENFORCE = "3"
-```
-
-**Windows — Permanent (System Environment Variables):**
-
-1. Open **Start** → search **"Edit the system environment variables"**
-2. Click **Environment Variables**
-3. Under **User variables**, click **New**
-4. Add `MIOPEN_FIND_MODE` = `3`, then repeat for `MIOPEN_FIND_ENFORCE` = `3`
-
-**Windows — Alternatively, edit `webui.bat`** and add the `set` lines before the launch command:
-
-```bat
-set MIOPEN_FIND_MODE=3
-set MIOPEN_FIND_ENFORCE=3
-.\python_embeded\python.exe -m streamlit run ...
-```text
-
-Then launch SD.Next as normal. On Windows with ROCm:
-
-```powershell
-.\webui.bat --use-rocm
-```
-
----
-
-## The Tuning Cache
-
-MIOpen stores its results in a local database so tuning survives across restarts.
-
-**Default cache location:**
-- **Linux:** `~/.config/miopen/`
-- **Windows:** `%USERPROFILE%\.config\miopen\`
-
-The cache contains two file types:
-- **`.udb`** (User Database) — stores the winning solver per operation. Used for fast lookup on every run.
-- **`.ufdb`** (User Find Database) — stores full benchmark results for all tested solvers. Used for analysis.
-
-**You can override the cache location** with:
-
-```bash
-export MIOPEN_USER_DB_PATH=/path/to/your/cache
-```
-
-This is useful if you want to share a prebuilt cache across multiple installs or keep it on a faster drive.
-
-**To reset the cache** (forces re-tuning from scratch), delete the `.udb` and `.ufdb` files in the cache directory.
-
----
-
-## When Does Re-Tuning Happen?
-
-MIOpen caches results per unique operation shape. You'll see a slow first run again when:
-
-| Trigger                   | Why                                            |
-| ------------------------- | ---------------------------------------------- |
-| New model (SD 1.5 → SDXL) | Different layer sizes = new convolution shapes |
-| Different resolution      | Tensor dimensions change                       |
-| Different batch size      | Affects solver selection                       |
-| Cache was deleted         | Fresh start                                    |
-| Model updated/modified    | Some shapes may differ                         |
-
-Switching between two resolutions you've already tuned (e.g. 512 and 1024) will not re-tune — results for both are already cached.
-
----
-
-## Mode Comparison
-
-|                      | Find Mode 2 (Fast)          | Find Mode 3 + Enforce 3 |
-| -------------------- | --------------------------- | ----------------------- |
-| **First run speed**  | Normal                      | Slow (benchmarking)     |
-| **Subsequent speed** | Suboptimal                  | Optimal                 |
-| **Cache written**    | No                          | Yes                     |
-| **Best for**         | Debugging, stability issues | Production use          |
-
-**Use Mode 2 if:** you're seeing crashes, driver timeouts, or unusually long hangs during the first run. Mode 2 never benchmarks, so it can work around instability.
-
-**Use Mode 3 if:** you want the best possible performance and can tolerate a slow first run per model/resolution.
-
----
-
-## Tips
-
-- **Be patient on first run.** With larger models (SDXL, Flux), the cold start can take 5–20 minutes. As long as GPU activity is visible in Task Manager or `rocm-smi`, it's working.
-- **Tune at the resolution you actually use.** If you mostly generate at 1024×1024, run your first image at that size. A cache built at 512×512 won't cover the larger shapes.
-- **Back up your cache.** Once built, the cache is reusable across SD.Next updates. Copy the `miopen/` directory somewhere safe.
-- **Enable logging to watch progress.** Add `MIOPEN_LOG_LEVEL=4` temporarily to see solver benchmarking in the console. Remove it afterward to reduce noise.
-
----
-
-## Troubleshooting
-
-**"It's been 10+ minutes and nothing's happening!"**
-This is normal for the first run with large models. Check that your GPU is active (`rocm-smi` on Linux, Task Manager on Windows). As long as GPU load or memory usage is nonzero, MIOpen is working.
-
-**"Second run is still slow"**
-The cache may not have been written. Verify `MIOPEN_FIND_ENFORCE=3` is set (not just `MIOPEN_FIND_MODE`). Check that the cache directory exists and is writable.
-
-**"Performance got worse after a driver update"**
-Driver updates can invalidate cached kernels. Delete the `.udb`/`.ufdb` files to force a fresh tuning session.
-
-**"It crashes during the first run"**
-Switch to `MIOPEN_FIND_MODE=2` to skip benchmarking entirely. This avoids the long solver search that can trigger driver timeouts on some systems.
-
-**"I switched resolutions and it's slow again"**
-Expected — each resolution has its own set of convolution shapes that need tuning. Run one generation at the new resolution to build the cache for it.
+Workspace size configuration is set to 1Gb which is plenty for most of the regular MIOpen solutions, use this to control how much VRAM to assign to MIOpen, CDNA Datacenter solutions may require more space, as is 1GB is a good maximum most of the time.  
