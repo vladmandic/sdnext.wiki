@@ -98,14 +98,6 @@ Instead of using simple `:strength`, you can specify individual block weights fo
 Example:
 > `<lora:test_lora:1.0:in=0:mid=1:out=0>`  
 
-##### Stepwise weights
-
-LoRA can also be applied with full per-step control by adding step-specific instructions to the LoRA tag.
-Example:
-> `<lora:test_lora:te=0.1@1,0.6@6>`  
-
-Would mean apply LoRA to text-encoder with strength 0.1 on step 1 and then switch to strength 0.6 on step 6.  
-
 ##### Troubleshooting
 
 For any LoRA related issues, please follow the below procedure:
