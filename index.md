@@ -46,6 +46,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Frequently Asked Questions [FAQ](FAQ)  
 - [Prompting](Prompting): what is the syntax and how to get the best results  
 - [Parameters](Parameters): list and explanation of all parameters  
+- [Scheduler](Scheduler): queue generation tasks and keep working while they run in the background  
 - [Schedulers](Schedulers): list, explanation and capabilities of all schedulers  
 - [Prompt enhancement](Prompt-Enhance): use LLM to automatically enhance your prompts  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
