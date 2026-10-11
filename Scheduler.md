@@ -82,3 +82,8 @@ Database includes:
 
 > [!NOTE]
 > Output media is NOT stored in the database and is saved as-usual in the designated output directory
+
+## API
+
+Scheduler is implemented and available through a RESTful API in `/sdapi/v1/scheduler` namespace  
+See runtime generated API documentation at `/docs` for details  
