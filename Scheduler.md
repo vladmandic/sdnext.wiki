@@ -29,9 +29,26 @@ Each task keeps the prompt, model, and media inputs with it so it can be process
 ## Scheduler state
 
 Scheduler itself can be in one of the following states:
-- **Active**: the scheduler will process any tasks in the queue
-- **Paused**: the scheduler is temporarily halted
-- **Auto**: the scheduler will run during preferred start/end active time
+- **Active**: the worker processes queued tasks regardless of the active-time window.
+- **Paused**: task processing is paused, but the worker, database, and task API remain available. Tasks can still be listed and managed.
+- **Auto**: the worker processes tasks only during the configured start/end active-time window.
+- **Stopped**: the worker is stopped and task APIs and new scheduled submissions are unavailable. If the server starts in this state, it does not initialize the scheduler database. Status and state controls remain available; choosing Active, Paused, or Auto enables the scheduler again.
+
+## Scheduler controls
+
+The Control and Video panels provide a **Schedule** button that adds the current request to the queue instead of starting generation immediately. Video requests from the Video, FramePack, LTX Video, and MiniMax panels use the same queue.
+
+The Scheduler toolbar buttons control the worker:
+
+- **Active**: process queued tasks without a time restriction.
+- **Paused**: pause processing while keeping task management available.
+- **Auto**: process tasks only within the configured active-time window.
+- **Stop scheduler**: stop the worker and disable task operations until another mode is selected.
+- **Refresh**: reload task rows and scheduler status.
+- **Load more tasks**: fetch the next page of task history when more rows are available.
+- **Prune tasks**: delete tasks older than the selected date and compact the database.
+
+Each task row provides **Execute**, **Pause**, **Resume**, and **Delete** actions when applicable. Task details also provide **Save task parameters** and a **Run at** field for rescheduling.
 
 ## Scheduler execution
 
