@@ -5,7 +5,7 @@ List of popular text-to-image generative models with key parameters and architec
 | Publisher | Model | Version | Size | Diffusion Architecture | Model Params | Text Encoder(s) | TE Params | Auto Encoder | License | Release date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | StabilityAI | Stable Diffusion | 1.5 | 2.28GB | UNet | 0.86B | CLiP ViT-L | 0.12B | VAE | OpenRAIL | 2022 October |
-| StabilityAI | Stable Diffusion | [2.1](https://github.com/Stability-AI/stablediffusion/) | 2.58GB | UNet | 0.86B | CLiP ViT-H | 0.34B | VAE | OpenRAIL | 2022 December |
+| StabilityAI | Stable Diffusion | [2.1 Base](https://github.com/Stability-AI/stablediffusion/) | 2.58GB | UNet | 0.86B | CLiP ViT-H | 0.34B | VAE | OpenRAIL | 2022 December |
 | StabilityAI | Stable Diffusion | [XL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | 6.94GB | UNet | 2.56B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | OpenRAIL | 2023 July |
 | StabilityAI | Stable Diffusion | [3.0 Medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers) | 15.14GB | MMDiT | 2.0B | CLiP ViT-L + ViT+G + T5-XXL | 0.12B + 0.69B + 4.76B | 16ch VAE | [Proprietary](https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers/blob/main/LICENSE) | 2024 June |
 | StabilityAI | Stable Diffusion | [3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) | 15.89GB | MMDiT | 2.25B | CLiP ViT-L + ViT+G + T5-XXL | 0.12B + 0.69B + 4.76B | 16ch VAE | [Proprietary](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium/blob/main/LICENSE.md) | 2024 October |
@@ -42,15 +42,15 @@ List of popular text-to-image generative models with key parameters and architec
 | AlphaVLLM | Lumina | [Next SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers) | 8.67GB | NextDiT | 1.7B | Gemma | 2.5B | SDXL | Apache 2.0 | 2024 June |
 | AlphaVLLM | Lumina | [2](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | 20.75GB | NextDiT | 2.61B | Gemma-2 | 2.61B | Flux | Apache 2.0 | 2025 January |
 | AlphaVLLM | [Lumina-DiMOO](https://huggingface.co/Alpha-VLLM/Lumina-DiMOO) |  | 17.1GB | Diffusion MLLM | 8B | None | - | VQ | Apache 2.0 | 2025 September |
-| PixArt | Alpha | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2023 November |
-| PixArt | Sigma | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2024 April |
+| PixArt | Alpha | [XL 2 Large](https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2023 November |
+| PixArt | Sigma | [XL 2 Medium 1024](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2024 April |
 | Segmind | [SSD-1B](https://huggingface.co/segmind/SSD-1B) | | 8.72GB | UNet | 1.33B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | Apache 2.0 | 2023 October |
 | Segmind | [Vega](https://huggingface.co/segmind/Segmind-Vega) | | 6.43GB | UNet | 0.75B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | Apache 2.0 | 2023 November |
 | Segmind | [Tiny](https://huggingface.co/segmind/tiny-sd) | | 1.03GB | UNet | 0.32B | CLiP ViT-L | 0.12B | SDXL | OpenRAIL | 2023 July |
 | Thu-ML | UniDiffuser | [v1](https://huggingface.co/thu-ml/unidiffuser-v1) | 5.37GB | U-ViT | 0.95B | CLiP ViT-L + CLiP ViT-B | 0.12B + 0.16B | VAE | AGPL 3 | 2023 May |
 | Kwai | [Kolors](https://huggingface.co/Kwai-Kolors/Kolors) | | 17.40GB | UNnet | 2.58B | ChatGLM | 6.24B | VAE | Apache 2.0 | 2024 July |
 | PlaygroundAI | Playground | [1.0](https://huggingface.co/playgroundai/playground-v1) | 4.95GB | UNet | 0.86B | CLiP ViT-L | 0.12B | VAE | ? | 2023 December |
-| PlaygroundAI | Playground | [2.x](https://huggingface.co/playgroundai/playground-v2-256px-base) | 13.35GB | UNet | 2.56B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | VAE | [Proprietary](https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic/blob/main/LICENSE.md) | 2023 December |
+| PlaygroundAI | Playground | [2.x 256/512/1024](https://huggingface.co/playgroundai/playground-v2-256px-base) | 13.35GB | UNet | 2.56B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | VAE | [Proprietary](https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic/blob/main/LICENSE.md) | 2023 December |
 | Tencent | HunyuanDiT | [1.2](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT) | 14.09GB | DiT | 1.5B | BERT + T5-XL | 3.52B + 1.67B | SDXL | [Proprietary](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt) | 2024 May |
 | Tencent | Hunyuan Image | [2.1](https://huggingface.co/tencent/HunyuanImage-2.1) | 34.9GB | MMDiT | 17.4B | Qwen2.5-VL-7B + T5 | 8.29B + 0.22B | Hunyuan Image | [Proprietary](https://github.com/Tencent-Hunyuan/HunyuanImage-2.1/blob/main/LICENSE) | 2025 August |
 | Warp AI | [Wuerstchen](https://huggingface.co/warp-ai/wuerstchen) | | 12.16GB | Multi-stage UNet | 1.0B + 1.05B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | 42x VQE | MIT | 2023 August |
@@ -66,6 +66,7 @@ List of popular text-to-image generative models with key parameters and architec
 | Open-MUSE | aMUSEd | [256](https://huggingface.co/amused/amused-256) | 3.41GB | ViT | 0.60B | CLiP ViT-L | 0.12B | VQ | OpenRAIL | 2023 December |
 | Koala | Koala | [700M](https://huggingface.co/etri-vilab/koala-700m) | 6.58GB | UNet | 0.78B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | VAE | [Proprietary](https://github.com/youngwanLEE/sdxl-koala/blob/main/LICENSE.md) | 2024 January |
 | Salesforce | [BLIP-Diffusion](https://github.com/salesforce/LAVIS/tree/main/projects/blip-diffusion) | | 7.23GB | UNet | 0.86B | CLiP ViT-L + BLiP-2 | 0.12B + 0.49B | VAE | BSD 3 | 2023 July |
+| XCLiu | [InstaFlow](https://huggingface.co/XCLiu/instaflow_0_9B_from_sd_1_5) | 0.9B | 3.97GB | | | | | | | 2023 October |
 | DeepFloyd | IF | [M](https://github.com/deep-floyd/IF) | 12.79GB | Multi-stage UNet | 0.37B + 0.46B | T5-XXL | 4.76B | Pixel | [Proprietary](https://github.com/deep-floyd/IF/blob/develop/LICENSE-MODEL) | 2023 April |
 | DeepFloyd | IF | [L](https://github.com/deep-floyd/IF) | 15.48GB | Multi-stage UNet | 0.61B + 0.93B | T5-XXL | 4.76B | Pixel | [Proprietary](https://github.com/deep-floyd/IF/blob/develop/LICENSE-MODEL) | 2023 April |
 | MeissonFlow | [Meissonic](https://huggingface.co/MeissonFlow/Meissonic) | | 3.64GB | DiT | 1.18B | CLiP ViT-H | 0.35B | VQ | Apache 2.0 | 2024 October |
@@ -95,6 +96,66 @@ List of popular text-to-image generative models with key parameters and architec
 | StepFun | Step-1X-Edit | [v1p1](https://huggingface.co/stepfun-ai/Step1X-Edit-v1p1-diffusers) | 41.8GB | MMDiT | 11.9B | Qwen2.5-VL-7B | 8.29B | Flux | Apache 2.0 | 2025 September |
 | iitolstykh | [VIBE-Edit](https://huggingface.co/iitolstykh/VIBE-Image-Edit) | | 9.34GB | DiT | 1.60B | Qwen3-VL-2B | 2B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 December |
 | Microsoft | [Lens](https://huggingface.co/microsoft/Lens) | | 30.7GB | MMDiT | 3.8B | GPT-OSS 20B | 20B | Flux 2 | MIT | 2026 May |
+
+## Additional Base Reference Models
+
+Rows below cover base-catalog entries and variants not represented explicitly above. Blank technical fields are not verified.
+
+| Publisher | Model | Version | Size | Diffusion Architecture | Model Params | Text Encoder(s) | TE Params | Auto Encoder | License | Release date |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| StabilityAI | Stable Diffusion | [2.1 V](https://github.com/Stability-AI/stablediffusion/) | 2.58GB | | | | | | | 2022 December |
+| PixArt | Alpha | [XL 2 Medium](https://huggingface.co/PixArt-alpha/PixArt-XL-2-512x512) | 29.36GB | | | | | | | 2023 November |
+| Segmind | SegMoE | [SD 4x2](https://huggingface.co/segmind/SegMoE-SD-4x2-v0) | 3.04GB | | | | | | | 2024 January |
+| Segmind | SegMoE | [XL 4x2](https://huggingface.co/segmind/SegMoE-4x2-v0) | 15.77GB | | | | | | | 2024 January |
+| PlaygroundAI | Playground | [v2.5](https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic) | 38.77GB | | | | | | | 2024 February |
+| PixArt | Sigma | [XL 2 Small 512](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-512-MS) | 2.28GB | | | | | | | 2024 April |
+| PixArt | Sigma | [XL 2 Large 2K](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-2K-MS) | 2.28GB | | | | | | | 2024 April |
+| NVLabs | Sana | [1.0 1.6B 2K](https://huggingface.co/Efficient-Large-Model/Sana_1600M_2Kpx_BF16_diffusers) | 21.03GB | | | | | | | 2024 December |
+| NVLabs | Sana | [1.0 0.6B 512](https://huggingface.co/Efficient-Large-Model/Sana_600M_512px_diffusers) | 15.37GB | | | | | | | 2024 December |
+| NVLabs | Sana | [1.0 1.6B 4K](https://huggingface.co/Efficient-Large-Model/Sana_1600M_4Kpx_BF16_diffusers) | 21.03GB | | | | | | | 2025 January |
+| Tencent | HunyuanDiT | [1.1](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers) | 13.49GB | | | | | | | 2024 June |
+| HiDream-AI | HiDream-E1 | [Full](https://huggingface.co/HiDream-ai/HiDream-E1-Full) | 43.94GB | | | | | | | 2025 April |
+| Wan-AI | WAN | [2.2 5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) | 31.83GB | | | | | | | 2025 July |
+| Wan-AI | WAN | [2.2 A14B T2I](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers) | 117.51GB | | | | | | | 2025 July |
+| Wan-AI | WAN | [2.2 A14B I2I](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) | 117.52GB | | | | | | | 2025 July |
+| HiDream-AI | HiDream-E1 | [1.1](https://huggingface.co/HiDream-ai/HiDream-E1-1) | 43.94GB | | | | | | | 2025 July |
+| lodestones | Chroma | v50 Preview Annealed | 25.6GB | | | | | | | 2025 August |
+| X-Omni | X-Omni | [SFT](https://huggingface.co/X-Omni/X-Omni-SFT) | 23.8GB | | | | | | | 2025 August |
+| KBlueLeaf | HDM-XUT | [340M Anime](https://huggingface.co/KBlueLeaf/HDM-xut-340M-anime) | 2.2GB | | | | | | | 2025 August |
+| Wan-AI | WAN | 2.2 14B VACE | 75.64GB | | | | | | | 2025 September |
+| Tencent | Hunyuan Image | [2.1 Refiner](https://huggingface.co/hunyuanvideo-community/HunyuanImage-2.1-Refiner-Diffusers) | 45.78GB | | | | | | | 2025 September |
+| nVidia | ChronoEdit | [14B](https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers) | 82.71GB | | | | | | | 2025 October |
+| Bria | FIBO | [1.0](https://huggingface.co/briaai/FIBO) | 23.79GB | | | | | | | 2025 October |
+| Bria | FIBO-Edit | [1.0](https://huggingface.co/briaai/Fibo-Edit) | 22.47GB | | | | | | | 2026 January |
+| Owen777 | UltraFlux | [v1](https://huggingface.co/Owen777/UltraFlux-v1) | 31.58GB | | | | | | | 2025 November |
+| IDKiro | SDXS | [DreamShaper 512](https://huggingface.co/IDKiro/sdxs-512-dreamshaper) | 1.64GB | | | | | | | 2024 April |
+| Bria | FIBO | [1.5](https://huggingface.co/briaai/Fibo-1.5) | 23.79GB | | | | | | | 2026 September |
+| Bria | FIBO-Edit | [1.5](https://huggingface.co/briaai/Fibo-Edit-1.5-base) | 22.47GB | | | | | | | 2026 September |
+| Alibaba/Qwen | Qwen-Image | [2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | 30.86GB | | | | | | | 2026 September |
+| Microsoft | Lens | [Base](https://huggingface.co/microsoft/Lens) | 28.43GB | | | | | | | 2026 May |
+| vladmandic | Anima | [1.0 Base](https://huggingface.co/circlestone-labs/Anima) | 4.99GB | | | | | | | 2026 May |
+| Boogu | Boogu Image | [0.1 Base](https://huggingface.co/Boogu/Boogu-Image-0.1-Base) | 35.81GB | | | | | | | 2026 June |
+| Boogu | Boogu Image | [0.1 Edit](https://huggingface.co/Boogu/Boogu-Image-0.1-Edit) | 35.81GB | | | | | | | 2026 June |
+| CalamitousFelicitousness | Ideogram | [4](https://huggingface.co/CalamitousFelicitousness/Ideogram-4-bf16-Diffusers) | 49.9GB | | | | | | | 2026 June |
+| CalamitousFelicitousness | Krea | [2 Base](https://huggingface.co/CalamitousFelicitousness/Krea-2-Base-Diffusers) | 33.5GB | | | | | | | 2026 June |
+| Photoroom | PRXPixel | | 16.25GB | | | | | | | 2026 June |
+| CalamitousFelicitousness | Anima | 1.0 Aesthetic | 4.99GB | | | | | | | 2026 July |
+| JoyAI | Image Edit | [Plus](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Plus-Diffusers) | 47.98GB | | | | | | | 2026 July |
+| vladmandic | Mage-Flow | 4B | 16.19GB | | | | | | | 2026 July |
+| SeFi-Image | SeFi-Image | [1B Base](https://huggingface.co/SeFi-Image/SeFi-Image-1B-Base-diffusers) | 6.32GB | | | | | | | 2026 July |
+| SeFi-Image | SeFi-Image | [2B Base](https://huggingface.co/SeFi-Image/SeFi-Image-2B-Base-diffusers) | 8.18GB | | | | | | | 2026 July |
+| SeFi-Image | SeFi-Image | [5B Base](https://huggingface.co/SeFi-Image/SeFi-Image-5B-Base-diffusers) | 17.69GB | | | | | | | 2026 July |
+| SeFi-Image | SeFi-Image | [5B RL](https://huggingface.co/SeFi-Image/SeFi-Image-5B-RL-diffusers) | 17.69GB | | | | | | | 2026 July |
+| CalamitousFelicitousness | Anima | 2.9B Preview v1 | 7.32GB | | | | | | | 2026 August |
+| MiniMaxAI | MiniMax-H3 | [Base](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 134.12GB | | | | | | | 2026 August |
+| MiniMaxAI | MiniMax-H3 | [Ref2VA](https://huggingface.co/MiniMaxAI/MiniMax-H3/tree/main/ref2va) | 134.12GB | | | | | | | 2026 August |
+| inclusionAI | LLaDA-Image | | 37.15GB | | | | | | | 2026 September |
+| inclusionAI | Ming-Image | 0.1 Design | 41.4GB | | | | | | | 2026 October |
+| Black Forest Labs | FLUX | 3 Klein Base | 20.34GB | | | | | | | 2026 October |
+| OpenMOSS | MOSS-Image | SFT | 27.22GB | | | | | | | 2026 October |
+| OpenMOSS | MOSS-Image | Base | 27.22GB | | | | | | | 2026 October |
+| jixin0101 | ObjectClear | | 7.795GB | | | | | | | 2025 July |
+| AiArtLab | SDXS | [1B](https://huggingface.co/AiArtLab/sdxs-1b) | 10.46GB | | | | | | | 2026 January |
 
 ## Notes
 

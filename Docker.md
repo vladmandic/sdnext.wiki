@@ -40,9 +40,9 @@ If you make changes to `Dockerfile` or update **SD.Next**, you will need to rebu
 
 ### CUDA
 
-SD.Next docker template is based on [official base image](https://hub.docker.com/r/pytorch/pytorch/tags) with `python==3.11.11`, `torch==2.8.0` and `cuda==12.8`  
-Base image `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime` is 3.99GB  
-And full **SD.Next** resulting image is ~11.0GB and contains all required dependencies  
+SD.Next docker template is based on [official base image](https://hub.docker.com/r/pytorch/pytorch/tags) with `python==3.12.3`, `torch==2.14.1` and `cuda==13.2`  
+Base image `pytorch/pytorch:2.14.1-cuda13.2-cudnn9-runtime` is 3.06GB  
+And full **SD.Next** resulting image is ~12.1GB and contains all required and optional dependencies  
 
 ```shell
 SD_FOLDER=/home/sdnext # path to sdnext home folder
@@ -145,8 +145,9 @@ The SD.Next container can be run on any OS that supports Docker and provides GPU
 
 #### State
 
-As noted above, SD.Next Docker deployment is designed for stateless operation.  
-By default, any data stored inside the container is lost when the container stops.  
+> [!IMPORTANT]
+> As noted above, **SD.Next Docker** deployment is designed for *stateless operation*.  
+> By default, any data stored inside the container is lost when the container stops.  
 
 All state items and outputs will be read from and written to `/server/data`  
 This includes:
@@ -216,11 +217,11 @@ Example using [Docker Hub](https://hub.docker.com/)
 1. Create an account on [Docker Hub](https://hub.docker.com/)
 2. Create a [personal access token](https://hub.docker.com/settings/security) in your Docker Hub account  
 3. Login to Docker Hub from your terminal  
-   > docker login --username <username> --password <token>  
+   > `docker login --username <username> --password <token>`  
 4. Tag your local container with your Docker Hub username and repository name  
-   > docker tag sdnext/sdnext-cuda <username>/sdnext-cuda  
+   > `docker tag sdnext/sdnext-cuda <username>/sdnext-cuda`  
 5. Push your container to Docker Hub  
-   > docker push <username>/sdnext-cuda
+   > `docker push <username>/sdnext-cuda`
 
 Your container is now available on Docker Hub and can be seen on  
 <https://hub.docker.com/repository/docker/_username_/sdnext-cuda/>!  
@@ -251,6 +252,20 @@ Additional Docker commands that may be useful:
 
 ```shell
 docker image inspect sdnext/sdnext-cuda  
+```
+
+```json
+  {
+      "Id": "sha256:b8d9efd4e642a49a2338570cfb8b7b47dc7d4cc4321b3c597b45cd52b1067ba5",
+      "RepoTags": [
+          "sdnext/sdnext-cuda:latest"
+      ],
+      "RepoDigests": [],
+      "Parent": "",
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-10-19T09:49:06.089340874+02:00",
+      ...
+  }
 ```
 
 > [!TIP]
