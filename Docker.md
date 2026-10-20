@@ -263,8 +263,7 @@ docker image inspect sdnext/sdnext-cuda
       "RepoDigests": [],
       "Parent": "",
       "Comment": "buildkit.dockerfile.v0",
-      "Created": "2026-10-19T09:49:06.089340874+02:00",
-      ...
+      "Created": "2026-10-19T09:49:06.089340874+02:00"
   }
 ```
 
