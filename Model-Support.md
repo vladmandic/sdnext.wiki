@@ -51,7 +51,7 @@ See [models overview](Models) for details on each model, including their archite
 - [HiDream-O1](https://huggingface.co/HiDream-ai/HiDream-O1-Image) Image  
 - [Wan 2.1](https://wan.video/) 1.3B and 14B T2V models for T2I workflows  
 - [Wan 2.2](https://wan.video/) 5B, A14B T2V/I2V, and 14B VACE  
-- [Bria](https://huggingface.co/briaai/BRIA-3.2) 3.2 and FIBO 1.0/1.5, FIBO-Edit 1.0/1.5  
+- [Bria](https://huggingface.co/briaai/BRIA-3.2) 3.2, FIBO 1.0/1.5/2.0 Dev, FIBO-Edit 1.0/1.5/2.0 Edit Turbo
 - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) original, 2509, 2511, 2512, 2.1 and Layered  
 - [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/) original, 2509 and 2511  
 - [Photoroom PRX](https://huggingface.co/Photoroom/prx-1024-t2i-beta) Beta and PRXPixel

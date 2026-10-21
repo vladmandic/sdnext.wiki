@@ -130,6 +130,7 @@ Rows below cover base-catalog entries and variants not represented explicitly ab
 | Owen777 | UltraFlux | [v1](https://huggingface.co/Owen777/UltraFlux-v1) | 31.58GB | | | | | | | 2025 November |
 | IDKiro | SDXS | [DreamShaper 512](https://huggingface.co/IDKiro/sdxs-512-dreamshaper) | 1.64GB | | | | | | | 2024 April |
 | Bria | FIBO | [1.5](https://huggingface.co/briaai/Fibo-1.5) | 23.79GB | | | | | | | 2026 September |
+| Bria | FIBO 2.0 | [Dev](https://huggingface.co/briaai/Fibo-2.0-dev) | 23.75GB | Single-stream flow-matching DiT | 8.1B | Qwen3-VL-4B | 4B | FLUX.2 | CC BY-NC 4.0 | 2026 October |
 | Bria | FIBO-Edit | [1.5](https://huggingface.co/briaai/Fibo-Edit-1.5-base) | 22.47GB | | | | | | | 2026 September |
 | Alibaba/Qwen | Qwen-Image | [2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | 30.86GB | | | | | | | 2026 September |
 | Microsoft | Lens | [Base](https://huggingface.co/microsoft/Lens) | 28.43GB | | | | | | | 2026 May |
