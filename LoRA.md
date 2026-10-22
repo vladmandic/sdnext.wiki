@@ -36,6 +36,7 @@ They differ in:
 > [!WARNING]
 > LoRA must always match base model used for its training  
 > For example, you cannot use SD1.5 LoRA with SD-XL model  
+> A LoRA whose weights do not fit the loaded model is refused as a whole and reported in the log as `not loaded`  
 >
 > [!WARNING]
 > SD.Next attempts to automatically detect and apply the correct LoRA type.  
@@ -82,7 +83,8 @@ This is useful when you have multiple LoRAs and want to apply each one to differ
 Example:
 > `<lora:firstlora:1.0:low>` and `<lora:secondlora:1.0:high>`  
 
-*Note*: `low` is shorthand for `module=transformer_2` and `high` is shorthand for `module=transformer`.
+*Note*: `low` is shorthand for `module=transformer_2`, `high` is shorthand for `module=transformer`, and `module=te` selects `text_encoder`.
+A requested component that the loaded model does not have is reported in the log as `missing`.
 
 ##### Component weights
 
@@ -92,6 +94,8 @@ However, you can also specify individual component weights by adding `:comp=x.x`
 Example:
 > `<lora:test_lora:te=0.5:unet=1.5>`  
 
+`te` applies to the text encoders and `unet` to the denoiser, which is the UNet or the transformer depending on the model.  
+
 ##### Block weights
 
 Instead of using simple `:strength`, you can specify individual block weights for LoRA by adding `:in=x.x:mid=y.y:out=z.z` to the LoRA tag.  
@@ -99,6 +103,8 @@ Example:
 > `<lora:test_lora:1.0:in=0:mid=1:out=0>`  
 
 ##### Troubleshooting
+
+A log warning with `unmapped=N` means part of the LoRA targets layers the loaded model does not have, for example guidance layers of a FLUX.1-dev LoRA on FLUX.1-schnell; the rest of the LoRA is applied.
 
 For any LoRA related issues, please follow the below procedure:
 - set environment variable `SD_LORA_DEBUG=true`
@@ -117,6 +123,10 @@ All settings are available in *Settings -> Extra Networks -> LoRA*.
 - When *disabled* (default): Uses SD.Next's native LoRA implementation
 - When *enabled*: Uses HuggingFace Diffusers' built-in LoRA support
 
+> [!NOTE]
+> A LoRA that loads only with this setting enabled points to a format the native loader does not read yet.
+> Please report it in a [GitHub issue](https://github.com/vladmandic/sdnext/issues) with a link to the file so native support can be added.
+
 ### Fuse Options
 
 Fusing merges LoRA weights directly into the model instead of applying them on-the-fly.
@@ -133,8 +143,8 @@ This reduces memory usage since no backup weights are stored.
 
 > [!WARNING]
 > **Fused LoRA effects can persist after removal**
-> After removing or switching a LoRA while fusing is enabled, you may still see its style in generated images.
-> To fully restore the original model, use *System -> Reload Model*.
+> Fusing writes the LoRA into the model weights and removal subtracts it again; on a bf16 model the rounding of the two writes can leave a faint trace. A LoRA whose delta depends on the weight (DoRA, OFT, GLoRA, IA3) is restored from a stored copy and leaves none.
+> To fully restore the original model, use *System -> Reload Model*. A removed LoRA whose style stays clearly visible is worth a report, with the file and the model.
 
 ### Other Settings
 
