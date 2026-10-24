@@ -7,7 +7,7 @@ This guide explains how to fork the repo, prepare your branch, run repo-specific
 
 - Git
 - Node.js (supported version is `>=22.0.0`)
-- Python 3.10+
+- Python 3.11+
 - An active GitHub account
 
 ## 1. Fork and clone

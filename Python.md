@@ -6,7 +6,7 @@
 SD.Next supports most current Python versions with some caveats:
 
 - `python==3.9`: End-of-life; compatibility is limited and not validated
-- `python==3.10`: End-of-support; not recommended
+- `python==3.10`: End-of-life; compatibility is limited and not validated
 - `python==3.11`: Fully supported
 - `python==3.12`: Fully supported and recommended (most dependencies have pre-compiled wheels)
 - `python==3.13`: Supported, but some packages lack compatible wheels

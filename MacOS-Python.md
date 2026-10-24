@@ -9,8 +9,7 @@ Many guides suggest Homebrew for Python. That is convenient, but it is still not
 Homebrew Python mainly exists to support Homebrew packages.
 
 Homebrew also removes old package versions over time.
-For example, you might need Python 3.10 for SD.Next while using 3.12 elsewhere.
-Homebrew can remove 3.10 because it does not track your SD.Next dependency.
+For example, you might need Python 3.12/3.13 for SD.Next while using 3.14 elsewhere.
 
 Use a dedicated version manager for user-managed Python installs.
 This guide uses [asdf](https://asdf-vm.com/) with the [Python plugin](https://github.com/asdf-community/asdf-python), but equivalent tools are fine.
@@ -53,7 +52,7 @@ echo -e "\n. $(brew --prefix asdf)/asdf.sh" >> ~/.zshrc
 asdf plugin add python
 
 # for SD.Next
-asdf install python 3.10.14
+asdf install python 3.12.15
 
 # you may want the latest version too; take note of which version is installed
 asdf install python latest
@@ -61,18 +60,18 @@ asdf install python latest
 
 1. Set the default global version of python:
 
-Since SD.Next needs 3.10, call that version explicitly for SD.Next.
+Since SD.Next needs 3.12, call that version explicitly for SD.Next.
 For general use, keep your preferred default Python version.
 
 ```zsh
-asdf global python 3.12.2 
+asdf global python 3.12.15
 # or whatever version you installed
 ```
 
-1. Run SD.Next using python3.10:
+1. Run SD.Next using python3.12:
 
 ```zsh
-export PYTHON=$(which python3.10)
+export PYTHON=$(which python3.12)
 cd /path/to/SD.Next
 ./webui.sh --debug
 ```
