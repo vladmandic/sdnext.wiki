@@ -136,7 +136,6 @@ Controls the models and methods used to interpret the text prompt.
 | Parameter                  | Type   | Default | Details / Syntax                         | Description                                                                                                                                                   | UI Label       |
 | :------------------------- | :----- | :------ | :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------- |
 | `hidiffusion`              | `bool` | `False` | `Syntax: hidiffusion: True`              | Enable HiDiffusion for improved high-resolution generation. Helps maintain quality and coherence at resolutions higher than the model is capable of natively. | HiDiffusion    |
-| `do_not_reload_embeddings` | `bool` | `False` | `Syntax: do_not_reload_embeddings: True` | Skip reloading embeddings (performance optimization). Useful when running multiple generations with the same embeddings.                                      |                |
 | `enhance_prompt`           | `bool` | `False` | `Syntax: enhance_prompt: True`           | Automatically enhance/expand the prompt using AI. Adds more descriptive details to simple prompts for better results.                                         | enhance prompt |
 
 ## Face Restoration Parameters
@@ -211,8 +210,6 @@ Controls the models and methods used to interpret the text prompt.
 | `hr_resize_x`           | `int`   | `0`     | `Values: 0 (use scale), or target width` <br> `Syntax: hr_resize_x: 2048`               | Target width for hires (overrides scale). Use for exact output dimensions rather than relative scaling.                                                         | Resize width       |
 | `hr_resize_y`           | `int`   | `0`     | `Values: 0 (use scale), or target height` <br> `Syntax: hr_resize_y: 1536`              | Target height for hires (overrides scale). Pairs with hr_resize_x for exact dimensions.                                                                         | Resize height      |
 | `hr_denoising_strength` | `float` | `0.0`   | `Range: 0.0 to 1.0` <br> `Syntax: hr_denoising_strength: 0.4`                           | Denoising strength for hires pass. Lower values preserve more detail from upscale, higher values allow more creative changes.                                   | Denoising strength |
-| `firstphase_width`      | `int`   | `0`     | `Values: 0 (disabled), or initial width` <br> `Syntax: firstphase_width: 512`           | Override initial generation width. Useful for controlling the first pass resolution independently.                                                              |                    |
-| `firstphase_height`     | `int`   | `0`     | `Values: 0 (disabled), or initial height` <br> `Syntax: firstphase_height: 512`         | Override initial generation height. Works with firstphase_width for custom initial dimensions.                                                                  |                    |
 
 ## Inpainting Parameters
 
