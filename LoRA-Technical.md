@@ -31,12 +31,13 @@ flowchart TD
     P["prompt with &lt;lora:name:weight&gt;"] --> A["ExtraNetworkLora.activate"]
     A --> PA["parse: names, te/unet multipliers, dyn_dims, lora_modules"]
     PA --> GM["lora_overrides.get_method"]
-    GM -->|diffusers| ND1["network_load -> load_diffusers per net"]
-    GM -->|nunchaku| NK["lora_nunchaku.load_nunchaku"]
-    GM -->|native| ND2["network_load -> load_safetensors per net"]
+    GM --> SW["switch_method: a changed method removes the previous method's sets"]
+    SW -->|diffusers| ND1["network_load -> load_diffusers per net"]
+    SW -->|nunchaku| NK["lora_nunchaku.load_nunchaku"]
+    SW -->|native| ND2["network_load -> load_safetensors per net"]
     ND1 --> SA["pipe.set_adapters, optional fuse_lora"]
     ND2 --> CH{"changed?"}
-    CH -->|yes| DE["network_deactivate (fuse mode only)"]
+    CH -->|yes| DE["network_deactivate (when the applying pass or this request fuses)"]
     DE --> AC["network_activate: patch module weights"]
     CH -->|no| SKIP["skip, weights already applied"]
     SA --> DONE["generation runs with adapters live"]
@@ -225,9 +226,11 @@ flowchart TD
 
 Fuse and backup are a tradeoff set by `lora_fuse_native`:
 
-- Backup mode: `network_backup_weights` clones the original weight to CPU. `network_apply_weights` restores from that backup and adds the new delta, so switching or removing a LoRA recomputes from the backup. `network_deactivate` is a no-op in this mode and returns early. A quantized model always runs in backup mode.
+- Backup mode: `network_backup_weights` clones the original weight to CPU. `network_apply_weights` restores from that backup and adds the new delta, so switching or removing a LoRA recomputes from the backup. `network_deactivate` returns early when both the pass that applied the set and the current request run in this mode. A quantized model always runs in backup mode.
 - Fuse mode (on by default): no tensor backup is kept, only the sentinel `True`. `network_apply_direct` writes the delta into the weight in place for lower peak VRAM. Removal needs an explicit subtract, so `network_deactivate` recomputes the previous delta with `use_previous=True` and applies it with `deactivate=True`.
 - A set whose delta depends on the weight (DoRA, OFT, BOFT, GLoRA, IA3) keeps a tensor backup for the layers it touches in fuse mode too, because a delta recomputed on the fused weight is not the one that was applied; `network_deactivate` restores those layers from the copy. The unload log reports such a pass as `mode=backup`.
+- Removal follows the mode a set was applied in. The activation pass records its fuse decision in `lora_common.last_fuse`, so a fused set is subtracted even when the next request runs with `lora_fuse_native` off (a per-request `override_settings` or the settings toggle), and backup-mode copies restore before a fuse-mode pass replaces them with markers.
+- A request whose load method differs from the previous one on the same checkpoint (`lora_force_diffusers` toggled) first removes the previous method's sets in `ExtraNetworkLora.switch_method`: `networks.network_remove` for native sets, an adapter unload for diffusers ones. It also clears the change cache, so the same tags apply again under the new method.
 
 Storing `True` versus a tensor also lets a mid-session toggle of the setting invalidate the stale backup. `networks.native_active` records whether native weights are currently applied and gates restoration when LoRAs are removed.
 
