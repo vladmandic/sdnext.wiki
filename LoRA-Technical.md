@@ -77,7 +77,7 @@ flowchart TD
     FH -->|no| RNAT["native: default"]
 ```
 
-`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
+`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `boogu`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
 
 ## Native path
 
@@ -134,6 +134,7 @@ Every per-arch module binds the full family set: LoRA (with DoRA), LoKR, LoHA, O
 | krea2 | `pipelines/krea2/krea2_lora.py` |
 | minimaxh3 | `pipelines/minimax/minimax_lora.py` |
 | mossimage | `pipelines/moss/moss_lora.py` |
+| boogu | `pipelines/boogu/boogu_lora.py` |
 | qwen21 | `pipelines/qwen/qwen21_lora.py` |
 
 `resolve_targets` is where an arch rewrites trainer layouts to the current diffusers module names. Examples:
