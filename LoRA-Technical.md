@@ -77,7 +77,7 @@ flowchart TD
     FH -->|no| RNAT["native: default"]
 ```
 
-`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `boogu`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
+`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `boogu`, `fibo2`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
 
 ## Native path
 
@@ -104,7 +104,7 @@ Each module exposes `try_load(name, network_on_disk, lora_scale)`. The returned 
 - Key-parsing helpers: `parse_key`, `group_by_suffixes`, prefix detection, marker checks, PEFT name stripping.
 - `ChunkSpec` slices a fused delta onto several targets: equal chunks (`idx`/`total`), explicit row ranges (`start`/`end`), or a row reorder. A per-output DoRA magnitude slices with the rows; a per-input one spans every chunk, so the chunks share one column norm through `network.DoraGroup`, computed once per activate pass from each chunk's pristine weight.
 - `TextEncoderRouter` maps text-encoder prefixes (`lora_te_`, `lora_te1_`/`2_`/`3_`, `text_encoder.`, `clip_l.`, `t5.` and the like) onto the loaded encoder that fills the role, read from the encoder's structure (CLIP-L, CLIP-G, CLIP-H or T5).
-- `delta_fits` checks each family's delta against the target module's shape before binding. `widen_input` (LoRA and DoRA) and `widen_full` (full-weight deltas) zero-pad a narrower input onto an input-widened target such as an inpaint `conv_in`, reported as `expanded=N`; the added channels stay unchanged. LoKr and LoHA deltas with a narrower input count as mismatches.
+- `delta_fits` checks each family's delta against the target module's shape before binding. `widen_input` (LoRA and DoRA) and `widen_full` (full-weight deltas) zero-pad a narrower input onto an input-widened target such as an inpaint `conv_in`, reported as `expanded=N`; the added channels stay unchanged. `narrow_input` and `narrow_full` drop input columns past the target's width when every dropped column is zero, as in a fused save that padded a SwiGLU down projection (ComfyUI Fibo 2 `w2`, 9728 columns against 9536), reported as `trimmed=N`; a nonzero column past the width is a mismatch. LoKr and LoHA deltas with a different input width count as mismatches.
 
 Shared rules applied by every family loader:
 
@@ -135,12 +135,14 @@ Every per-arch module binds the full family set: LoRA (with DoRA), LoKR, LoHA, O
 | minimaxh3 | `pipelines/minimax/minimax_lora.py` |
 | mossimage | `pipelines/moss/moss_lora.py` |
 | boogu | `pipelines/boogu/boogu_lora.py` |
+| fibo2 | `pipelines/bria/fibo2_lora.py` |
 | qwen21 | `pipelines/qwen/qwen21_lora.py` |
 
 `resolve_targets` is where an arch rewrites trainer layouts to the current diffusers module names. Examples:
 
 - Z-Image rewrites fused `attention.qkv` and bare `attention.out` to `to_q`/`to_k`/`to_v` and `to_out.0`, chunking the fused up-weight at load time.
 - Flux.1 splits the BFL `qkv` and single-block `linear1` by the widths of the loaded block, renames XLabs processor keys, and swaps the halves of the final-layer modulation.
+- Fibo 2 chunks the ComfyUI fused `attention.qkv` and `to_kv` onto the split projections, slices the padded fused `w13` into `w1` and `w3`, and renames the original checkpoint names (`cross_q`, `self_out`, `all_x_embedder.2-1`).
 - SD3 routes the kohya `context_block` stream to `add_*_proj` and the `x_block` stream to `to_*`, including `attn2` on dual-attention blocks.
 - SD and SDXL rename CompVis block names (`input_blocks_4_1_proj_in`) through the `lora_convert` table, with the loaded UNet deciding where SD 1.x holds an upsampler.
 
