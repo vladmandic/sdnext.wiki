@@ -86,6 +86,16 @@ Example:
 *Note*: `low` is shorthand for `module=transformer_2`, `high` is shorthand for `module=transformer`, and `module=te` selects `text_encoder`.
 A requested component that the loaded model does not have is reported in the log as `missing`.
 
+Ideogram 4 runs two transformers: the conditional one, and an unconditional one for the negative pass of its guidance.
+A LoRA is applied to the conditional transformer only, which is the one it was trained on.
+`:uncond` applies it to the unconditional transformer instead and `:cond:uncond` to both; `cond` is shorthand for `module=transformer` and `uncond` for `module=unconditional_transformer`.
+The same LoRA can be named twice at different strengths, one per transformer, and different LoRAs can be given to each:
+> `<lora:mylora:0.9:cond>` and `<lora:mylora:0.4:uncond>`  
+
+With conditioning guidance turned off in the model settings, the conditional transformer serves both passes and `uncond` is reported as `missing`.
+
+A LoRA named more than once in a prompt is applied once per reference, each with its own strength and components; references to the same components add up.
+
 ##### Component weights
 
 Typically `:strength` is applied uniformly for all components of the LoRA.  

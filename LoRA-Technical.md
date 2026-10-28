@@ -50,7 +50,8 @@ flowchart TD
 
 - `l.loaded_networks` is cleared and each name is resolved to a `NetworkOnDisk` through `gather_networks`.
 - Per network, `get_method(shorthash)` is called again and the load is dispatched to `load_diffusers`, the nunchaku no-op (handled separately), or `load_safetensors`.
-- Each loaded `Network` is appended to `l.loaded_networks`. Its multipliers, block weights and requested components are staged in `pending_config`, since cached networks are shared objects, and `network_activate` promotes them after the removal pass.
+- Each loaded `Network` is appended to `l.loaded_networks`. Its multipliers, block weights and requested components are staged in `pending_config`, and `network_activate` promotes them after the removal pass, which still runs with the previous request's values.
+- The native loader returns a clone of the cached file for every reference (`Network.clone`, sharing the bound weights), so one file named twice in a prompt is two networks with their own strengths and components. The Nth reference to a name is keyed `name#N` (`Network.key`), and that key identifies the network in the apply stamp, stack selection and the factor cache; references on the same layers add up.
 - `lora_cache` is trimmed to `lora_in_memory_limit`.
 
 The apply step differs by path:
@@ -78,7 +79,7 @@ flowchart TD
     FH -->|no| RNAT["native: default"]
 ```
 
-`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `boogu`, `fibo2`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
+`allow_native` is `list(NATIVE_DISPATCH)`, the arches with a per-arch native loader: `sd`, `sdxl`, `sd3`, `f1`, `zimage`, `chroma`, `ernieimage`, `f2`, `f3`, `anima`, `krea2`, `minimaxh3`, `mossimage`, `boogu`, `fibo2`, `ideogram4`, `qwen21`. Any other arch always takes the diffusers path. `force_classes_diffusers` is empty; a pipeline class listed there always takes the diffusers path.
 
 ## Native path
 
@@ -87,14 +88,14 @@ flowchart TD
 ```mermaid
 flowchart TD
     LS["load_safetensors(name, network_on_disk)"] --> C{"name in lora_cache?"}
-    C -->|yes| RET["return cached Network"]
+    C -->|yes| RET["return a clone of the cached Network"]
     C -->|no| D["NATIVE_DISPATCH[sd_model_type]"]
     D --> PA["import pipelines/&lt;arch&gt;/&lt;arch&gt;_lora.py"]
     PA --> TL["mod.try_load -> native_adapter.try_load_chain"]
     TL --> NET["Network with NetworkModule per matched key"]
 ```
 
-Each module exposes `try_load(name, network_on_disk, lora_scale)`. The returned `Network` has a `modules` dict keyed by stamped layer name. The diffusers path does not build modules, which is why an applied network is detected by `len(net.modules) > 0`.
+Each module exposes `try_load(name, network_on_disk, lora_scale)`. The returned `Network` has a `modules` dict keyed by stamped layer name. The diffusers path does not build modules, which is why an applied network is detected by `len(net.bound()) > 0`, the modules the file bound whatever components the request selects.
 
 ### native_adapter
 
@@ -137,6 +138,7 @@ Every per-arch module binds the full family set: LoRA (with DoRA), LoKR, LoHA, O
 | mossimage | `pipelines/moss/moss_lora.py` |
 | boogu | `pipelines/boogu/boogu_lora.py` |
 | fibo2 | `pipelines/bria/fibo2_lora.py` |
+| ideogram4 | `pipelines/ideogram/ideogram_lora.py` |
 | qwen21 | `pipelines/qwen/qwen21_lora.py` |
 
 `resolve_targets` is where an arch rewrites trainer layouts to the current diffusers module names. Examples:
@@ -200,13 +202,14 @@ classDiagram
 
 - Layers stamped `lora_te*` take `te_multiplier`; every other layer (UNet, transformer, `llm_adapter`) takes `unet_multiplier`, split into in, mid and out by the UNet's `down_blocks`, `mid_block` and `up_blocks`.
 - The result is scaled by the per-block factor when `block_spec` is set (`lora_blocks`).
-- A network given components (`module=`, `high`, `low`) takes strength 0 on every layer outside those components.
+- A network given components (`module=`, `high`, `low`, `cond`, `uncond`) keeps only its modules on those components' layers for the request (`Network.select_layers`); `bound_modules` holds every module the file bound, and layers outside the components are not touched for that network.
+- `uncond` re-targets the network's transformer modules onto Ideogram 4's `unconditional_transformer` (`networks.tower_aliases`), rebuilding split DoRA groups for that tower's layers. A reference without it never reaches the tower, so a bare reference applies to the conditional transformer only.
 
 ## Apply and restore
 
-Layer names are stamped on the loaded pipeline by `lora_convert.assign_network_names_to_compvis_modules`: `lora_te_` (a lone encoder) or `lora_te1_`, `lora_te2_` and `lora_te3_`, `lora_unet_`, `lora_transformer_` and `lora_llm_adapter_`, each followed by the module path with dots as underscores.
+Layer names are stamped on the loaded pipeline by `lora_convert.assign_network_names_to_compvis_modules`: `lora_te_` (a lone encoder) or `lora_te1_`, `lora_te2_` and `lora_te3_`, `lora_unet_`, `lora_transformer_`, `lora_unconditional_transformer_` and `lora_llm_adapter_`, each followed by the module path with dots as underscores.
 
-`network_activate` iterates every module of the active components (`text_encoder*`, `unet`, `transformer*`, `llm_adapter`). For each module that carries a `network_layer_name` and whose stamp differs from the wanted set, it backs up, computes the combined delta, and applies it. The stamp covers the networks with their multipliers plus the stack, block-weight, component and SDNQ mechanism signatures, so changing any of them re-applies the layer.
+`network_activate` iterates every module of the active components (`text_encoder*`, `unet`, `transformer*`, `unconditional_transformer`, `llm_adapter`). For each module that carries a `network_layer_name` and whose stamp differs from the wanted set, it backs up, computes the combined delta, and applies it. The stamp covers the networks with their multipliers plus the stack, block-weight, component and SDNQ mechanism signatures, so changing any of them re-applies the layer.
 
 ```mermaid
 flowchart TD
@@ -254,6 +257,6 @@ Key fixups belong in `resolve_targets`, the arch's grouping hook or the family l
 - `SD_LORA_DUMP=1` writes two sorted key lists to the temp directory for every arch: `LoRA-<type>-<class>-<file>.txt` with the file's keys and `Model-<type>-<class>.txt` with the stamped layer names, so the two can be diffed when keys fail to match.
 - `Network load: type=LoRA name="x" native modules=N unmapped=M` is a warning naming how many of a file's targets the loaded model lacks.
 - `Network load: type=LoRA name="x" modules=N mismatch=M shapes do not match the loaded model` is followed by `not loaded`: the file was trained for another base.
-- `Network load: type=LoRA name="x" requested=<component> missing` reports a `module=`, `high` or `low` tag naming a component the loaded pipeline lacks.
+- `Network load: type=LoRA name="x" requested=<component> missing` reports a `module=`, `high`, `low`, `cond` or `uncond` tag naming a component the loaded pipeline lacks.
 - The status line `Network status: type=LoRA ... method=actual(reason)` reports `native` only if modules were built.
 - Relevant settings: `lora_force_diffusers`, `lora_fuse_native`, `lora_fuse_diffusers`, `lora_in_memory_limit`, `lora_force_reload`, `extra_networks_default_multiplier`.
