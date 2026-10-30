@@ -128,6 +128,7 @@ Video models are served by a dedicated endpoint group:
 
 - `POST /sdapi/v1/video`: generate a video, or a single still frame, using a video model
 - `GET /sdapi/v1/video/models`: enumerate available video engines and models
+- `GET /sdapi/v1/video/codecs`: enumerate the video encoder presets
 - `GET /sdapi/v1/video/file`: download a saved video artifact
 
 Like `txt2img`, the generate endpoint is synchronous: the request blocks until generation finishes and the result is returned in the response. Progress is reported on `/sdapi/v1/progress`, and a running generation is cancelled with `/sdapi/v1/interrupt`.
@@ -151,6 +152,10 @@ Disk and response outputs are controlled independently:
 - `send_video`, `send_frames`, and `send_thumbnail` select which artifacts are returned base64-encoded in the response.
 
 A video larger than the base64 size cap is returned with `video` empty and `video_path` set; the file is then downloaded with `GET /sdapi/v1/video/file?file={video_path}`. The file endpoint only serves paths inside the video output directory; anything else is rejected with `403 Forbidden`.
+
+### Video encoding
+
+The encoder is chosen with `mp4_codec`, the container with `mp4_ext`, and encoder settings with `mp4_opt`. `GET /sdapi/v1/video/codecs` lists the accepted presets: for each, the default container and the containers it can be written to, the default options and pixel format, whether it is compiled into the installed `av` package (`available`), and whether it needs a GPU or other device (`hardware`). A hardware encoder that is `available` still opens only where that hardware and its driver are present; `available` and `hardware` are `null` when `av` is not installed. No encoder is opened to build the list.
 
 Switching checkpoints through `override_settings` is not supported on this endpoint and is rejected with `400`; the model is selected per-request through `engine` and `model`, or switched beforehand with `POST /sdapi/v1/checkpoint`.
 
