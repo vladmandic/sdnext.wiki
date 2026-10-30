@@ -85,7 +85,7 @@ Mask controls handle masking and segmentation behavior, plus preview display opt
 
 ### Video
 
-Video controls let you process video frame by frame. Output formats are GIF, PNG, and MP4. You must select one to generate video output.
+Video controls let you process video frame by frame. The output is an animated GIF, an animated PNG, or a video encoded with one of the codec presets; `None` produces no video output.
 
 Some output modes expose additional options.
 
@@ -93,7 +93,7 @@ Some output modes expose additional options.
 
 - `Skip input frames`: Controls sampling interval. `0` processes every frame, `1` every other frame, `2` every third frame, and so on.
 
-- `Video file`: Select output type: animated GIF, animated PNG, or MP4 (via FFMPEG).
+- `Video codec`: Output type: animated GIF, animated PNG, or a codec preset such as `libx264` (H.264, the default); the file container follows the codec.
 
 - `Duration`: The length in seconds you want your output video to be.  
 

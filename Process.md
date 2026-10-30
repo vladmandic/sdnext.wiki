@@ -36,7 +36,7 @@ Upscale your image with the chosen model.
 
 ### Video
 
-Processes a bath or folder of images into a video, gif or png.
+Processes a batch or folder of images into a video encoded with one of the codec presets, an animated GIF or an animated PNG.
 
 ### Remove background
 

@@ -75,7 +75,7 @@ The Mask controls provide a wide range of options for masking, segmenting, and p
 
 #### Video
 
-The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF, PNG, and MP4. You must select one of these to have video output.  
+The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. The output is an animated GIF, an animated PNG, or a video encoded with one of the codec presets; `None` produces no video output.  
 With these simple controls, you can tweak your video output with surprising flexibility.  
 Some video output methods provide more controls, try them all.
 
@@ -83,7 +83,7 @@ Some video output methods provide more controls, try them all.
 
 - `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 0 would mean processing every frame, a setting of 1 would process every other frame, a setting of 2 would process every third frame, cutting the number of total frames by 2/3rds, and so on.
 
-- `Video file`: You select the type of output you want here, animated GIF (not JIF!), animated PNG, or MP4 video, all provided via FFMPEG of course.  
+- `Video codec`: The output type: animated GIF, animated PNG, or a codec preset such as `libx264` (H.264, the default); the file container follows the codec.  
 
 - `Duration`: The length in seconds you want your output video to be.  
 
