@@ -261,7 +261,7 @@ Legend:
 | DPM++ SDE               | DPMSolverMultistepScheduler          | Diffusers | [x]     | [x]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | DPM++ 2M SDE            | DPMSolverMultistepScheduler          | Diffusers | [x]     | [x]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | DPM++ 2M EDM            | EDMDPMSolverMultistepScheduler       | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
-| DPM++ Cosine            | CosineDPMSolverMultistepScheduler    | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
+| DPM++ Cosine            | CosineDPMSolverMultistepScheduler    | Diffusers | [ ]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
 | DPM SDE                 | DPMSolverSDEScheduler                | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | DPM++ Inverse           | DPMSolverMultistepInverseScheduler   | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | DPM++ 2M Inverse        | DPMSolverMultistepInverseScheduler   | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
