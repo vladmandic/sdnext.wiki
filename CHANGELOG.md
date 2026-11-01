@@ -1,34 +1,77 @@
 # Change Log for SD.Next
 
-## Update for 2026-10-27
+## Update for 2026-10-30
 
-### Highlights for 2026-10-27
+- **Video**
+  - a video save whose encoder refuses to open fails with the reason instead of crashing the server
+  - legacy video default is *h264* with its codec preset instead of *mpeg4* without options  
+    codec part of legacy *Video format* labels selects the encoder, api arguments keep working
+  - per-codec pixel format in codec presets, odd frame sizes cropped for 4:2:0 formats
+  - bt.709 colour conversion with colour tags, fractional frame rates kept
+  - *Videos convert for UI playback* converts through *pyav*, no ffmpeg binary needed
+  - *av* installs with the core requirements instead of on the first video save
+  - dlss: api and enso jobs use the ui codec defaults, slow-motion output plays slower
+  - remove *vaapi* codec presets, pypi *av* builds ship no vaapi encoders
+  - new endpoint `GET /sdapi/v1/video/codecs`
+  - one *pyav* path: both video writers share one encoder and every video reader decodes through *pyav* instead of *opencv*  
+    bt.709 clips read with the right colours on windows, rotated clips read upright, frame rates exact, clips without a frame count read
+  - *Video codec* in scripts, control and create video lists the codec presets, the container follows the codec  
+    settings saved under the old *Video format* labels reset to the default
+  - ltx condition video: skipping frames keeps the first frame
+  - mkv and webm frame counts read from each track's duration tag instead of a pass over the file, faster gallery thumbnails of long clips
+- **Fixes**
+  - process: show why a video run failed, report a missing input video
+  - save: configured output folder kept as given, only generated folder and file names are sanitized
+  - ui: refresh buttons call their method once per click
+  - video: output folder sanitized before numbering, video tab frames export writes on non-ascii paths on windows, xyz grid *Create video* saves again
+  - minimax: quantized *H3* repos decode again, their video vae loads through the diffusers class
+  - processing: a generation that fails reports *failed* with its error instead of *interrupted* and no longer returns or saves its last live preview, video api answers 500 with the error instead of 499
+  - offload: a job that fails inside the vae no longer leaves the vae on the gpu, after the job or after an unload
+  - gallery: thumbnails and previews for webm, mkv, mov, avi and ts videos, not only mp4, webm videos listed
+  - api: ts video files served as *video/mp2t*
+  - minimax: webm, mkv and ts files accepted as reference videos
+  - save: *Save metadata to JSON file* appends one line per image to a json lines file instead of rewriting the whole log, an existing *.json* log is left as it is
+  - save: an image save that fails no longer stops every later save
+  - save: a generated folder or file name starting with a letter and a colon stays inside the output folder on windows
+  - save: *[datetime<format>]* and *[hasprompt<...>]* filename tokens apply their arguments again instead of being written as typed
+  - hdr: the 16-bit hdr image saves on windows paths with non-ascii characters
+  - processing: hires on modular pipelines that take condition images (*FLUX.3 Klein*) runs at the hires size instead of the base size, with live previews at that size
+  - processing: a negative prompt the pipeline takes no input for is reported once per job instead of dropped silently
+  - models: gated repo access check sends the token stored by *hf auth login*, no more *401* error on each load while downloads authenticate
+  - preview: live previews of v-prediction models use the v-prediction estimate instead of the epsilon one
+  - samplers: *Euler SGM* and *DC Solver* use the model's prediction type instead of forcing *sample* and *epsilon*, *DPM++ Cosine* no longer fails on its first step
+
+## Update for 2026-10-29
+
+### Highlights for 2026-10-29
 
 *What's new in this release?*
-- One new base model: ***Bria FIBO 2.0** and improvements to **MOSS-Image** and **Ming-Image** workflows  
-- Major improvements to **Prompt Enhance** functionality to make it more versatile and cover usage in new structured/json based prompts  
-- New playground feature **Story Mode**  
-- Updates to **AI Coding** instructions and skills: try your favorite model/tool on SD.Next, you might be surprised how quickly it adapts and performs  
-- Codebase cleanup: removed deprecated options that were left as legacy remnants  
-- And many more smaller improvements and fixes...  
+- New base model: **Bria FIBO 2.0** and improvements to **MOSS-Image** and **Ming-Image** workflows
+- Major improvements to **Prompt Enhance** functionality to make it more versatile and cover usage in new structured/json based prompts
+- New playground feature **Story Mode**
+- Expanded native **LoRA** support with compatibility for multiple model types
+- Updates to **AI Coding** instructions and skills: try your favorite model/tool on SD.Next, you might be surprised how quickly it adapts and performs
+- Codebase cleanup: removed deprecated options that were left as legacy remnants
+- And many more smaller improvements and fixes...
 
 > [!IMPORTANT]
 > Python 3.10 is end-of-life as of October 2026!
 
-See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) below for full details
+See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) below for full details...
 
 [Home](https://vladmandic.github.io/sdnext/) | [ChangeLog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
-  
-### Details for 2026-10-27
+
+### Details for 2026-10-29
 
 - **Models**
   - [Bria FIBO 2.0](https://huggingface.co/briaai/Fibo-2.0-dev) *Dev* base and *Edit Turbo* distilled variants  
     *architecture*: 8.1B flow-matching transformer with Qwen3-VL-4B text-encoder  
     *note*: this is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated)  
     *note*: BriaFIBO is designed to work with highly structured [JSON prompts](https://docs.bria.ai/vgl#5-schema-reference)  
-    if you provide a simple string-based prompt, sdnext will convert it to naive JSON, but it will be sub-optimal  
+    a plain string prompt is read as a short description, a form the model was also trained on, but a structured caption gives far more control  
+    *note*: single-file transformers in the ComfyUI layout load through the UNET selector and LoRAs load through the native loader  
   - [OpenMOSS MOSS-Image](https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base) add *sdnq-uint4* pre-quants and add *image2image* and *inpaint* workflows  
-    *note*: model is trained with highly shifted sigma, so its not ideal for expected i2i results  
+    *note*: model is trained with highly shifted sigma, so its not ideal for i2i workflows  
     *note*: this also unlocks use in hires/refine/detailer workflows  
   - [lodestones Kromoss](https://huggingface.co/lodestones/Kromoss) fine-tune of MOSS-Image  
   - [inclusionAI Ming-Image Design 0.1](https://huggingface.co/OzzyGT/ming_image_0_1_design_diffusers) add *ref-image* workflow  
@@ -52,7 +95,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
     *note*: this is a playground thing, dont expect full cartoon level quality in a single shot  
 - **LoRA**
   - major cleanup of older lora code and full switch to *native-dispatcher* introduced last month
-  - native dispatcher: *sd, sdxl, sd3, f1, f2, f3, chroma, zimage, ernieimage, anima, krea2, minimaxh3, qwen21, moss, boogu*
+  - native dispatcher: *sd, sdxl, sd3, f1, f2, f3, chroma, zimage, ernieimage, anima, krea2, minimaxh3, qwen21, moss, boogu, fibo2, ideogram4*
 - **Metadata**
   - improve model hash info for all models
   - add unet hash if using custom unet/dit
@@ -60,9 +103,15 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
 - **DLSS**
   - use streaming for DLSS video processing  
     allows near-infinite video length without excessive memory usage  
+  - allow custom video codecs and options
 - **MicroDecoder**
   - add support for additional vae families  
     supported: *sd, sdxl, sd3, f1, f2, hy, dcae, mage, qwen, qwen21, wan21, wan22, minimaxh3, cog, sefi*  
+    too see how different vae families map to different models, see <https://huggingface.co/SD-Next/MicroDecoder>  
+- **Video**
+  - add option in *Settings -> Media Options -> Videos convert for UI playback*  
+    depencing on choice of codec and settings some generated videos may not be playable in browser  
+    this allows sdnext to convert generated video to a temporary copy for ui playback  
 - **Wiki**
   - updates to: `Scheduler`, `Models`, `Model-Support`, `Docker`, `AMD-ROCm`, `AMD-MIOpen`, `Detailer`, `LoRA`, `LoRA-Technical`
 - **Docker**
@@ -83,6 +132,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
     removed: `subseed, subseed_strength, seed_resize_from_h/w, do_not_reload_embeddings, nan_skip, inpainting_mask_weigtht, initial_noise_multiplier, inpainting_fill, te_complex_human_instruction, te_use_mask, firstphase_width, firstphase_height`  
 - **Fixes**
   - api: return complete set in GET /sdapi/v1/options, thanks @Jackmeson1
+  - bria: fibo 2 inpaint masks reach the pipeline, caption text draws with the repo fonts, the text encoder is shared with qwen3-vl-4b
   - caption: get/set attention fallbacks
   - cogview: support offloading
   - dlss: save once when running as extras
@@ -91,6 +141,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
   - launch: dont overwrite existing LD_LIBRARY_PATH
   - lora: bias deltas no longer refused when the model is quantized or native fuse is off
   - lora: resolve a/b peft keys, thanks @li-lizhe
+  - lora: trim zero-padded input columns of fused-layout deltas to the module width
   - mageflow: load single-file transformers, including low-rank modulation checkpoints (MageTrail 0.3+)
   - microdecoder: improve error handling
   - microdecoder: warn once on errors
@@ -111,9 +162,11 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
   - sdnq: attention dtype and mask fixes
   - seedvr: unblock usage on non-cuda devices
   - state: race condition when settings are changed while generate is running
+  - styles: json prompts keep their braces when extra-network tags follow them
   - ui: fallback template load method when running on older server
   - ui: autohide panels
   - unet: hash on first load
+  - video: gradio do not recode video in-place
   - wan: loading route changes video frame count, thanks @Jackmeson1
 
 ## Update for 2026-10-18
