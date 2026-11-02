@@ -2,6 +2,8 @@
 
 Chat is a user interface that allows you to interact with the system in a conversational manner  
 
+![ChatInterfaceScreenshot](https://github.com/user-attachments/assets/c1396b5c-b1f4-47b6-a14a-49ec76080fad)
+
 > [!NOTE]
 > Chat is currently implemented for image generation workflows  
 
@@ -45,10 +47,13 @@ Chat messages represent individual interactions within a chat session:
 Run `help` for a list of available chat commands and their usage.
 
 ### Process
+
 Choose a context and control active work
-- title `name`: Read or set the current session name
-- context `value`: Select the active context
-- run/generate/start `count`: Start the current process and optionally repeat it n times
+- title `[name]`: Read or set the current session name
+- context `<value>`: Select the active context
+- clear: Clear displayed messages without changing session history
+- run `[count]`: Run image generation 1-10 times (default: 1)
+- generate/start: Start the current process once
 - schedule: Add the current image or video generation to the scheduler
 - cancel/abort/stop/interrupt: Stop the current process
 - pause: Pause the current process
@@ -58,49 +63,56 @@ Choose a context and control active work
 - last/details: Show active parameters from the last processing run
 
 ### Params
+
 Set, inspect, and reset context parameters
-- prompt `value`: Set the prompt
-- negative `value`: Set the negative prompt
-- set `key` `value`: Set a value or list session values
-- get `key`: Get a value or list session values
-- params: List valid parameter keys for the current context
+- prompt `<value>`: Set the prompt
+- negative `<value>`: Set the negative prompt
+- set `[key] [value]`: Set a value or list session values
+- get `[key]`: Get a value or list session values
+- params/args: List valid parameter keys for the current context
 - reset: Restore parameter defaults.
 
 ### References
+
 Upload and manage reference images and command text
-- use/file `path`: Import a server-local text or image file
+- use/file `<path>`: Import a server-local text or image file
 - image list: List available session images
 - image save: Save all images from the latest result batch
-- image `number`: Select image `number` as active
+- image `<number[,number...]>`: Select one or more images as active inputs
 - image reuse: Select results image as next input image
-- image clear: Clear the active image
+- image clear: Clear active image inputs
 - meta/exif/metadata: Inspect metadata for the last image
 
 ### Helpers
+
 List available options
 - list `key`: Show valid choices
 
 ### Global
+
 Read or change settings shared across sessions
-- model `model` `unet`: Show or change the model and optional UNet
-- opts `key` `value`: Read or update global options
+- model `[model] [unet]`: Show or change the model and optional UNet
+- opts `[key] [value]`: Read or update global options
 
 ### Server
+
 Query runtime, device, memory, and storage details
 - info/ver/version: Show runtime version details
 - gpu/smi: Show GPU metrics
 - mem/memory: Show RAM, CUDA, and model usage
 - status: Show server status and progress
 - storage: Show storage usage
-- db: Compact chat database and show its status, size and utilization
+- db: Compact the Chat database and show database statistics
 
 ## Example:
 
 *Example session commands*
 
 Upload it to chat using "Attach file", drag & drop, copy & paste  
-Or Refer to the file by path: `file tmp/chat.txt`  
+Or Refer to the file by path for example: `file tmp/chat.txt`  
 Or simply type those commands directly into the chat in a conversational manner  
+
+### Example: Text-to-Image
 
 ```cmd
     # check system
@@ -126,7 +138,11 @@ Or simply type those commands directly into the chat in a conversational manner
     set width 960
     set height 1280
     set styles "Cycle Style"
+
+    # print active parameters
     set
+
+    # set prompt
     prompt "cute android on a futuristic city rooftop at sunset"
 
     # run generate
@@ -143,6 +159,36 @@ Or simply type those commands directly into the chat in a conversational manner
     info
 ```
 
+### Example: Image Editing
+
+```cmd
+    title edit session
+
+    # load edit model as we can use multiple reference images
+    # model will be matched based on string dont need to enter full name
+    model klein-9b
+
+    # upload images using path, you can also drag & drop or paste them directly into the chat
+    file path/to/first_image.jpg
+    file path/to/second_image.jpg
+
+    # check if images are both present
+    image list
+
+    # select both
+    image 1,2
+
+    # set prompt
+    prompt "change the background in the first image to match the second image"
+
+    # run generate
+    generate
+
+    # set result image as input image for further edits
+    image reuse
+    prompt "change hair color to blonde"
+    generate
+```
 
 ## Settings
 
@@ -150,6 +196,23 @@ Chat has only the following settings:
 - Chat enabled: globally enable/disable chat feature
 - Chat upload directory: specify the folder for chat artifacts; leave empty for default temporary location
 - Chat database directory: specify the folder for chat database; leave empty for default location `models/chat`
+
+## Technical
+
+- Uses SQLite as its underlying database for storing chat history and metadata
+- Stores chat artifacts such as uploaded files and generated images in the specified directory
+- Uses SD.Next API for all operations, no dependency on Gradio
+- Available in ModernUI or via API, not available in StandardUI
+
+## API
+
+Chat endpoints use the `/sdapi/v1/chat` prefix and are grouped under the `Chat` tag in the generated OpenAPI documentation.
+
+- `GET` / `POST` `/sessions`: List or create sessions.
+- `GET` / `PATCH` / `DELETE` `/sessions/{session_id}`: Read, update, or delete a session; `POST` `/sessions/{session_id}/restore` restores it.
+- `POST` `/sessions/{session_id}/messages`: Submit a message or command; `PATCH` `/sessions/{session_id}/messages/{message_id}` edits a message.
+- `POST` `/sessions/{session_id}/files`: Upload a file to a session.
+- `/sessions/{session_id}/artifacts/{artifact_id}` routes provide artifact content (`GET .../content`), open-folder and save actions (`POST`), and deletion (`DELETE`).
 
 ## Roadmap
 
