@@ -20,7 +20,8 @@ Chat session represents a single conversation with the system:
 
 > [!TIP]
 > Although Chat is primarily designed for interactive use,  
-> it also supports scripting for fully automated workflows
+> it also supports scripting for fully automated workflows  
+> or monitoring and inspecting server state  
 
 ### Session Persistence
 
