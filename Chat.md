@@ -18,6 +18,12 @@ Chat session represents a single conversation with the system:
 > You can have separate sessions for different projects that have different model parameters
 > switching between them will activate the corresponding parameters for each session 
 
+> [!TIP]
+> Although Chat is primarily designed for interactive use,  
+> it also supports scripting for fully automated workflows
+
+### Session Persistence
+
 Things that are stored per chat session include:
 - Active context
 - Server settings
