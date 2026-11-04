@@ -189,6 +189,7 @@ Has significantly higher performance on GPUs, CPUs or NPUs with INT8 or FP8 supp
 Having a working Triton or Inductor install is highly recommended.  
 
 **Supported GPUs**  
+
 - **Nvidia**  
   Requires Turing (RTX 2000) or newer GPUs for INT8 matmul.  
   Requires Ada (RTX 4000) or newer GPUs for FP8 matmul.  
@@ -212,7 +213,8 @@ Recommended quant type to use with this option is `int8` for quality and better 
 INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs.  
 Recommended quant type for FP8 matmul is `float8_e4m3fn`.  
 
-Notes:
+Notes:  
+
 - `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.  
   But it is better to keep it enabled if you have access to Triton as Triton eliminates the overhead from this option.  
 - NPUs and CPUs that doesn't support AVX-512 requires OpenVINO for Quantized MatMul.  

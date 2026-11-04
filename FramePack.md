@@ -52,6 +52,7 @@ Supports 3 modes of operation:
 ## Variants
 
 Both FramePack variants are based on the HunyuanVideo model, but use different generation approaches:  
+
 - **Bi-directional** model: *default*  
   Runs generation in reverse order and assembles video  
 - **Forward-only** model: *F1*  
@@ -83,6 +84,7 @@ Each line in **section prompts** is used as a separate prompt suffix.
 For example, with 3 sections and 3 lines, each section uses one different line.  
 
 *Example*:  
+
 - main prompt: *astronaut on the moon*  
 - section prompts:  
   - line-1: *walking*  
@@ -106,7 +108,7 @@ By default, the model does not save image files, but this can be enabled in vide
 > [!TIP]
 > Hardware-accelerated codecs (e.g. `hevc_nvenc`) will be at the top of the list  
 > Use hardware-accelerated codecs whenever possible  
->
+
 > [!WARNING]
 > Video encoding can be memory-intensive depending on codec and frame count.  
 
@@ -130,6 +132,7 @@ In that case, you may want to save raw frames as a `safetensors` file and use a 
 > `python encode-video.py`
 
 Allows you to:  
+
 - Export frames from a `safetensors` file as individual images.  
   These can be used for further processing or to manually create a video from an image sequence with `ffmpeg`.  
 - Encode frames from a `safetensors` file into video using `cv2`.  

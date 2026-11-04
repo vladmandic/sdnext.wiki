@@ -10,7 +10,9 @@ If you save results to file, they are written next to each source image with a `
 
 Uses VLM (Vision Language Model) models to generate image captions. A VLM is an LLM (large language model) with a vision component for image analysis.  
 You can use a predefined prompt such as *MORE DETAILED CAPTION* or enter a custom prompt.  
+
 For example:  
+
 - *describe the background of the image*  
 - *does the image contain a person?*  
 

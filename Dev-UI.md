@@ -20,9 +20,11 @@ UI components are written in **TypeScript** and located in 3 separate locations 
 > [!NOTE]
 > Depending on the scope of your changes, your contribution may involve one or more of these repositories.
 
-> [!IMPORTANT] Any changes to the code requires rebuild to be visible in the application.
+> [!IMPORTANT]
+> Any changes to the code requires rebuild to be visible in the application.
 
-> [!WARNING] Do not edit built files, always edit source files and run the build command to generate the built files.
+> [!WARNING]
+> Do not edit built files, always edit source files and run the build command to generate the built files.
 
 ## Requirements
 
@@ -42,13 +44,15 @@ pnpm install
 All build commands are defined in `package.json` and can be run with `pnpm run <command>`.
 
 To create production builds:
+
 - `build:core` - builds core UI components and StandardUI
 - `build:modernui` - builds ModernUI components
 - `build:kanvas` - builds Kanvas components
 - `build` - builds all UI components
 
 To run development builds with watch mode that automatically rebuilds on file changes:
-- `dev:ui` - builds ModernUI components with watch mode
+  
+- `dev:ui` - builds core UI components with watch mode
 - `dev:modernui` - builds ModernUI components with watch mode
 - `dev:kanvas` - builds Kanvas components with watch mode
 
@@ -85,6 +89,7 @@ To run development builds with watch mode that automatically rebuilds on file ch
 
 When calling UI methods from **Python** using **Gradio** `_js=...` interface,  
 the method must be:
+
 1. Exposed in the `window` object
 2. Registered in `ui/globals.d.ts`
 

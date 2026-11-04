@@ -158,7 +158,8 @@ In that case, please check system logs for more information:
 ## Tracebacks
 
 If runtime error occurs during SD.Next processing, traceback will be printed in the console output  
-Level of information in the traceback can be further increased by setting env variables:
+Level of information in the traceback can be further increased by setting env variables:  
+
 - `SD_TRACELINES`: number of extra lines to show around the error line
 - `SD_TRACEFRAMES`: number of frames to show in the traceback
 - `SD_TRACEWIDTH`: width of the traceback output

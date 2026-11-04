@@ -74,7 +74,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 > Not all quantization engines are available on all platforms, see notes below for details!  
 > Using any quantization engine for the first time may result in failure as required libraries are downloaded and installed  
 > Restart SD.Next and try again if you encounter any issues  
->
+
 > [!TIP]
 > If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibility.  
 > See [WSL Wiki](WSL) for more details

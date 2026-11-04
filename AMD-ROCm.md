@@ -240,7 +240,8 @@ CD SD.Next folder
 pip install triton-windows==3.7.1.post27
 ```
 
-> \[!IMPORTANT\] 📌 Prior to running SD.Next, for Triton-Windows to work, The C++ runtime engine environment needs to be installed.
+> [!IMPORTANT]
+> Prior to running SD.Next, for Triton-Windows to work, The C++ runtime engine environment needs to be installed.
 
 Usually a full installation of the Microsoft Visual Studio  is required, instead here is a lightweight alternative that only installs the required C++ runtime engine and it's requirements, instead of the entire Visual Studio IDE.
 

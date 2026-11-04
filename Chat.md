@@ -26,12 +26,13 @@ Chat session represents a single conversation with the system:
 ### Session Persistence
 
 Things that are stored per chat session include:
-- Active context
-- Server settings
-- Model selection
-- Process parameters
-- Uploaded images
-- Chat history
+
+- Active context  
+- Server settings  
+- Model selection  
+- Process parameters  
+- Uploaded images  
+- Chat history  
 
 > [!IMPORTANT]
 > Chat parameters are maintained separately and do not rely on UI state
@@ -43,9 +44,11 @@ Things that are stored per chat session include:
 ## Chat Messages
 
 Chat messages represent individual interactions within a chat session:  
+
 - Messages are stored in the chat database and associated with their respective session  
 - Chat interface is a rich-media interface  
   You can upload, drag&drop or paste images directly into the chat messages  
+
 - Chat messages can also read a text file as a script  
   Same commands work when scripted or entered interactively.
 
@@ -102,8 +105,9 @@ List available options
 ### Global
 
 Read or change settings shared across sessions
-- model `[model] [unet]`: Show or change the model and optional UNet
-- opts `[key] [value]`: Read or update global options
+
+- model `[model] [unet]`: Show or change the model and optional UNet  
+- opts `[key] [value]`: Read or update global options  
 
 ### Server
 

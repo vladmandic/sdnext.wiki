@@ -43,7 +43,7 @@ At the moment, Nunchaku supports following models:
 > SD.Next will auto-download Nunchaku's prequantized modules as needed on first access  
 > Nunchaku replaces a model's DiT module with a custom pre-quantized module.  
 > Any model fine-tune is ignored.  
->
+
 > [!NOTE]
 > For FLUX.1, Nunchaku supports multiple base models:
 > - Black-Forrest FLUX.1 Dev and Schnell  

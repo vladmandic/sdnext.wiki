@@ -10,7 +10,9 @@ SD.Next implements modular pipelines in a way that allows for seamless integrati
 Because some of the new features are only available in modular pipelines, and some of the existing features are only available in standard pipelines  
 
 Some pipelines are modular-only, some are standard-only and some are available in both formats  
+
 Examples: 
+
 - Standard-only: *Krea-2, Anima*
 - Modular-only: *MiniMax*
 - Hybrid: *Z-Image*

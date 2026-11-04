@@ -1,6 +1,7 @@
 # Docker
 
 SD.Next includes base Dockerfiles for these platforms:  
+
 - [nVidia CUDA](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.cuda)  
 - [AMD ROCm](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.rocm)  
 - [Intel IPEX](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.ipex)  
@@ -34,7 +35,7 @@ If you make changes to `Dockerfile` or update **SD.Next**, you will need to rebu
 
 > [!IMPORTANT]
 > Build process should be done on a system where **SD.Next** was started at least once to download all required submodules before docker copy process  
->
+
 > [!TIP]
 > If you want to include any extensions in the docker image, install/clone them into `/extensions` folder before building the image
 
@@ -198,7 +199,7 @@ docker run \
 > Parameter `--gpus all` is required to expose nVidia CUDA GPU from parent host to the container  
 > For other platforms, use refer to official documentation and use appropriate parameters  
 > For example, AMD uses `--device /dev/dri` and `--device /dev/kfd`  
->
+
 > [!TIP]
 > Param `--detach` will run container in background  
 > If you want troubleshoot startup and see logs in the console directly, remove `--detach` parameter  
@@ -319,7 +320,7 @@ docker run --name pytorch --rm --gpus all -it pytorch/pytorch:2.5.1-cuda12.4-cud
 > [!WARNING]
 > URLs below are examples for **Ubuntu 24**
 > Check your Linux distribution and version and use appropriate packages instead
->
+
 > Docker
 
 ```shell

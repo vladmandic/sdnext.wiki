@@ -10,6 +10,7 @@
 
 The original Ideogram-4 model was released in pre-quantized **FP8** and **NF4** variants only  
 SD.Next ships Ideogram-4 with 
+
 - **BF16** weights so users can experiment with any type of quantization using native quantization-during-load features.
 - **SDNQ UINT4** pre-quantized weights for users who want to use it immediately without experimenting with quantization.
 
@@ -26,6 +27,7 @@ Ideogram-4 is trained on 2MP images and can generate native 2k resolution withou
 ## Components
 
 Ideogram-4 consists of:
+
 - `text-encoder`: *qwen-3-vl-8b*
 - `transformer`: primary 9b transformer
 - `unconditional_transformer`: second 9b transformer

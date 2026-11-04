@@ -10,7 +10,8 @@ The core repo contains the main application code and default UI components
 Entire server-side code is written in **Python**.  
 UI components are written in **TypeScript**.  
 
-Folders:
+Folders:  
+
 - `modules/` - main application code  
   this is core of SD.Next  
 - `pipelines` - model pipeline definitions and related code  

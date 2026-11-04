@@ -135,8 +135,6 @@ This includes SD and SD-XL. at last! You won't ever need the ControlNet extensio
 This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help.
 
 <br>
-<br>
-<br>
 
 ## Process/Visual query
 
@@ -158,8 +156,6 @@ Currently supported models:
   - Base
   - Large
 
-<br>
-<br>
 <br>
 
 ## LCM
@@ -192,8 +188,6 @@ As they have the same name, we recommend doing them one at a time and then renam
 - The `cli/lcm-convert.py` script can convert any SD 1.5 or SD-XL model to an LCM model by baking in the LoRA and uploading to Huggingface
 
 <br>
-<br>
-<br>
 
 ## LoRA
 
@@ -214,8 +208,6 @@ The weight indicates the amount of effect it has on your image generation.
 
 - LoRAs are pipeline-specific. SD 1.5 LoRAs are not compatible with SDXL pipelines and vice versa; using the wrong type will produce an error.
 
-<br>
-<br>
 <br>
 
 ## HiDiffusion
@@ -247,8 +239,6 @@ Check the HiDiffusion checkbox in the SD.NEXT webUI in either the Text, Image or
 <!-- Add image here -->
 
 <br>
-<br>
-<br>
 
 ### Detailer
 
@@ -277,8 +267,6 @@ Face Hires has a number of tunable parameters in settings under the postprocessi
 - Face padding: when cropping face, add padding around it.
 <br>
 <!-- Add image here -->
-<br>
-<br>
 <br>
 
 ## Second pass
@@ -309,8 +297,6 @@ Refiner will only start if you have selected a refiner model in "Execution & Mod
 <!-- Add image here -->
 
 <br>
-<br>
-<br>
 
 ## Styles
 
@@ -328,8 +314,6 @@ You can select a style under the generation controls:
 You can add your own styles in `.\*Your SD.NEXT directory*\models\styles`
 
 <br>
-<br>
-<br>
 
 ## CLIP Skip
 
@@ -342,8 +326,6 @@ CLIP Skip controls how many layers of the CLIP text encoder are skipped when pro
 You can enable clip skip in the advanced tab in the image generation settings. The default is 1, but also a very popular value is 2 and lots of models are compatible with it. <br>
 <!-- Add image here -->
 
-<br>
-<br>
 <br>
 
 ## Embedding
@@ -362,8 +344,6 @@ You can either access the embedding in the networks menu or you can type it your
 
 You can add your embeddings in `.\*Your SD.NEXT directory*\models\embeddings`
 
-<br>
-<br>
 <br>
 
 ## Upscaling
@@ -408,8 +388,6 @@ Anime:
 - **RealESRGAN 4x+ Anime6B**
 
 <br>
-<br>
-<br>
 
 ## Samplers
 
@@ -430,8 +408,6 @@ Below is a screenshot of all the samplers SD.Next provides:
 <!-- Add image here -->
 
 <br>
-<br>
-<br>
 
 ## PAG
 
@@ -447,8 +423,6 @@ You can enable PAG by setting the attention guidance slider above 0. The attenti
 <!-- Add image here -->
 
 <br>
-<br>
-<br>
 
 ## Interrogate
 
@@ -462,8 +436,6 @@ You can find the interrogate option on the process tab under "Interrogate image"
 <br>
 <!-- Add image here -->
 
-<br>
-<br>
 <br>
 
 ## VAE
@@ -482,8 +454,6 @@ You can change the VAE in the settings in "Execution & Models". <br>
 You can add the VAE's in `.\*Your SD.NEXT directory*\models\VAE`.
 
 <br>
-<br>
-<br>
 
 ## CFG scale
 
@@ -499,8 +469,6 @@ But this does not mean that the value should always be set to maximum, as more g
 Simply use the CFG scale slider in the image generation settings. <br>
 <!-- Add image here -->
 
-<br>
-<br>
 <br>
 
 ## Live Preview
@@ -536,6 +504,4 @@ TAESD is very tiny autoencoder which uses the same "latent API" as Stable Diffus
 
 Uses the entire VAE to decode the full resolution image as preview during the generation, this is by far the slowest of the other 3 options.
 
-<br>
-<br>
 <br>

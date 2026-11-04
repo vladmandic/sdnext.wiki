@@ -8,19 +8,22 @@ LoRA (Low-Rank Adaptation) is a method for fine-tuning generative AI models with
 - **The problem**: Fine-tuning a large model like Stable Diffusion to learn new styles or concepts usually needs significant compute and storage.
 
 **The LoRA Solution:**  
-- Instead of changing all model parameters, LoRA trains a small subset.
-- Think of it as a removable style layer that can be applied only when needed.
-- This keeps the base model behavior intact while enabling targeted customization.
+
+- Instead of changing all model parameters, LoRA trains a small subset.  
+- Think of it as a removable style layer that can be applied only when needed.  
+- This keeps the base model behavior intact while enabling targeted customization.  
 
 **Why it’s Cool:**
-- Efficient: It uses way less memory and is faster than traditional fine-tuning methods.
-- Flexible: You can train multiple LoRA "filters" for different styles or concepts and swap them in and out without modifying the base model.
-- Compatible: LoRA modules can be shared or reused easily, so artists and developers can collaborate or try out others’ custom styles.
+
+- Efficient: It uses way less memory and is faster than traditional fine-tuning methods.  
+- Flexible: You can train multiple LoRA "filters" for different styles or concepts and swap them in and out without modifying the base model.  
+- Compatible: LoRA modules can be shared or reused easily, so artists and developers can collaborate or try out others’ custom styles.  
 
 **Example Use Case**  
-- Say you want to teach a model to draw in the style of a fictional artist.
-- You can train a LoRA on a small set of sample images in that style.
-- Once trained, load the LoRA module and the model can generate images in that style.
+
+- Say you want to teach a model to draw in the style of a fictional artist.  
+- You can train a LoRA on a small set of sample images in that style.  
+- Once trained, load the LoRA module and the model can generate images in that style.  
 
 In short, LoRA helps you teach models new behavior without changing the original model or requiring heavy hardware.
 
@@ -29,24 +32,25 @@ In short, LoRA helps you teach models new behavior without changing the original
 There are many LoRA types. Common ones include LoRA, DoRA, LoCon, HaDa, gLoRA, LoKR, and LyCORIS.
 
 They differ in:
-- Which model components are trained (typically UNet, sometimes text encoder)
-- Which layers are trained
-- Which algorithm is used to extract LoRA weights
+
+- Which model components are trained (typically UNet, sometimes text encoder)  
+- Which layers are trained  
+- Which algorithm is used to extract LoRA weights  
 
 > [!WARNING]
 > LoRA must always match base model used for its training  
 > For example, you cannot use SD1.5 LoRA with SD-XL model  
 > A LoRA whose weights do not fit the loaded model is refused as a whole and reported in the log as `not loaded`  
->
+
 > [!WARNING]
 > SD.Next attempts to automatically detect and apply the correct LoRA type.  
-> However, new LoRA types appear regularly.
+> However, new LoRA types appear regularly.  
 > If you find LoRA that is not compatible, please report it so we can add support for it.  
 
 ## How to use?
 
-- UI: Open the Networks tab, select a LoRA, and it is added to the prompt.
-- Manual: Add `<lora:lora_name:strength>` to the prompt, then select the LoRA to use.
+- UI: Open the Networks tab, select a LoRA, and it is added to the prompt.  
+- Manual: Add `<lora:lora_name:strength>` to the prompt, then select the LoRA to use.  
 
 ### Trigger words
 
@@ -57,10 +61,10 @@ You can combine any number of LoRAs in a single prompt to get the desired output
 
 > [!TIP]  
 > If you want to automatically apply trigger words/tags to prompt, you can use `auto-apply` feature in *"Settings -> Networks"*  
->
+
 > [!TIP]
 > You can change the strength of the lora by changing the number `<lora:name:x.x>` to the desired number  
->
+
 > [!TIP]
 > If you're combining multiple LoRAs, you can also "export" that as a single lora via *"Models -> Extract LoRA"*  
 
@@ -117,9 +121,10 @@ Example:
 A log warning with `unmapped=N` means part of the LoRA targets layers the loaded model does not have, for example guidance layers of a FLUX.1-dev LoRA on FLUX.1-schnell; the rest of the LoRA is applied.
 
 For any LoRA related issues, please follow the below procedure:
-- set environment variable `SD_LORA_DEBUG=true`
-- start SD.Next as usual and run it until problem occurs
-- create [GitHub issue](https://github.com/vladmandic/sdnext/issues)
+
+- set environment variable `SD_LORA_DEBUG=true`  
+- start SD.Next as usual and run it until problem occurs  
+- create [GitHub issue](https://github.com/vladmandic/sdnext/issues)  
 - upload full `sdnext.log` as well as any console exception messages  
 
 ## LoRA Loader Settings
@@ -130,8 +135,9 @@ All settings are available in *Settings -> Extra Networks -> LoRA*.
 ### Loading Method
 
 **LoRA load using Diffusers method** (`lora_force_diffusers`)
-- When *disabled* (default): Uses SD.Next's native LoRA implementation
-- When *enabled*: Uses HuggingFace Diffusers' built-in LoRA support
+
+- When *disabled* (default): Uses SD.Next's native LoRA implementation  
+- When *enabled*: Uses HuggingFace Diffusers' built-in LoRA support  
 
 > [!NOTE]
 > A LoRA that loads only with this setting enabled points to a format the native loader does not read yet.
@@ -143,18 +149,23 @@ Fusing merges LoRA weights directly into the model instead of applying them on-t
 This reduces memory usage since no backup weights are stored.
 
 **LoRA native fuse with model** (`lora_fuse_native`)
-- Applies when using the native loading method
-- Default: *enabled*
+
+- Applies when using the native loading method  
+- Default: *enabled*  
 
 **LoRA diffusers fuse with model** (`lora_fuse_diffusers`)
-- Applies when using the Diffusers loading method
-- Enables torch.compile compatibility
-- Default: *disabled*
+
+- Applies when using the Diffusers loading method  
+- Enables torch.compile compatibility  
+- Default: *disabled*  
 
 > [!WARNING]
-> **Fused LoRA effects can persist after removal**
-> Fusing writes the LoRA into the model weights and removal subtracts it again; on a bf16 model the rounding of the two writes can leave a faint trace. A LoRA whose delta depends on the weight (DoRA, OFT, GLoRA, IA3) is restored from a stored copy and leaves none.
-> To fully restore the original model, use *System -> Reload Model*. A removed LoRA whose style stays clearly visible is worth a report, with the file and the model.
+> **Fused LoRA effects can persist after removal**  
+> Fusing writes the LoRA into the model weights and removal subtracts it again;  
+> on a bf16 model the rounding of the two writes can leave a faint trace.  
+> A LoRA whose delta depends on the weight (DoRA, OFT, GLoRA, IA3) is restored from a stored copy and leaves none.  
+> To fully restore the original model, use *System -> Reload Model*.  
+> A removed LoRA whose style stays clearly visible is worth a report, with the file and the model.  
 
 ### Other Settings
 
