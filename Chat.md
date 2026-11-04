@@ -57,6 +57,12 @@ Run `help` for a list of available chat commands and their usage
 Prefix a command with `/` to show composer suggestions, for example `/` or `/help` or `/set`  
 After `set ` or `get`, type a parameter prefix to complete a name available in the active context  
 
+All commands that expect a `<value>` support multiple input formats:  
+- `key value`, `key to value`, `key=value`, and `key: value`  
+
+When value is a choice, it accepts a unique partial match as long as the choice value can be uniquely identified  
+For example, *"model klein-9b"* will load `Flux.2-Klein-9B-sdnq-uint4` if that is the only model that matches the string  
+
 ### Process
 
 Choose a context and control active work
@@ -81,7 +87,7 @@ Set, inspect, and reset context parameters
 - prompt `<value>`: Set the prompt  
 - negative `<value>`: Set the negative prompt  
 - prefix `` ` ``, `'`, `"` or `>` to set the prompt directly; the leading marker is removed
-- set `[key] [value]`: Set a value or list session values; choice values accept a unique partial match, while ambiguous matches list candidates
+- set `[key] [value]`: Set a value or list session values  
 - get `[key]`: Get a value or list session values  
 - params/args: List valid parameter keys for the current context  
 - reset: Restore parameter defaults  
@@ -122,7 +128,7 @@ For example:
 Read or change settings shared across sessions
 
 - model `[model] [unet]`: Show or change the model and optional UNet  
-- opts `[key] [value]`: Read or update global options  
+- opts `[key] [value]`: Read or update global options
 
 ### Server
 
