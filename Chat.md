@@ -48,13 +48,14 @@ Chat messages represent individual interactions within a chat session:
 - Messages are stored in the chat database and associated with their respective session  
 - Chat interface is a rich-media interface  
   You can upload, drag&drop or paste images directly into the chat messages  
-
 - Chat messages can also read a text file as a script  
-  Same commands work when scripted or entered interactively.
+  Same commands work when scripted or entered interactively  
 
 ## Commands
 
-Run `help` for a list of available chat commands and their usage.
+Run `help` for a list of available chat commands and their usage  
+Prefix a command with `/` to show composer suggestions, for example `/` or `/help` or `/set`  
+After `set ` or `get`, type a parameter prefix to complete a name available in the active context  
 
 ### Process
 
@@ -79,7 +80,8 @@ Set, inspect, and reset context parameters
 
 - prompt `<value>`: Set the prompt  
 - negative `<value>`: Set the negative prompt  
-- set `[key] [value]`: Set a value or list session values  
+- prefix `` ` ``, `'`, `"` or `>` to set the prompt directly; the leading marker is removed
+- set `[key] [value]`: Set a value or list session values; choice values accept a unique partial match, while ambiguous matches list candidates
 - get `[key]`: Get a value or list session values  
 - params/args: List valid parameter keys for the current context  
 - reset: Restore parameter defaults  
@@ -101,6 +103,19 @@ Upload and manage reference images and command text
 List available options
 
 - list `key`: Show valid choices  
+
+### Prompt Writing
+
+Chat composer includes syntax highlighting to improve readability and organization of prompts
+Normally, prompt should be set using `set prompt ...`, but to quickly provide a prompt inline, you can prefix it with `` ` ``, `'`, `"` or `>`; the leading marker will be removed when processing the prompt
+
+For example:
+```text
+    ` A quick inline prompt example
+    ' Another inline prompt example
+    " Yet another inline prompt example
+    > And one more inline prompt example
+```
 
 ### Global
 
@@ -233,11 +248,9 @@ Chat endpoints use the `/sdapi/v1/chat` prefix and are grouped under the `Chat` 
 
 ## Roadmap
 
-- Prompt-vs-Command mode  
 - Chat support for **video** workflow (*partially implemented*)  
 - Chat support for **Caption** workflow  
 - Chat support for **Process** workflow  
 - Kanvas edit for images  
 - Add **OpenAI** compatible API endpoints  
 - Augment chat with **LLM** capabilities  
-- Highlighting support for prompts  
