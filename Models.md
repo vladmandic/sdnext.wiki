@@ -21,6 +21,7 @@ List of popular text-to-image generative models with key parameters and architec
 | Black Forest Labs | Flux | [2 Klein Base 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B) | 34.7GB | MMDiT | 9B | Qwen3-8B | 8B | Flux 2 | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md) | 2026 January |
 | Black Forest Labs | Flux | [2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | 16GB | MMDiT | 4B | Qwen3-4B | 4B | Flux 2 | Apache 2.0 | 2026 January |
 | Black Forest Labs | Flux | [2 Klein Base 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) | 16GB | MMDiT | 4B | Qwen3-4B | 4B | Flux 2 | Apache 2.0 | 2026 January |
+| vivo | [BluePixel](https://huggingface.co/openvivo/BluePixel-Turbo) | Turbo | 36.31GB | MMDiT | 9B | Qwen3-8B | 8B | DCAE-F64 | [FLUX Non-Commercial](https://huggingface.co/openvivo/BluePixel-Turbo/blob/main/LICENSE.md) | 2026 November |
 | lodestones | Chroma | [48](https://huggingface.co/lodestones/Chroma) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 HD](https://huggingface.co/lodestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 Base](https://huggingface.co/lodestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |

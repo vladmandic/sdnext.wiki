@@ -11,6 +11,7 @@ See [models overview](Models) for details on each model, including their archite
 - [StabilityAI Stable Cascade](https://github.com/Stability-AI/StableCascade) Full and Lite  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev, Schnell, Fill, Depth, Kontext-Dev  
 - [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev, Klein and Klein Base  
+- [vivo BluePixel](https://huggingface.co/openvivo/BluePixel-Turbo) Turbo, four-step native 4K instruction-based image editing
 - [Black Forest Labs FLUX.3](https://bfl.ai/) Klein Base  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated, Flash, 1 Base, 1 HD and v50 Preview Annealed  
 - [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B
