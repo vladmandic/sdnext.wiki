@@ -28,7 +28,7 @@ By default control works with **Kanvas** images UI control:
 - First kanvas stage is **Control input**
 - Second kanvas stage is **Init input** (if used)
 
-> [!Note]
+> [!NOTE]
 > Each control unit can have its own override input which, if set, will take precedence over the main input.  
 > This allows for multiple control units to use different inputs in the same workflow.  
 

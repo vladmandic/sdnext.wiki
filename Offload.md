@@ -11,7 +11,7 @@ Offload mode can be:
 - **Model**: offload model parts marked as offload-compatible (deprecated)
 - **None**: no offloading, all model parts remain in VRAM (not recommended)
 
-### Balanced
+## Balanced
 
 Balanced offload is the default mode for most environments.
 Balanced offload works differently than all other offloading methods as it performs offloading only when the VRAM usage exceeds the user-specified threshold.
@@ -30,7 +30,7 @@ Defaults are selected from detected GPU memory. Every detected GPU uses balanced
 - **4 GB or less**: balanced, low watermark 0.0, plus the `--lowvram` low-memory optimizations (VAE tiling, aggressive garbage collection)  
 - **24 GB or more**: balanced, high watermark 0.8, large text encoders always offloaded, CLIP and VAE never offloaded  
 
-### Group
+## Group
 
 Group offloading partitions a sub-model’s layers into smaller clusters, dynamically loading one group into GPU memory for execution while offloading the inactive groups back to CPU RAM.  
 Unlike standard balanced offloading—which swaps entire sub-networks like the text encoder, UNet, or VAE sequentially—group offloading operates at a finer granularity within the transformer or attention blocks themselves.  
@@ -42,7 +42,7 @@ Group offloading comes with two modes: `leaf_level` and `block_level`:
 
 Group offloading performance can be improved by enabling streams usage, both prefetch and overlap, but at the cost of increased VRAM usage
 
-### Sequential
+## Sequential
 
 Works layer by layer for each model component marked as offload-compatible.
 
@@ -53,12 +53,12 @@ Works layer by layer for each model component marked as offload-compatible.
 > [!NOTE]
 > Using `--lowvram` automatically enables sequential offload
 
-### Model
+## Model
 
 Works at the model-component level by offloading components marked as offload-compatible.
 Obsolete as balanced offload can cover all use cases historically covered by model offload.
 
-### None
+## None
 
 No offloading, all model parts remain in VRAM.
 

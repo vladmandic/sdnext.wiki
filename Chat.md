@@ -101,7 +101,7 @@ Choose a context and control active work
 - pause: Pause the current process  
 - resume: Resume a paused process  
 - skip: Skip the current item  
-- history [limit]: Show recent process history  
+- history `[limit]`: Show recent process history  
 - snapshot (alias: snap): List saved settings snapshots
 - snapshot save: Save the current settings as a snapshot and list saved snapshots
 - snapshot `<id>`: Restore a saved settings snapshot by ID

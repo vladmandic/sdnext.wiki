@@ -39,7 +39,7 @@ Wildcards in curly braces can have weights, too:
 > `woman with {blonde:.4:|brunette:.4|{purple:.2|pink:.4|cyan}} hair`
 > `woman with {blonde:8:|brunette:4|red-head:2|purple highlights:1} hair`
 
-The allowed weight range is [0:1]. If a weight is above 1, the whole range is normalized.
+The allowed weight range is `[0:1]`. If a weight is above 1, the whole range is normalized.
 
 ## Tips
 

@@ -60,17 +60,17 @@ The same rule applies to negative prompts.
 ## Per-class prompts
 
 When using a multi-class model (or several models with different classes), prompt lines can be assigned to detections by class name instead of by line position  
-Prefix a line with [CLASS=name] to route that line's prompt to any detection whose class matches name:  
+Prefix a line with `[CLASS=name]` to route that line's prompt to any detection whose class matches name:  
 
-> [CLASS=face] detailed eyes, sharp iris  
-> [CLASS=hand] five fingers, correct anatomy  
+> `[CLASS=face]` detailed eyes, sharp iris  
+> `[CLASS=hand]` five fingers, correct anatomy  
 
 Notes:
 - Class names are matched case-insensitively against the classes listed in logs when the model loads  
-- Multiple classes can share one line: [CLASS=head,face] ....  
-- Lines without a [CLASS=...] tag are used as before — assigned by position to any detection with no matching class tag  
-- If there are no lines without a [CLASS=...] tag, detections with no matching class tag use the primary prompt, as if a [prompt] line had been added  
-- If a [CLASS=name] tag never matches a detection, a warning is logged in case it's a typo  
+- Multiple classes can share one line: `[CLASS=head,face]` ....  
+- Lines without a `[CLASS=...]` tag are used as before — assigned by position to any detection with no matching class tag  
+- If there are no lines without a `[CLASS=...]` tag, detections with no matching class tag use the primary prompt, as if a `[prompt]` line had been added  
+- If a `[CLASS=name]` tag never matches a detection, a warning is logged in case it's a typo  
 
 The same syntax applies to negative prompts.
 
@@ -80,21 +80,21 @@ The same syntax applies to negative prompts.
 ### Skipping classes
 
 With a multi-class model (or several models with different classes), detections of some classes can be excluded from detailing
-Add a line with [SKIP=name] to the detailer prompt or the detailer negative prompt: those detections are still detected, but not processed
+Add a line with `[SKIP=name]` to the detailer prompt or the detailer negative prompt: those detections are still detected, but not processed
 
-[SKIP=eyes]
-[CLASS=face] detailed skin
+> `[SKIP=eyes]`  
+> `[CLASS=face]` detailed skin  
 
 Notes:
 - Class names are matched case-insensitively against the classes listed in logs when the model loads  
-- Multiple classes can share one line: [SKIP=eyes,hand]  
+- Multiple classes can share one line: `[SKIP=eyes,hand]`  
 - Skip lines are not used as prompt text, and a detailer prompt that only contains skip lines still uses the primary prompt  
 - Skipped detections don't count towards Max detected and don't use up positional prompt lines  
 
-If a class has both [SKIP=name] and a [CLASS=name] line, the [CLASS] line wins: the detection is processed with its prompt and a warning is logged
-If a [SKIP=name] tag never matches a detection, a warning is logged in case it's a typo
+If a class has both `[SKIP=name]` and a `[CLASS=name]` line, the `[CLASS]` line wins: the detection is processed with its prompt and a warning is logged
+If a `[SKIP=name]` tag never matches a detection, a warning is logged in case it's a typo
 
-With Include detections enabled, skipped detections are shown in yellow and detections where the skip was overridden by a [CLASS] line in red
+With Include detections enabled, skipped detections are shown in yellow and detections where the skip was overridden by a `[CLASS]` line in red
 
 ### Segmentation
 
