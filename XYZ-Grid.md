@@ -18,22 +18,47 @@ Most options are self-explanatory, such as Model, Seed, VAE, and CLiP Skip.
 
 ## Prompt S/R
 
-"Prompt S/R" means Prompt Search and Replace.
-After selecting this type, enter a word already present in your prompt, followed by comma-separated replacements.
+"Prompt S/R" means Prompt Search and Replace, the `[Prompt] Search & replace` type. Its values are a comma-separated list that normally starts with text already present in the prompt, followed by the replacements. One image is created per value.
 
-For example, if your prompt is "a lazy cat" and Prompt S/R is `cat,dog,monkey`, the script creates three images:
-`a lazy cat`, `a lazy dog`, and `a lazy monkey`.
+For example, with the prompt `a lazy cat` and Prompt S/R `cat,dog,monkey`, three images are created: `a lazy cat`, `a lazy dog`, and `a lazy monkey`.
 
-You are not limited to single words. You can replace phrases, for example `lazy cat,boisterous dog,mischievous monkey`, or even the full prompt, for example `a lazy cat,three blind mice,an astronaut on the moon`.
+Values are not limited to single words. Phrases work, for example `lazy cat,boisterous dog,mischievous monkey`, and so does the full prompt, for example `a lazy cat,three blind mice,an astronaut on the moon`.
 
 Embeddings and LoRAs are also valid search-and-replace terms, for example `<lora:FirstLora:1>,<lora:SecondLora:1>,<lora:ThirdLora:1>`.
 
-You could also change the strength of a lora; `<lora:FirstLora:1>,<lora:FirstLora:0.75>,<lora:FirstLora:0.5>,<lora:FirstLora:0.25>`.  
-(Note: You could strip this down to `FirstLora:1,FirstLora:0.75,FirstLora:0.5,FirstLora:0.25`.)
+LoRA strength is varied the same way, for example `<lora:FirstLora:1>,<lora:FirstLora:0.75>,<lora:FirstLora:0.5>,<lora:FirstLora:1.5>`, or shortened to `FirstLora:1,FirstLora:0.75,FirstLora:0.5,FirstLora:1.5`.
+
+### Search term
+
+Each image replaces a single search term:
+
+- the first value, when it occurs in the searched text
+- otherwise, the longest value that occurs there
+
+The search term is replaced by the image's value wherever it occurs, in the prompt and the negative prompt alike. No other value is searched for, so values that contain one another produce exactly the listed prompts: `woman,man,child` on `photo of a woman` gives `photo of a woman`, `photo of a man` and `photo of a child`, and `0.8,1,1.2` on `(red hair:0.8)` gives `(red hair:0.8)`, `(red hair:1)` and `(red hair:1.2)`.
+
+The first value does not have to be in the prompt. With the prompt `a lazy dog` and Prompt S/R `cat,dog,monkey`, `dog` is the search term and the images are `a lazy cat`, `a lazy dog`, and `a lazy monkey`. A term found only in the negative prompt works the same way: the negative prompt `blurry` with Prompt S/R `blurry,lowres,jpeg artifacts` varies the negative prompt alone.
+
+When several values occur in the prompt, only the search term changes: `a cat and a dog` with `cat,dog` gives `a cat and a dog` and `a dog and a dog`.
+
+When no value occurs in the searched text, every image shows the unchanged prompt and the server log shows the warning `XYZ grid: search values=[...] not found fields=[...]`.
+
+### Searched text
+
+The search runs on the text entered in the prompt boxes, before styles and wildcards are applied. A term that only a selected style adds, or that a wildcard expands to, is not found.
+
+Each Prompt S/R type searches its own boxes:
+
+- `[Prompt] Search & replace`: Prompt and Negative prompt
+- `[Prompt] Search & replace refine`: Refine prompt and Refine negative prompt
+- `[Prompt] Search & replace detailer`: Detailer prompt and Detailer negative prompt
+- `[Prompt] Search & replace all`: all six, with one search term shared by them
+
+An empty box is not searched, even where its pass falls back to the main prompt, so the refine and detailer types find nothing until their boxes are filled in.
 
 ### Commas in replacement values
 
-Replacement values are separated by commas, so every comma in the field is treated as a separator. Quotation marks are not special and do not group a value; wrapping a replacement in `"..."` only adds literal quote characters to the prompt.
+Replacement values are separated by commas, so every comma in the field is treated as a separator. Quotation marks are not special and do not group a value; wrapping a replacement in `"..."` only adds literal quote characters to the prompt. Spaces around each value are trimmed, and an empty value, such as the one after a trailing comma, is skipped.
 
 A comma that belongs inside a single replacement is escaped with a backslash, written as `\,`. The backslash is stripped before the prompt is used, leaving an ordinary comma. This matters most when the whole prompt is replaced with alternatives that themselves contain commas.
 
@@ -45,7 +70,7 @@ With escaping, the value `a lazy cat,a happy dog\, wearing a hat,a wise owl\, pe
 
 ### Search terms match anywhere in the prompt
 
-Search and replace acts on every value in the field, and each is a plain text replacement with no word boundaries. A term is replaced wherever it occurs, including inside longer words. With the prompt `a cat, intricate details` and Prompt S/R `cat,dog,owl`, the `cat` inside `intricate` is replaced along with the standalone word: the second image becomes `a dog, intridoge details` and the third becomes `a owl, intriowle details`.
+The search term is a plain text replacement with no word boundaries, so it is replaced wherever it occurs, including inside longer words. With the prompt `a cat, intricate details` and Prompt S/R `cat,dog,owl`, the `cat` inside `intricate` is replaced along with the standalone word: the second image becomes `a dog, intridoge details` and the third becomes `a owl, intriowle details`.
 
 Distinctive terms avoid this. With Prompt S/R `a cat,a fox,a wolf`, none of the values occur inside `intricate`, so only the subject changes, giving `a cat, intricate details`, `a fox, intricate details`, and `a wolf, intricate details`.
 
