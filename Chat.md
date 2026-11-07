@@ -7,6 +7,16 @@ Chat is a user interface that allows you to interact with the system in a conver
 > [!NOTE]
 > Chat is currently implemented for image generation workflows  
 
+## Chat Messages
+
+Chat messages represent individual interactions within a chat session:  
+
+- Messages are stored in the chat database and associated with their respective session  
+- Chat interface is a rich-media interface  
+  You can upload, drag&drop or paste images directly into the chat messages  
+- Chat messages can also read a text file as a script  
+  Same commands work when scripted or entered interactively  
+
 ## Chat Session
 
 Chat session represents a single conversation with the system:
@@ -34,28 +44,42 @@ Things that are stored per chat session include:
 - Uploaded images  
 - Chat history  
 
-> [!IMPORTANT]
-> Chat parameters are maintained separately and do not rely on UI state
-
 > [!WARNING]
 > Uploaded images are stored as references  
 > If you clear your chat storage location, the uploaded images may no longer be available  
 
-## Chat Messages
+Additionally, each chat session can have multiple **snapshots** (or bookmarks or versions)  
+What is a snapshot? A point-in-time capture of all params and settings at specific point in time  
 
-Chat messages represent individual interactions within a chat session:  
+For example, you can set parameters of your choice, save a snapshot, run experiments with some different parameters and restore a snapshot  
 
-- Messages are stored in the chat database and associated with their respective session  
-- Chat interface is a rich-media interface  
-  You can upload, drag&drop or paste images directly into the chat messages  
-- Chat messages can also read a text file as a script  
-  Same commands work when scripted or entered interactively  
+### UI vs Chat and Import
+
+Parameters and settings in chat session are independent of the UI state and are maintained separately for each session  
+But you can import settings from the UI into a chat session or export chat session settings to the UI as needed  
+
+For example, use UI to change params in Control interface, then switch to Chat and click the **Import button** to bring those settings into the active chat session  
+
+> [!NOTE]
+> Import will only import settings that are set to non-default values in the UI
+
+Run `set` to see exact values of all parameters that were imported from the UI
+
+For example:
+```log
+    context=image
+    model=mine/tempestByVlad_hyperV01 [4104fc6601]
+    image.cfg_scale=2.0
+    image.steps=6
+    image.styles=['Fixed Astronaut']
+    image.nvidia_dlss:dlss_operations=['NeuralRender']
+```
 
 ## Commands
 
 Run `help` for a list of available chat commands and their usage  
 Prefix a command with `/` to show composer suggestions, for example `/` or `/help` or `/set`  
-After `set ` or `get`, type a parameter prefix to complete a name available in the active context  
+After `get`, `set ` or `clear`, type a parameter prefix to complete a name available in the active context  
 
 All commands that expect a `<value>` support multiple input formats:  
 - `key value`, `key to value`, `key=value`, and `key: value`  
@@ -78,6 +102,11 @@ Choose a context and control active work
 - resume: Resume a paused process  
 - skip: Skip the current item  
 - history [limit]: Show recent process history  
+- snapshot (alias: snap): List saved settings snapshots
+- snapshot save: Save the current settings as a snapshot and list saved snapshots
+- snapshot `<id>`: Restore a saved settings snapshot by ID
+
+Settings import and revisions are currently implemented only for the image context. In other contexts, these actions report that they are not yet implemented.
 - last/details: Show active parameters from the last processing run  
 
 ### Params
@@ -89,6 +118,7 @@ Set, inspect, and reset context parameters
 - prefix `` ` ``, `'`, `"` or `>` to set the prompt directly; the leading marker is removed
 - set `[key] [value]`: Set a value or list session values  
 - get `[key]`: Get a value or list session values  
+- clear `<key>`: Reset one parameter or setting to its default
 - params/args: List valid parameter keys for the current context  
 - reset: Restore parameter defaults  
 
@@ -109,6 +139,13 @@ Upload and manage reference images and command text
 List available options
 
 - list `key`: Show valid choices  
+
+### Extras and Scripts
+
+Image Control Extras appear in `params` as `<script>:<field>` keys  
+
+For example, `list nvidia_dlss:dlss_operations` shows valid choices for the `dlss_operations` field of the `nvidia_dlss` script  
+And `set nvidia_dlss:dlss_operations=NeuralRender, SuperRes` sets it to `NeuralRender` and `SuperRes`
 
 ### Prompt Writing
 
@@ -175,6 +212,7 @@ Or simply type those commands directly into the chat in a conversational manner
     set width 960
     set height 1280
     set styles "Cycle Style"
+    set nvidia_dlss:dlss_operations=NeuralRender, SuperRes
 
     # print active parameters
     set
@@ -235,6 +273,12 @@ Chat has only the following settings:
 - Chat upload directory: specify the folder for chat artifacts; leave empty for default temporary location  
 - Chat database directory: specify the folder for chat database; leave empty for default location `models/chat`  
 
+### Control Settings Snapshots
+
+Use **Import Control** in the Control interface while an image Chat session is active to capture non-default generation parameters and always-on script Extras. Control-unit settings and input images are not included.
+
+Each import creates an immutable snapshot. `snapshot` (or `snap`) lists snapshots newest first and marks the active snapshot; the listing is transient and is not added to chat history. `snapshot <id>` restores that snapshot and is recorded as a normal Chat exchange. Restore replaces the parameters and Extras owned by the active imported snapshot while preserving unrelated draft values. Chat edits take precedence until the next import or restore. `snapshot save` captures the current image draft as another immutable snapshot.
+
 ## Technical
 
 - Uses SQLite as its underlying database for storing chat history and metadata  
@@ -254,7 +298,8 @@ Chat endpoints use the `/sdapi/v1/chat` prefix and are grouped under the `Chat` 
 
 ## Roadmap
 
-- Chat support for **video** workflow (*partially implemented*)  
+- Chat support for **Scripts** (extras)
+- Chat support for **Video** workflow (*partially implemented*)  
 - Chat support for **Caption** workflow  
 - Chat support for **Process** workflow  
 - Kanvas edit for images  
