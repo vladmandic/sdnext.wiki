@@ -87,11 +87,21 @@ All commands that expect a `<value>` support multiple input formats:
 When value is a choice, it accepts a unique partial match as long as the choice value can be uniquely identified  
 For example, *"model klein-9b"* will load `Flux.2-Klein-9B-sdnq-uint4` if that is the only model that matches the string  
 
+### Session
+
+- session/list: List existing sessions
+- session `<number>` or `<name>`: Activate a session by its list number or exact name
+- session del/rm: Delete the current session
+- session create/add `[name]`: Create a session and switch to it
+- title `[name]`: Read or set the current session name  
+- snapshot (alias: snap): List saved settings snapshots
+- snapshot save: Save the current settings as a snapshot and list saved snapshots
+- snapshot `<id>`: Restore a saved settings snapshot by ID
+
 ### Process
 
 Choose a context and control active work
 
-- title `[name]`: Read or set the current session name  
 - context `<value>`: Select the active context  
 - clear: Clear displayed messages without changing session history  
 - run `[count]`: Run image generation 1-10 times (default: 1)  
@@ -102,9 +112,6 @@ Choose a context and control active work
 - resume: Resume a paused process  
 - skip: Skip the current item  
 - history `[limit]`: Show recent process history  
-- snapshot (alias: snap): List saved settings snapshots
-- snapshot save: Save the current settings as a snapshot and list saved snapshots
-- snapshot `<id>`: Restore a saved settings snapshot by ID
 
 Settings import and revisions are currently implemented only for the image context. In other contexts, these actions report that they are not yet implemented.
 - last/details: Show active parameters from the last processing run  
@@ -120,6 +127,7 @@ Set, inspect, and reset context parameters
 - get `[key]`: Get a value or list session values  
 - clear `<key>`: Reset one parameter or setting to its default
 - params/args: List valid parameter keys for the current context  
+- import: Import non-default settings from current UI controls  
 - reset: Restore parameter defaults  
 
 ### References
