@@ -5,7 +5,7 @@ Chat is a user interface that allows you to interact with the system in a conver
 ![ChatInterfaceScreenshot](https://github.com/user-attachments/assets/c1396b5c-b1f4-47b6-a14a-49ec76080fad)
 
 > [!NOTE]
-> Chat is currently implemented for image generation workflows  
+> Chat supports image generation and post-processing workflows; video support is partial
 
 ## Chat Messages
 
@@ -53,6 +53,19 @@ What is a snapshot? A point-in-time capture of all params and settings at specif
 
 For example, you can set parameters of your choice, save a snapshot, run experiments with some different parameters and restore a snapshot  
 
+### Session Context
+
+Session context refers to main areas of SD.Next.
+Setting context impacts all subsequent commands and operations
+
+Available contexts:
+- `context image`: used for all image generation tasks
+- `context process`: used for all image post-processing tasks
+- `context video`: used for all video generation tasks
+- `context caption`: used for all caption generation tasks
+
+Note that commands such as `list`, `get`, `set` will operate within the currently active context and have different set of params to manage depending on the context.
+
 ### UI vs Chat and Import
 
 Parameters and settings in chat session are independent of the UI state and are maintained separately for each session  
@@ -72,7 +85,7 @@ For example:
     image.cfg_scale=2.0
     image.steps=6
     image.styles=['Fixed Astronaut']
-    image.nvidia_dlss:dlss_operations=['NeuralRender']
+    image.nvidia_dlss:dlss_enabled=['NeuralRender']
 ```
 
 ## Commands
@@ -104,8 +117,8 @@ Choose a context and control active work
 
 - context `<value>`: Select the active context  
 - clear: Clear displayed messages without changing session history  
-- run `[count]`: Run image generation 1-10 times (default: 1)  
-- generate/start: Start the current process once  
+- run `[count]`: Run the current context; image generation accepts a count from 1-10
+- generate/start: Start the current context once
 - schedule: Add the current image or video generation to the scheduler  
 - cancel/abort/stop/interrupt: Stop the current process  
 - pause: Pause the current process  
@@ -150,10 +163,26 @@ List available options
 
 ### Extras and Scripts
 
-Image Control Extras appear in `params` as `<script>:<field>` keys  
+Extras appear in `params` as `<script>:<field>` keys.
 
-For example, `list nvidia_dlss:dlss_operations` shows valid choices for the `dlss_operations` field of the `nvidia_dlss` script  
-And `set nvidia_dlss:dlss_operations=NeuralRender, SuperRes` sets it to `NeuralRender` and `SuperRes`
+For example, `list nvidia_dlss:dlss_enabled` shows valid choices for the `dlss_enabled` field of the `nvidia_dlss` script  
+And `set nvidia_dlss:dlss_enabled=NeuralRender, SuperRes` sets it to `NeuralRender` and `SuperRes`
+
+The main and refine upscalers are also available as `upscale:upscaler` and `upscale:refiner` in process context. For example, use `list upscale:upscaler` to see valid choices and `set upscale:upscaler <value>` to choose one.
+
+### Process
+
+Enabled with `context: process`
+
+In process context, bare `list` shows available post-processing scripts. Use `list <script>` to show that script's arguments, defaults, and choices.  
+Script names match case-insensitively; spaces and underscores are interchangeable, for example `list nvidia_dlss`.  
+Use `set <script>:<argument> <value>`, `get <script>:<argument>`, and `clear <script>:<argument>` to manage script options.
+
+Commands `run`, `generate`, and `again` post-process selected images.  
+If no image is selected, process uses the latest available result image.  
+Uploaded images are selected when imported.  
+Use `image <number[,number...]>` to select one or more session images.  
+
 
 ### Prompt Writing
 
@@ -220,7 +249,7 @@ Or simply type those commands directly into the chat in a conversational manner
     set width 960
     set height 1280
     set styles "Cycle Style"
-    set nvidia_dlss:dlss_operations=NeuralRender, SuperRes
+    set nvidia_dlss:dlss_enabled=NeuralRender, SuperRes
 
     # print active parameters
     set
@@ -273,6 +302,19 @@ Or simply type those commands directly into the chat in a conversational manner
     generate
 ```
 
+### Example: Image Post-processing
+
+```cmd
+    context process
+    image list
+    image 1,2
+    list
+    list upscale:upscaler
+    set upscale:upscaler "Spandrel 2x RealPLKSR AnimeSharpV2"
+    set nvidia_dlss:dlss_enabled NeuralRender
+    run
+```
+
 ## Settings
 
 Chat has only the following settings:
@@ -306,10 +348,8 @@ Chat endpoints use the `/sdapi/v1/chat` prefix and are grouped under the `Chat` 
 
 ## Roadmap
 
-- Chat support for **Scripts** (extras)
 - Chat support for **Video** workflow (*partially implemented*)  
 - Chat support for **Caption** workflow  
-- Chat support for **Process** workflow  
 - Kanvas edit for images  
 - Add **OpenAI** compatible API endpoints  
 - Augment chat with **LLM** capabilities  
