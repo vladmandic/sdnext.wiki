@@ -201,7 +201,7 @@ For example:
 
 Read or change settings shared across sessions
 
-- model `[model] [unet]`: Show or change the model and optional UNet  
+- model `[model] [unet]`: Show or change the model and optional UNet/DiT/Transformer fine-tune
 - opts `[key] [value]`: Read or update global options
 
 ### Server
