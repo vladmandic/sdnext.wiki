@@ -1,4 +1,4 @@
-# SD.Next Docker Image for CUDA 
+# SD.Next Docker Image for CUDA
 
 **SD.Next** is an open-source web interface for generating and editing images and video with diffusion models  
 
@@ -15,10 +15,10 @@ This image is built for NVIDIA GPUs and includes CUDA-enabled PyTorch and the de
 
 ```bash
 docker run --name sdnext --rm --gpus all \
-	-p 7860:7860 \
-	-v sdnext-data:/mnt/data \
-	-v sdnext-models:/mnt/models \
-	vladmandic/sdnext-cuda:latest
+ -p 7860:7860 \
+ -v sdnext-data:/mnt/data \
+ -v sdnext-models:/mnt/models \
+ vladmandic/sdnext-cuda:latest
 ```
 
 Open [http://localhost:7860](http://localhost:7860)  

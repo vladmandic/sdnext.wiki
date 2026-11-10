@@ -93,10 +93,12 @@ The issue will resolve automatically, and SD.Next will work as expected.
 If you manually installed clip-interrogator as an extension, remove it.
 SD.Next now includes an updated version of clip-interrogator for new installations.
 To manually update, run:
+
 ```bash
 git submodule set-url extensions-builtin/clip-interrogator-ext Dahvikiin/clip-interrogator-ext.git
 webui.bat --upgrade
 ```
+
 Then, re-launch SD.Next.
 
 ## Why do I get an error: 'StableDiffusionXLPipeline' object has no attribute 'decode_first_stage'?

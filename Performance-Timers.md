@@ -32,7 +32,7 @@ Reading this line is the fastest way to find out *why* a generation is slow and 
 | ----- | ------- | ---- |
 | `sync` | GPU synchronization time: waiting for GPU to finish one task before moving to the next one | can be (unsafe) disabled in *Settings -> Backend Settings* |
 | `onload` | Moving model components from RAM to VRAM when offloading is active | See [Offload](Offload) |
-| `offload` | Moving model components from VRAM back to RAM | See [Offload](Offload) | 
+| `offload` | Moving model components from VRAM back to RAM | See [Offload](Offload) |
 | `move` | Module component forced device moves | Used by legacy pipelines only, modern models report `onload`/`offload` instead |
 | `gc` | Garbage collection: clearing unused RAM and VRAM between stages |
 

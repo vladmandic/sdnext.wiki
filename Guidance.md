@@ -16,7 +16,7 @@ Basic prompt conditioning is a form of guidance, but guidance can also be applie
 > Some guidance methods are only available for standard model pipelines
 > while others are only available for modular pipelines.
 
-## Guidance methods:
+## Guidance methods
 
 - **CFG**: ClassifierFreeGuidance
 - **Auto**: AutoGuidance

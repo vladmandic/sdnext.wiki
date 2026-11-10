@@ -94,7 +94,7 @@ Built-in aliases include:
 DWPose, RTMW and RTMO run through [rtmlib](https://github.com/Tau-J/rtmlib) on CPU via onnxruntime. Models download automatically on first use.
 
 | Processor | Model | Keypoints | Detector |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **DWPose** | DWPose whole-body, size selectable (default DWPose-l 384x288) | 133 (body, feet, face, hands) | YOLOX-HumanArt, size selectable |
 | **RTMW** | RTMW-l (`rtmw-dw-x-l`, 256x192) | 133 (body, feet, face, hands) | YOLOX-HumanArt m |
 | **RTMO** | RTMO-l, one-stage | 17 (body only) | none (one-stage) |

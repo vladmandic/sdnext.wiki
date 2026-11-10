@@ -11,7 +11,7 @@ It significantly improves generation speed at the expense of more memory and doe
 > [!NOTE]
 > Which model supports which caching method depends on the model architecture: there is no universal approach, so experimentation is required
 
-## Caching methods:
+## Caching methods
 
 - FasterCache
 - FirstBlockCache

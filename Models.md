@@ -42,7 +42,7 @@ List of popular text-to-image generative models with key parameters and architec
 | FAL | AuraFlow | [0.3](https://huggingface.co/fal/AuraFlow-v0.3) | 31.90GB | MMDiT | 6.8B | UMT5 | 12.1B | SDXL | Apache 2.0 | 2024 August |
 | AlphaVLLM | Lumina | [Next SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers) | 8.67GB | NextDiT | 1.7B | Gemma | 2.5B | SDXL | Apache 2.0 | 2024 June |
 | AlphaVLLM | Lumina | [2](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | 20.75GB | NextDiT | 2.61B | Gemma-2 | 2.61B | Flux | Apache 2.0 | 2025 January |
-| AlphaVLLM | [Lumina-DiMOO](https://huggingface.co/Alpha-VLLM/Lumina-DiMOO) |  | 17.1GB | Diffusion MLLM | 8B | None | - | VQ | Apache 2.0 | 2025 September |
+| AlphaVLLM | [Lumina-DiMOO](https://huggingface.co/Alpha-VLLM/Lumina-DiMOO) | | 17.1GB | Diffusion MLLM | 8B | None | - | VQ | Apache 2.0 | 2025 September |
 | PixArt | Alpha | [XL 2 Large](https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2023 November |
 | PixArt | Sigma | [XL 2 Medium 1024](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2024 April |
 | Segmind | [SSD-1B](https://huggingface.co/segmind/SSD-1B) | | 8.72GB | UNet | 1.33B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | Apache 2.0 | 2023 October |

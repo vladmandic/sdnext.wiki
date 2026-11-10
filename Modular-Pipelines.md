@@ -11,7 +11,7 @@ Because some of the new features are only available in modular pipelines, and so
 
 Some pipelines are modular-only, some are standard-only and some are available in both formats  
 
-Examples: 
+Examples:
 
 - Standard-only: *Krea-2, Anima*
 - Modular-only: *MiniMax*

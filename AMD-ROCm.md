@@ -220,17 +220,17 @@ cd sdnext
 git pull
 ```
 
-2. Run SD.Next with this command:
+1. Run SD.Next with this command:
 
 ```shell
 ./webui.bat --use-rocm
 ```
 
-### Installing Triton-Windows 
+### Installing Triton-Windows
 
 SD.Next ROCm on Windows supports SDNQ which is the best performing attention and quantization path for all RDNA architectures, Users are strongly encouraged to use SDNQ for all types of image and video generation.
 
-A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case.   
+A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case.
 
 Once the SD.Next installation has concluded install Triton-Windows with this command:
 

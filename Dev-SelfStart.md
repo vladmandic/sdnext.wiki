@@ -85,7 +85,7 @@ New to SD.Next and not sure where to jump in? Click the button below — it fetc
 ## Contribution Areas
 
 | Area | Skills | Difficulty |
-|---|---|---|
+| --- | --- | --- |
 | [Documentation & Wiki](Dev-Docs.md) | Writing, Markdown | Beginner |
 | [Localization](Dev-Locale.md) | Non-English fluency | Beginner |
 | [User Themes](Dev-Theme.md) | CSS, web design | Beginner–Intermediate |

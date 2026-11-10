@@ -26,7 +26,7 @@ Chat session represents a single conversation with the system:
 
 > [!TIP]
 > You can have separate sessions for different projects that have different model parameters
-> switching between them will activate the corresponding parameters for each session 
+> switching between them will activate the corresponding parameters for each session
 
 > [!TIP]
 > Although Chat is primarily designed for interactive use,  
@@ -79,6 +79,7 @@ For example, use UI to change params in Control interface, then switch to Chat a
 Run `set` to see exact values of all parameters that were imported from the UI
 
 For example:
+
 ```log
     context=image
     model=mine/tempestByVlad_hyperV01 [4104fc6601]
@@ -92,7 +93,7 @@ For example:
 
 Run `help` for a list of available chat commands and their usage  
 Prefix a command with `/` to show composer suggestions, for example `/` or `/help` or `/set`  
-After `get`, `set ` or `clear`, type a parameter prefix to complete a name available in the active context  
+After `get`, `set` or `clear`, type a parameter prefix to complete a name available in the active context  
 
 All commands that expect a `<value>` support multiple input formats:  
 - `key value`, `key to value`, `key=value`, and `key: value`  
@@ -111,7 +112,7 @@ For example, *"model klein-9b"* will load `Flux.2-Klein-9B-sdnq-uint4` if that i
 - snapshot save: Save the current settings as a snapshot and list saved snapshots
 - snapshot `<id>`: Restore a saved settings snapshot by ID
 
-### Process
+### Context
 
 Choose a context and control active work
 
@@ -190,6 +191,7 @@ Chat composer includes syntax highlighting to improve readability and organizati
 Normally, prompt should be set using `set prompt ...`, but to quickly provide a prompt inline, you can prefix it with `` ` ``, `'`, `"` or `>`; the leading marker will be removed when processing the prompt
 
 For example:
+
 ```text
     ` A quick inline prompt example
     ' Another inline prompt example
@@ -215,7 +217,7 @@ Query runtime, device, memory, and storage details
 - storage: Show storage usage  
 - db: Compact the Chat database and show database statistics  
 
-## Example:
+## Example
 
 *Example session commands*
 

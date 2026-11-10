@@ -9,7 +9,7 @@
 ## Variants
 
 The original Ideogram-4 model was released in pre-quantized **FP8** and **NF4** variants only  
-SD.Next ships Ideogram-4 with 
+SD.Next ships Ideogram-4 with
 
 - **BF16** weights so users can experiment with any type of quantization using native quantization-during-load features.
 - **SDNQ UINT4** pre-quantized weights for users who want to use it immediately without experimenting with quantization.
