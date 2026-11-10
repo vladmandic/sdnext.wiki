@@ -111,17 +111,17 @@ MiniMax-H3 runs two schedules per request, one for video and one for audio, each
 
 Distilled LoRAs run at the shift they were trained with. The settings below are taken from each author's model card or spec table where one exists.
 
-| LoRA                                      | Steps      | Video shift | Audio shift | Strength |
-| ----------------------------------------- | ---------- | ----------- | ----------- | -------- |
-| none (base model)                         | 30-50      | 12          | 3           | n/a      |
-| larryvrh v4, v1                           | 4-8        | 12          | 3           | 1.0      |
-| lightx2v 4step v0.1 (544p)                | 4          | 12          | 3           | 0.0625   |
-| lightx2v 4step v1.1, v1.2 (768p)          | 4          | 6           | 3           | 1.0      |
-| lightx2v 8step v1.0 (768p)                | 8          | 6           | 3           | 1.0      |
-| alibaba-pai PDD 8-step                    | 8, pinned  | 12, pinned  | 3, pinned   | 1.0      |
-| TaoMate 3-step                            | 3          | 12          | 3           | 1.0      |
-| VDN DMD 8step                             | 8          | 12          | 3           | 1.0      |
-| Silveroxides dareties, FastH3 extract, SLA | 4          | 12          | 3           | 1.0      |
+| LoRA                                       | Steps     | Video shift | Audio shift | Strength |
+| ------------------------------------------ | --------- | ----------- | ----------- | -------- |
+| none (base model)                          | 30-50     | 12          | 3           | n/a      |
+| larryvrh v4, v1                            | 4-8       | 12          | 3           | 1.0      |
+| lightx2v 4step v0.1 (544p)                 | 4         | 12          | 3           | 0.0625   |
+| lightx2v 4step v1.1, v1.2 (768p)           | 4         | 6           | 3           | 1.0      |
+| lightx2v 8step v1.0 (768p)                 | 8         | 6           | 3           | 1.0      |
+| alibaba-pai PDD 8-step                     | 8, pinned | 12, pinned  | 3, pinned   | 1.0      |
+| TaoMate 3-step                             | 3         | 12          | 3           | 1.0      |
+| VDN DMD 8step                              | 8         | 12          | 3           | 1.0      |
+| Silveroxides dareties, FastH3 extract, SLA | 4         | 12          | 3           | 1.0      |
 
 > [!NOTE]
 > PDD LoRAs pin the step count and both shifts to their training values; the override is logged and recorded in the metadata

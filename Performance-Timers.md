@@ -20,9 +20,9 @@ Reading this line is the fastest way to find out *why* a generation is slow and 
 | `pipeline` | The main denoising loop: UNet or DiT/transformer forward passes for each step | This is the core compute of the generation |
 | `hires` | Second-pass processing when HiRes fix is enabled | |
 | `refine` | Refiner pass when a refiner model is enabled | |
-| `decode` | The final decode stage: turning latents into the output image, including image post-processing |
+| `decode` | The final decode stage: turning latents into the output image, including image post-processing | |
 | `vae` | Time spent inside actual VAE encode/decode calls, e.g. encoding the input image for img2img/inpaint | Overlaps with `decode` on the output side |
-| `te` | Text encoder forward pass: turning the parsed prompt into conditioning tensors |
+| `te` | Text encoder forward pass: turning the parsed prompt into conditioning tensors | |
 | `prompt` | Prompt parse and text-encode: attention syntax, prompt scheduling and building the embeddings | Overlaps with `te` |
 | `lora` | Loading, applying and removing LoRA weights | See [LoRA](LoRA) for the performance impact of different LoRA modes |
 
@@ -34,20 +34,20 @@ Reading this line is the fastest way to find out *why* a generation is slow and 
 | `onload` | Moving model components from RAM to VRAM when offloading is active | See [Offload](Offload) |
 | `offload` | Moving model components from VRAM back to RAM | See [Offload](Offload) |
 | `move` | Module component forced device moves | Used by legacy pipelines only, modern models report `onload`/`offload` instead |
-| `gc` | Garbage collection: clearing unused RAM and VRAM between stages |
+| `gc` | Garbage collection: clearing unused RAM and VRAM between stages | |
 
 ### Everything else
 
 | Timer | Meaning | Note |
 | ----- | ------- | ---- |
 | `preview` | Generating live previews during sampling | Runs asynchronously on a separate thread, so it only partially adds to wall-clock time |
-| `callback` | Per-step callbacks executed during sampling |
-| `init` | Pipeline and sampler initialization |
-| `prepare`, `pre` | Applying processing modifiers (IP-Adapter, HiDiffusion, PAG, etc.) before the run |
-| `post` | Unapplying processing modifiers and post-processing after the run |
+| `callback` | Per-step callbacks executed during sampling | |
+| `init` | Pipeline and sampler initialization | |
+| `prepare`, `pre` | Applying processing modifiers (IP-Adapter, HiDiffusion, PAG, etc.) before the run | |
+| `post` | Unapplying processing modifiers and post-processing after the run | |
 | `process` | Overall per-batch processing wrapper | overlaps with the stages above |
-| `validate` | Validating decoded samples and converting them to image format |
-| `proc` | Running Control input processors (canny, depth, pose, etc.) on the input image |
+| `validate` | Validating decoded samples and converting them to image format | |
+| `proc` | Running Control input processors (canny, depth, pose, etc.) on the input image | |
 
 > [!NOTE]
 > Video models (LTX, FramePack) report their own stage timers such as `base`, `upsample`, `sample`, `encode` and `vision` which follow the same principle: each named stage is the time spent in that part of the video pipeline.
