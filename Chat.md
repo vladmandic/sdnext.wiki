@@ -352,6 +352,7 @@ Chat endpoints use the `/sdapi/v1/chat` prefix and are grouped under the `Chat` 
 
 - Chat support for **Video** workflow (*partially implemented*)  
 - Chat support for **Caption** workflow  
+- Chat support for **Inpainting** workflow
 - Kanvas edit for images  
 - Add **OpenAI** compatible API endpoints  
 - Augment chat with **LLM** capabilities  

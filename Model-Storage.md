@@ -6,6 +6,10 @@ Default root path for all models in sdnext is `models` folder inside **SD.Next**
 To change the root path, set it in: *Settings -> System Paths -> Root model folder*  
 All individual folder locations can be customized in: *Settings -> System Paths*  
 
+> [!TIP]
+> For details on Model loading, including how to use model fine-tunes,  
+> see [Model Loading](https://vladmandic.github.io/sdnext-docs/Model-Loading/) docs  
+
 ## Model Folders
 
 - Folder with stable diffusion models  
@@ -29,10 +33,11 @@ All individual folder locations can be customized in: *Settings -> System Paths*
 > Manually deleting a Diffusers/Huggingface model or model component  
 > may not remove all associated files due to caching and shared components  
 > To reclaim storage space after deleting, use:  
-> *right panel -> Models -> Prune Cache*
+> *right panel -> Models -> Prune Cache*  
 
 > [!WARNING]
-> Manually downloading models and placing them in `Diffusers` or `huggingface` folders is not supported. Those folders are automatically populated by SD.Next when models are downloaded through the application  
+> Manually downloading models and placing them in `Diffusers` or `huggingface` folders is not supported  
+> Those folders are automatically populated by SD.Next when models are downloaded through the application  
 
 ## Model Fine-tunes
 
