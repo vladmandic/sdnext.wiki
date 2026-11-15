@@ -1,45 +1,115 @@
 # Change Log for SD.Next
 
-## Update for 2026-10-30
+## Update for 2026-11-13
 
-- **Video**
-  - a video save whose encoder refuses to open fails with the reason instead of crashing the server
-  - legacy video default is *h264* with its codec preset instead of *mpeg4* without options  
-    codec part of legacy *Video format* labels selects the encoder, api arguments keep working
-  - per-codec pixel format in codec presets, odd frame sizes cropped for 4:2:0 formats
-  - bt.709 colour conversion with colour tags, fractional frame rates kept
-  - *Videos convert for UI playback* converts through *pyav*, no ffmpeg binary needed
-  - *av* installs with the core requirements instead of on the first video save
-  - dlss: api and enso jobs use the ui codec defaults, slow-motion output plays slower
-  - remove *vaapi* codec presets, pypi *av* builds ship no vaapi encoders
+- **Chat**: New top-level interface  
+  See [chat docs](https://vladmandic.github.io/sdnext-docs/Chat/) for more details as this is quite an extensive module  
+  - Can be used as an interactive interface for generating, editing and processing images and videos through conversational prompts  
+  - Can be used for advanced scripting and automation within SD.Next  
+  - Chat supports all *text2image, image2image, image-edit, processing workflows*
+  - Allows for full control of SD.Next generation parameters and settings  
+  - Allows for persistent context across interactions  
+- **Models**:
+  - [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)  
+    MiniMax-H3 33B transformer without audio layers, distilled to 6 steps without guidance, sharing the MiniMax-H3 text encoder  
+    text-to-image and editing with up to 16 reference images at 4 to 20 megapixels  
+    pre-quantized [SDNQ uint4](https://huggingface.co/SD-Next/MiniMax-H3-Image-SDNQ-uint4-svd-hadamard-dynamic) variant available in quantized references  
+  - [BluePixel-Turbo](https://huggingface.co/openvivo/BluePixel-Turbo)  
+    BluePixel is retrained FLUX.2-Klein-9B with DCAE-F64 autoencoder and then distilled with four-step SATP  
+    result is turbo-style 9B instruction-based image editing model with native 2K/4K outputs  
+- **Model Storage**:  
+  Huggingface has changed how model BLOBs are handled  
+  see [Model Storage](https://vladmandic.github.io/sdnext-docs/Model-Storage/) for details  
+- **Coding**  
+  expand ai/ml instructions and skills  
+  see [instructions](https://github.com/vladmandic/sdnext/blob/dev/AGENTS.md) and [skills](https://github.com/vladmandic/sdnext/blob/dev/.github/skills/README.md) for details  
+- **Video**: Major cleanup of video encoding end-to-end
+  - *av* installs with the core requirements
   - new endpoint `GET /sdapi/v1/video/codecs`
-  - one *pyav* path: both video writers share one encoder and every video reader decodes through *pyav* instead of *opencv*  
-    bt.709 clips read with the right colours on windows, rotated clips read upright, frame rates exact, clips without a frame count read
-  - *Video codec* in scripts, control and create video lists the codec presets, the container follows the codec  
-    settings saved under the old *Video format* labels reset to the default
+  - *Video codec* in scripts, control and create video lists the codec presets
+  - codec error results in error instead of crash
+  - legacy video defaults to `h264`
+  - per-codec pixel format in codec presets, odd frame sizes cropped for `420` formats
+  - `bt.709` colour conversion with colour tags, fractional frame rates kept
+  - *Videos convert for UI playback* improved conversion
+  - remove `vaapi` codec presets
+  - unify video encoding and decoding paths through *pyav*
+  - `bt.709` colour conversion with colour tags, fractional frame, clip rotation
+  - `mkv` and `webm` frame counts read from each track
   - ltx condition video: skipping frames keeps the first frame
-  - mkv and webm frame counts read from each track's duration tag instead of a pass over the file, faster gallery thumbnails of long clips
+- **Image**
+  - add support for AVIF and EXR image formats
+  - add HDR conversion support  
+    *note*: HDR conversion requires compatible image format: *settings -> media options -> image file format*  
+    supported: JPEG Gain Map, TIFF 16-bit, PNG with cICP, OpenEXR, AVIF, JPEG XL  
+- **Torch**
+  - update cuda to `torch==2.15.0+cu132`
+  - update rocm/linux to `torch==2.15.0+rocm10.0`
+  - update rocm/windows to `torch==2.14.0+rocm10.1.0`  
+- **Other**
+  - add env var `SD_STRICT` which will enable strict mode  
+    in strict mode, read/parse/write errors will cause the application to exit immediately  
+  - improved handling of HuggingFace mirror settings
+    *note*: `hf-mirror.com` does not actually mirror entire huggingface, only some  
+    the rest are redirected back to `huggingface.co` which is still under standard access control operations  
+  - log model capabilities on load  
+    example: `{'t2i': True, 'i2i': False, 'inpaint': False, 'edit': True, 'video': False}`  
+- **Internal**
+  - modernui css: use a build process for `/css` instead of monolithic single `style.css`
+  - restructure `lint` workflows
+  - unify image save and metadata parsing between ui/cli/api  
 - **Fixes**
-  - process: show why a video run failed, report a missing input video
-  - save: configured output folder kept as given, only generated folder and file names are sanitized
-  - ui: refresh buttons call their method once per click
-  - video: output folder sanitized before numbering, video tab frames export writes on non-ascii paths on windows, xyz grid *Create video* saves again
-  - minimax: quantized *H3* repos decode again, their video vae loads through the diffusers class
-  - processing: a generation that fails reports *failed* with its error instead of *interrupted* and no longer returns or saves its last live preview, video api answers 500 with the error instead of 499
-  - offload: a job that fails inside the vae no longer leaves the vae on the gpu, after the job or after an unload
-  - gallery: thumbnails and previews for webm, mkv, mov, avi and ts videos, not only mp4, webm videos listed
+  - api: *txt2img*, *img2img* and *control* answer *500* with the error when the generation fails, instead of *200* with no images
+  - api: *txt2img*, *img2img* and *control* responses carry an *error* field when a later batch fails after earlier batches returned images
+  - api: failed video return 500 with the error instead of 499
   - api: ts video files served as *video/mp2t*
-  - minimax: webm, mkv and ts files accepted as reference videos
-  - save: *Save metadata to JSON file* appends one line per image to a json lines file instead of rewriting the whole log, an existing *.json* log is left as it is
-  - save: an image save that fails no longer stops every later save
-  - save: a generated folder or file name starting with a letter and a colon stays inside the output folder on windows
-  - save: `[datetime<format>]` and `[hasprompt<...>]` filename tokens apply their arguments again instead of being written as typed
+  - installer: check minimum git version
+  - live preview: *MiniMax-H3-Image* previews decode instead of logging an error per step
+  - live preview: *Full* preview no longer aborts a modular pipeline generation by offloading the transformer mid-denoise
+  - autocomplete: *Keep @ on artist insert* applies after a page reload
+  - dlss: use video codec defaults, slow-motion output plays slower
+  - dlss: re-apply original audio after video processing, thanks @resonantsky
+  - gallery: thumbnails and previews for webm, mkv, mov, avi and ts videos
   - hdr: the 16-bit hdr image saves on windows paths with non-ascii characters
-  - processing: hires on modular pipelines that take condition images (*FLUX.3 Klein*) runs at the hires size instead of the base size, with live previews at that size
-  - processing: a negative prompt the pipeline takes no input for is reported once per job instead of dropped silently
-  - models: gated repo access check sends the token stored by *hf auth login*, no more *401* error on each load while downloads authenticate
-  - preview: live previews of v-prediction models use the v-prediction estimate instead of the epsilon one
-  - samplers: *Euler SGM* and *DC Solver* use the model's prediction type instead of forcing *sample* and *epsilon*, *DPM++ Cosine* no longer fails on its first step
+  - ideogram: a text encoder that fails to move to the gpu goes back to the cpu instead of staying partly on the gpu
+  - lora: *LoRA auto-apply tags* reach the first batch, keep their metadata order and are added when a tag is part of the lora file name
+  - ltx: *Tiny* live previews show the video instead of a placeholder
+  - ltx: tab passes no longer run with the previous job's guidance end, sigma adjust and correction settings
+  - minimax: quantized *H3* fix decode
+  - minimax: webm, mkv and ts files accepted as reference videos
+  - models: *FLUX.3*, *MiniMax-H3* and modular video models fail the load when a component the workflow requires does not load
+  - models: gated repo access check sends the token stored by *hf auth login*
+  - models: unloading a model returns the host memory it freed to the system on linux
+  - namegen: prevent filename collisions
+  - namegen: sanitize and check length per path component
+  - namegen: add `opts`, `wildcards` as allowed templates
+  - offload: a job that fails inside the vae no longer leaves the vae on the gpu
+  - offload: *TeaCache* runs under block level group offload, *FramePack*'s first job after a load no longer fails with tensors on two devices
+  - preview: live previews of v-prediction models use the v-prediction estimate
+  - preview: live previews of video and *Qwen-Image 2.1* latents
+  - preview: remove *Tiny: decode layers*, which no longer changed the decoder and only enlarged *Tiny* previews; use *Micro* when *Tiny* is too heavy
+  - process: show why a video run failed, report a missing input video
+  - processing: a generation that fails reports *failed* with its error instead of *interrupted*
+  - processing: hires on modular pipelines that take condition images (*FLUX.3 Klein*) runs at the hires size instead of the base size
+  - processing: negative prompt the pipeline takes no input for is reported once per job
+  - processing: text encoder failure fails the job with its own error instead of a misleading *not enough values to unpack* from the pipeline
+  - prompt: the prompt cache keys on every encode argument and skips calls with images, *Ideogram 4* no longer fails at a new size with the same prompt and edit models encode each new input image
+  - prompt: cached prompt encodings stay in system memory and follow *Text encoder cache size*, *Ideogram 4* no longer fills the gpu with one 1.2 GB entry per prompt until its text encoder fails to load
+  - samplers: *Euler SGM* and *DC Solver* use the model's prediction type
+  - save: `[datetime<format>]` and `[hasprompt<...>]` filename tokens apply args
+  - save: *Save metadata to JSON file* appends one line per image to a `jsonl`
+  - save: an image save that fails no longer stops every later save
+  - settings: extension settings are checked once extensions add them, instead of reported as unknown at startup
+  - settings: a new data folder receives *config.json* and *secrets.json* on the first save
+  - settings: *Expandable segments* sets the allocator to expandable segments alone, large vae decodes no longer run out of memory or fail an allocator assert
+  - settings: improve settings parsing and validation to prevent corruption
+  - ui: refresh buttons call their method once per click
+  - xyz: a blank value after a trailing comma is dropped instead of *Search & replace* inserting the replacement between every character of the prompt
+  - xyz: *Search & replace* warns when none of its values occurs in the prompts it searches
+  - xyz: restoring a grid image sets dropdown axes, such as sampler, model or lora, to the values the grid used
+  - xyz: in the always-on grid, *Search & replace all*, *Prompt order* and *Styles* change the prompt of each cell, and lora tags no longer pile up across cells
+  - xyz: *Search & replace* replaces one value per cell, the first value or, when it is absent, the longest one found, so `woman,man` no longer renders `wowoman` and `0.8,1,1.2` no longer renders `1.2.2`
+  - qwen-image-2.1: use correct shared te
 
 ## Update for 2026-10-29
 
@@ -289,7 +359,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
   - **openvino**: `torch==2.11.0+cpu` with `openvino==2026.4.1`
   - **zluda**: `torch==2.7.1+cu118` with `zluda==3.9.5`
   - **mps**: `torch==2.14.1`
-
+ 
   notes:
   - sdnext only updates `torch` if its not already installed  
     for best experience use `--reinstall` flags to force updates or delete `venv` folder  
@@ -509,7 +579,7 @@ Plus inevitable bug-fixes...
     see [Caching docs](https://vladmandic.github.io/sdnext-docs/Caching) for details and usage instructions
   - implement progress and preview
   - intercept and profiling hooks
-  - on-demand convert standard model on-demand
+  - on-demand convert standard model on-demand 
 - **Cloud**
   - updated support for google models in text, image and video workflows  
     *note*: requires google api key  
@@ -869,7 +939,7 @@ And update to process tab, several quality-of-life improvements and bug-fixes
   - installer: handle detached branch on non-english setups
   - fs: faster stat
   - server-info: handle multiple gpus
-  - load: skip redundant model reload
+  - load: skip redundant model reload 
   - sdnq: fix hadamard on sdnq atten with sd15
   - download: improved progress tracking
   - gallery: delete image
@@ -1173,7 +1243,7 @@ For full details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/m
     HiDream-O1 is based on a single custom *Qwen3-VL* 8.8B 35GB component  
     includes both **HiDream-O1-Image** *(base)* and **HiDream-O1-Image-Dev** *(distilled*)* variants  
     includes *sdnq-svd-dynamic-int8* pre-quantized variants for both base and dev models
-    includes *T2I* and *I2I edit* capabilities and resolutions up to 2048px
+    includes *T2I* and *I2I edit* capabilities and resolutions up to 2048px   
     *note*: use steps:50 for base and steps:28 for dev variants  
   - [JoyAI Image Edit](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers) image-editing model support  
     includes multimodal conditioning using *Qwen3-VL* with a dedicated *JoyImageEdit* diffusion transformer  

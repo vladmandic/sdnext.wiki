@@ -3,7 +3,7 @@
 **ZLUDA** is a CUDA wrapper that allows CUDA-based applications to run on otherwise unsupported GPUs, such as AMD GPUs on Windows.  
 
 > [!IMPORTANT]
-> If you are looking for the official ROCm support through AMD's [TheRock](https://github.com/ROCm/TheRock) project, please refer to [ROCm on Windows](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm#rocm-on-windows) section of [AMD ROCm](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm) page.
+> If you are looking for the official ROCm support through AMD's [TheRock](https://github.com/ROCm/TheRock) project, please refer to [AMD ROCm](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm) main page and[AMD ROCm for Windows](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm-Windows) detailed page
 
 ## Warning
 
@@ -62,8 +62,6 @@ gfx803: RX 570, RX 580
 4. Open the zip file.
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
-
-If your GPU model is not in the HIP SDK column or not in the list above, follow [ROCm Support guide](AMD-ROCm#rocm-on-windows) to build your own RocblasLibs.  
 
 > [!WARNING]
 > Building your own libraries is not for the faint of heart
