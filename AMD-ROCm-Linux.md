@@ -17,18 +17,27 @@ sudo apt install sudo wget gpg perl
 sudo apt install libatomic1 libquadmath0
 ```
 
+Refer to your distribution for specific installation commands
+
 ## ROCm Installation
 
 > [!NOTE]
 > This guide provides info for installing ROCm 10.1.0, update version number as needed for newer versions  
 > To install older versions of ROCm such as 7.x or 6.x, refer to the corresponding installation guides on the official AMD ROCm documentation site  
 
-Install AMDGPU and ROCm using the AMD's official installer script:
+Install AMDGPU and ROCm using the AMD's official installer script  
+
 
 ```bash
 wget https://stable.repo.amd.com/rocm/core/linux-installers/rocm-installer-10.1.0-5.run
 bash rocm-installer-10.1.0-5.run deps=install amdgpu rocm gfx=all gpu-access=user
 ```
+
+> [!TIP]
+> If you have a **kernel > 6.9**, you can skip the installation of the `amdgpu` module  
+> Users on older Ubuntu versions can install the `linux-hwe` kernel package to get a more up to date version  
+
+Alternative means of installation are described in the official [AMD ROCm documentation](https://rocm.docs.amd.com/en/latest/install/rocm.html)  
 
 > [!TIP]
 > To reduce installation size, you can specify a particular GPU architecture using the `gfx` parameter during installation  
