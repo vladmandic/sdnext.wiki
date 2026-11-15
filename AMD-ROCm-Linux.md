@@ -33,6 +33,7 @@ bash rocm-installer-10.1.0-5.run deps=install amdgpu rocm gfx=all gpu-access=use
 > [!TIP]
 > To reduce installation size, you can specify a particular GPU architecture using the `gfx` parameter during installation  
 > For example, instead of `gfx=all`, you can specify a particular GPU architecture like `gfx=gfx1201`
+> For a full list of GPU names and corresponding architecture strings, refer to [documentation](https://llvm.org/docs/AMDGPUUsage.html#processors)
 
 And modify your system environment variables as needed to include ROCm paths  
 This is required so system can locate `hipcc` compiler required for `triton` operations  
