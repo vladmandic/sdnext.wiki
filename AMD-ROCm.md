@@ -24,7 +24,7 @@ See [supported GPUs](https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md
 
 > [!WARNING]
 > AMD's level of support for ROCm varies across different platforms and GPU architectures  
-> For example, different versions ot `torch` or `rocm` may have varying levels of compatibility with specific AMD GPUs: *its not guaranteed that the latest version will work with all hardware*  
+> For example, different versions of `torch` or `rocm` may have varying levels of compatibility with specific AMD GPUs: *its not guaranteed that the latest version will work with all hardware*  
 
 ## Platform Guides
 
