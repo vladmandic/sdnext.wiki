@@ -1,8 +1,8 @@
 # Change Log for SD.Next
 
-## Update for 2026-11-13
+## Update for 2026-11-16
 
-- **Chat**: New top-level interface  
+- [Chat](https://vladmandic.github.io/sdnext-docs/Chat/): New top-level interface  
   See [chat docs](https://vladmandic.github.io/sdnext-docs/Chat/) for more details as this is quite an extensive module  
   - Can be used as an interactive interface for generating, editing and processing images and videos through conversational prompts  
   - Can be used for advanced scripting and automation within SD.Next  
@@ -17,6 +17,13 @@
   - [BluePixel-Turbo](https://huggingface.co/openvivo/BluePixel-Turbo)  
     BluePixel is retrained FLUX.2-Klein-9B with DCAE-F64 autoencoder and then distilled with four-step SATP  
     result is turbo-style 9B instruction-based image editing model with native 2K/4K outputs  
+- [SD.Next Launcher](https://github.com/vladmandic/sdnext-launcher) updates
+  - compatibility with latest server version
+  - allow switching branches on-the-fly
+  - autodetect of VS build tools installation
+  - improved path handling
+  - improved upgrade procedure
+  - update tools and dependencies
 - **Model Storage**:  
   Huggingface has changed how model BLOBs are handled  
   see [Model Storage](https://vladmandic.github.io/sdnext-docs/Model-Storage/) for details  
@@ -38,7 +45,8 @@
   - `mkv` and `webm` frame counts read from each track
   - ltx condition video: skipping frames keeps the first frame
 - **Image**
-  - add support for AVIF and EXR image formats
+  - add support for `AVIF` and `EXR` image formats
+  - improve metadata handling for all advanced image formats
   - add HDR conversion support  
     *note*: HDR conversion requires compatible image format: *settings -> media options -> image file format*  
     supported: JPEG Gain Map, TIFF 16-bit, PNG with cICP, OpenEXR, AVIF, JPEG XL  
@@ -46,14 +54,22 @@
   - update cuda to `torch==2.15.0+cu132`
   - update rocm/linux to `torch==2.15.0+rocm10.0`
   - update rocm/windows to `torch==2.14.0+rocm10.1.0`  
+- **Docs**
+  - new [Model Storage](https://vladmandic.github.io/sdnext-docs/Model-Storage)
+  - new [Image Formats](https://vladmandic.github.io/sdnext-docs/Image-Formats)
+  - rewritten [AMD ROCm](https://vladmandic.github.io/sdnext-docs/AMD-ROCm)
+  - rewritten [AMD ROCm for Windows](https://vladmandic.github.io/sdnext-docs/AMD-ROCm-Windows)
+  - rewritten [AMD ROCm for Linux](https://vladmandic.github.io/sdnext-docs/AMD-ROCm-Linux)
 - **Other**
-  - add env var `SD_STRICT` which will enable strict mode  
-    in strict mode, read/parse/write errors will cause the application to exit immediately  
+  - updates to *prompt enhance* and *story mode*  
+    including new [ibm-granite-4.2](https://huggingface.co/ibm-granite/granite-4.2-3b) model support  
   - improved handling of HuggingFace mirror settings
     *note*: `hf-mirror.com` does not actually mirror entire huggingface, only some  
     the rest are redirected back to `huggingface.co` which is still under standard access control operations  
   - log model capabilities on load  
     example: `{'t2i': True, 'i2i': False, 'inpaint': False, 'edit': True, 'video': False}`  
+  - add env var `SD_STRICT` which will enable strict mode  
+    in strict mode, read/parse/write errors will cause the application to exit immediately  
 - **Internal**
   - modernui css: use a build process for `/css` instead of monolithic single `style.css`
   - restructure `lint` workflows

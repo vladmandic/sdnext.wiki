@@ -15,6 +15,10 @@ This guide assumes that appropriate AMD GPU drivers are already installed
 
 On Windows, you do not install system-level ROCm toolkit runfiles or SDKs
 
+> [!NOTE]
+> If you're switching from older [ZLUDA](https://vladmandic.github.io/sdnext-docs/ZLUDA) setup  
+> it is recommended to perform a clean installation of SD.Next or at least remove existing `venv` folder before proceeding  
+
 ## Torch Installation
 
 SD.Next auto-detects presence of ROCm and installs appropriate version of torch for ROCm on first startup  

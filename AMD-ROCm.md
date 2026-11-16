@@ -31,7 +31,7 @@ See [supported GPUs](https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md
 Due to large differences between Linux and Windows support for AMD ROCm, this guide provides separate instructions for each platform:
 
 - [**AMD ROCm for Linux**](https://vladmandic.github.io/sdnext-docs/AMD-ROCm-Linux)
-- [**AMD ROCm for Windows**](https://vladmandic.github.io/sdnext-docs/AMD-ROCm-Widows)
+- [**AMD ROCm for Windows**](https://vladmandic.github.io/sdnext-docs/AMD-ROCm-Windows)
 
 ## Tips & Advanced Configuration
 
