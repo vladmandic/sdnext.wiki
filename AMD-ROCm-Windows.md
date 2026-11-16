@@ -73,3 +73,10 @@ To install build environment, follow these steps:
 > [!IMPORTANT]
 > After VS build tools installation completes, make sure you use the newly created shortcut to command prompt that has the build tools environment initialized  
 > Running SD.Next without the build tools environment initialized may result in build errors for Triton  
+
+For example, VS Build Tools will create a shortcut to the build tools named *"x64 Native Tools Command Prompt for VS"*  
+Start the shortcut and then start **SD.Next** from that Command prompt  
+
+Alternatively, invoke the VS build tools script that sets up the environment for compilation before running SD.Next manually *(exact path may vary depending on your installation)*:
+
+> call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
