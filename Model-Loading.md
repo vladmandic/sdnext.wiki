@@ -73,12 +73,13 @@ Other model component types belong in these folders:
 > Always load the reference base model first, then load the finetune on top of it  
 
 A finetune is usually NOT a complete standalone model  
-It modifies a single component of the base model (typically, the *transformer* component), so the full base model and its standard components (for example, the *VAE* and *text encoder*) must be loaded first  
+It modifies a single component of the base model (typically, the *transformer* component),  
+so the full base model and its standard components (for example, the *VAE* and *text encoder*) must be loaded first  
 
 To load a finetune:
 
 1. Load the reference base model from the **Networks → Model** panel  
-2. Select the finetune model in **Networks → UNET** panel  
+2. Select the finetune model in **Networks → Finetune** panel  
 
 ### Loading via Settings
 
