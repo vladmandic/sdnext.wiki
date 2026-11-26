@@ -80,8 +80,8 @@ To run development builds with watch mode that automatically rebuilds on file ch
 ## Paths
 
 - **Core**: source `ui/` -> target `ui/dist/`
-- **ModernUI**: source `extensions-builtin/sdnext-modernui/src/` -> target `extensions-builtin/sdnext-modernui/javascript/`
-- **Kanvas**: source `extensions-builtin/sdnext-kanvas/src/` -> target `extensions-builtin/sdnext-kanvas/javascript/` & target `extensions-builtin/sdnext-kanvas/dist/`
+- **ModernUI**: source `extensions-builtin/sdnext-modernui/src/` -> target `extensions-builtin/sdnext-modernui/dist/`
+- **Kanvas**: source `extensions-builtin/sdnext-kanvas/src/` -> target  `extensions-builtin/sdnext-kanvas/dist/`
 
 ## Notes
 

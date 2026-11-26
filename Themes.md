@@ -27,7 +27,7 @@ The selected theme appears in startup logs. For example:
 
     11:41:37-649897 DEBUG    UI themes available: type=Standard themes=12
     11:41:37-650510 INFO     UI theme: type=Standard name="black-teal" style=Auto
-    11:41:37-651747 DEBUG    UI theme: css="/home/vlado/dev/sdnext/javascript/black-teal.css" base="sdnext.css" user="None"
+    11:41:37-651747 DEBUG    UI theme: css="/home/vlado/dev/sdnext/ui/black-teal.css" base="sdnext.css" user="None"
 
 or:
 
