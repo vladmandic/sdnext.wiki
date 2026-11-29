@@ -13,14 +13,14 @@
 
 If you have an older nVidia GPU that is not supported by recent `torch` releases, you may need an older `torch` and CUDA combination.
 
-*Example*: **Pascal** architecture (for example, RTX 10xx series) or older may require `torch==2.9` with `cuda==12.6`.  
+*Example*: **Pascal** architecture (e.g., **RTX 10xx** series) or older may require `torch==2.9` with `cuda==12.6`.  
 Use the following before first startup to force a specific torch/CUDA combination:  
 
 > `set TORCH_COMMAND='torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu126'`  
 
 ## Older Drivers
 
-If your system has older nVidia drivers that do not support newer CUDA versions, you may need an older `torch`/CUDA pair compatible with those drivers.
+If your system has older nVidia drivers that do not support newer CUDA versions, you may need an older `torch`/`CUDA` pair compatible with those drivers.
 
 This is common when running on cloud instances which do not update drivers frequently.
 
