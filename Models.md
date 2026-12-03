@@ -153,6 +153,7 @@ Rows below cover base-catalog entries and variants not represented explicitly ab
 | MiniMaxAI | MiniMax-H3 | [Ref2VA](https://huggingface.co/MiniMaxAI/MiniMax-H3/tree/main/ref2va) | 134.12GB | | | | | | | 2026 August |
 | inclusionAI | LLaDA-Image | | 37.15GB | | | | | | | 2026 September |
 | inclusionAI | Ming-Image | 0.1 Design | 41.4GB | | | | | | | 2026 October |
+| inclusionAI | Ming-Image | [0.2 Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) | 49.83GB | Flow-matching DiT | 6B | Ming-Image | | RGBA VAE | MIT | 2026 November |
 | Black Forest Labs | FLUX | 3 Klein Base | 20.34GB | | | | | | | 2026 October |
 | OpenMOSS | MOSS-Image | SFT | 27.22GB | | | | | | | 2026 October |
 | OpenMOSS | MOSS-Image | Base | 27.22GB | | | | | | | 2026 October |

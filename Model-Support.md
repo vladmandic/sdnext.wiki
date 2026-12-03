@@ -77,7 +77,7 @@ See [models overview](Models) for details on each model, including their archite
 - [SeFi-Image](https://huggingface.co/SeFi-Image/SeFi-Image-1B-Base-diffusers) 1B, 2B, 5B Base and 5B RL  
 - [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) Base and Ref2VA  
 - [LLaDA-Image](https://huggingface.co/inclusionAI/LLaDA-Image)  
-- inclusionAI Ming-Image 0.1 Design
+- [inclusionAI Ming-Image](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) 0.1 and 0.2 Design
 - OpenMOSS MOSS-Image SFT and Base
 - [StepFun Step1X-Edit](https://huggingface.co/stepfun-ai/Step1X-Edit-v1p1-diffusers) v1.1
 - [Nucleus Image](https://huggingface.co/NucleusAI/Nucleus-Image)
