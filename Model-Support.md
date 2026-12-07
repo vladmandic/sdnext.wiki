@@ -68,7 +68,7 @@ See [models overview](Models) for details on each model, including their archite
 - [AIDC Ovis Image](https://huggingface.co/AIDC-AI/Ovis-Image-7B) 7B  
 - [VIBE-Edit](https://huggingface.co/iitolstykh/VIBE-Image-Edit)  
 - [Microsoft Lens](https://huggingface.co/microsoft/Lens) and Lens Base  
-- [Anima](https://huggingface.co/circlestone-labs/Anima) 1.0 Base, Aesthetic and 2.9B Preview v1  
+- [Anima](https://huggingface.co/circlestone-labs/Anima) 1.0, 1.1, 1.2 in Base, Turbo Aesthetic and 2.9B Preview v1  
 - [Boogu Image](https://huggingface.co/Boogu/Boogu-Image-0.1-Base) 0.1 Base and Edit  
 - [Ideogram](https://ideogram.ai/) 4  
 - [Krea](https://www.krea.ai/) 2 Base  
