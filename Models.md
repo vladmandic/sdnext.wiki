@@ -139,6 +139,7 @@ Rows below cover base-catalog entries and variants not represented explicitly ab
 | Boogu | Boogu Image | [0.1 Base](https://huggingface.co/Boogu/Boogu-Image-0.1-Base) | 35.81GB | | | | | | | 2026 June |
 | Boogu | Boogu Image | [0.1 Edit](https://huggingface.co/Boogu/Boogu-Image-0.1-Edit) | 35.81GB | | | | | | | 2026 June |
 | CalamitousFelicitousness | Ideogram | [4](https://huggingface.co/CalamitousFelicitousness/Ideogram-4-bf16-Diffusers) | 49.9GB | | | | | | | 2026 June |
+| Ideogram | Ideogram | [4.6 dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) | 37.97GB | Flow-matching single-stream DiT | 9.3B | Qwen3-VL-8B-Instruct | 8B | Flux 2 | [Ideogram 4.6 Non-Commercial](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL) | 2026 December |
 | CalamitousFelicitousness | Krea | [2 Base](https://huggingface.co/CalamitousFelicitousness/Krea-2-Base-Diffusers) | 33.5GB | | | | | | | 2026 June |
 | Photoroom | PRXPixel | | 16.25GB | | | | | | | 2026 June |
 | CalamitousFelicitousness | Anima | 1.0 Aesthetic | 4.99GB | | | | | | | 2026 July |

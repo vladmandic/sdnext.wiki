@@ -70,7 +70,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Microsoft Lens](https://huggingface.co/microsoft/Lens) and Lens Base  
 - [Anima](https://huggingface.co/circlestone-labs/Anima) 1.0, 1.1, 1.2 in Base, Turbo Aesthetic and 2.9B Preview v1  
 - [Boogu Image](https://huggingface.co/Boogu/Boogu-Image-0.1-Base) 0.1 Base and Edit  
-- [Ideogram](https://ideogram.ai/) 4  
+- [Ideogram](https://ideogram.ai/) 4 and [4.6 dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev)
 - [Krea](https://www.krea.ai/) 2 Base  
 - [JoyAI Image Edit](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers) and Edit Plus  
 - Microsoft Mage-Flow 4B  
