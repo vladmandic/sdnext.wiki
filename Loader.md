@@ -13,6 +13,7 @@ You can use it to load any supported diffusion model with default or custom comp
 ## Model Repo
 
 A valid model repo on Hugging Face is required to access the base model config.
+
 - Default model repo is provided for common models
 - Model repo can be overridden to any valid repo on Hugging Face
 

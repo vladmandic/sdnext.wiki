@@ -25,6 +25,7 @@ There are 3 input types:
 - `Separate init image`: Uses different **Init input** from **Control input**
 
 By default control works with **Kanvas** images UI control:
+
 - First kanvas stage is **Control input**
 - Second kanvas stage is **Init input** (if used)
 

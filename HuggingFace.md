@@ -56,5 +56,6 @@ hf download --local-dir /sdnext/models/Diffusers/noobai-XL-Vpred-1.0 Laxhar/noob
 > Folder name must contain the original model name from Hugging Face so SD.Next can match model type and select the correct loader.
 
 *Example*:
+
 - OK: `/sdnext/models/Diffusers/noobai-XL-Vpred-1.0-my-version`
 - Not OK: `/sdnext/models/Diffusers/my-version`

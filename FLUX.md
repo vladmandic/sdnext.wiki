@@ -1,6 +1,7 @@
 # Black Forest Labs FLUX.1
 
 The **FLUX.1** family has three variants:
+
 - [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/)  
   Model weights are NOT released, model is available only via Black Forest Labs  
 - [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev)  
@@ -43,6 +44,7 @@ The **FLUX.1** family has three variants:
 ## Components
 
 **FLUX.1** models include:
+
 - UNet/Transformer: MMDiT
 - Text encoder 1: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
 - Text encoder 2: [T5-XXL Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
@@ -87,6 +89,7 @@ Since text encoders and VAE are shared across FLUX.1 variants, *all-in-one safet
 UNet/Transformer fine-tunes for FLUX.1 are typically around 11 GB.
 
 To load a UNet/Transformer safetensors file:
+
 1. Download `safetensors` or `gguf` file from desired source and place it in `models/UNET` folder  
    example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)  
 2. Load FLUX.1 model as usual and then  
@@ -140,6 +143,7 @@ When using the Union model, also select a control mode in the Control unit.
 ## Flux Tools
 
 Link to [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) announcement  
+
 - Redux is actually a tool  
 - Fill is inpaint/outpaint optimized version of Flux-dev  
 - Canny/Depth are optimized Flux-dev variants for their tasks: they are *not* ControlNets that run on top of another model  
@@ -148,6 +152,7 @@ To use them, open the image or control interface and select *Flux Tools* in scri
 All models are auto-downloaded on first use.
 *note*: All models are [gated](Gated) and require acceptance of terms and conditions via web page  
 *recommended*: Enable on-the-fly [quantization](Quantization) to reduce resource usage  
+
 - [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev): ~0.1GB  
   works together with existing model and basically uses input image to analyze it and use that instead of prompt  
   *recommended*: low denoise strength levels result in more variety  
@@ -180,5 +185,6 @@ Performance and memory usage of different **FLUX.1** variations:
 | qint4 |            |             |          | sequential | err  |
 
 **Notes**:
+
 - *1: Memory usage exceeds 32 GB and is not recommended.
 - *2: Balanced offload VRAM usage is not included because it depends on the selected threshold.

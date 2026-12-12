@@ -85,6 +85,7 @@ pnpm run lint
 ```
 
 This command runs:
+
 - `precommit` for formatting and pre-commit checks
 - `eslint` for JavaScript/TypeScript linting
 - `tsc` for TypeScript type checks

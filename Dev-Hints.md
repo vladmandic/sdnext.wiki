@@ -38,6 +38,7 @@ python test/validate-locale.py
 The best way to submit additions or changes is to create a GitHub PR with changes to the file.
 
 Alternatively:
+
 - Create a GitHub discussion or issue to suggest changes
 - Reach out via the [Discord server - #Contribute channel](https://discord.com/channels/1101998836328697867/1126522089487208560)
 

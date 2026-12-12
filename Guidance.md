@@ -6,6 +6,7 @@ Basic prompt conditioning is a form of guidance, but guidance can also be applie
 
 > [!TIP]
 > Typical guidance scale/strength values are in the range of 0.0 to 14.0 with any value at 1.0 or below simply disables the guidance method  
+>
 > - Using guidance on a model that was tuned to skip guidance may result in "overcooked" output  
 > - Skipping guidance on a model that was tuned to use guidance may result in "under-cooked" output
 

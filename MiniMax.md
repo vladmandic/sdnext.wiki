@@ -47,10 +47,12 @@ recommended offload method for MiniMax-H3 is **group offloading** which allows M
 ## Variants
 
 MiniMax H3 has two separate variants which use different transformers weights:
+
 - *base*: used for text-to-video (**t2va**), image-to-video (**i2va**) and first-last-frame-to-video (**fl2va**) video generation  
 - *ref*: used for reference-based (**ref2va**) video generation
 
 *Notes*:
+
 - both *base* and *ref* variants use the same text-encoder weights, but have different transformer weights  
 - both *base* and *ref* variants are available in a *pruned* variant which is slightly smaller as parts of the transformer model are pruned/removed  
 
@@ -59,6 +61,7 @@ depending on which variant you load, you will have access to different workflows
 ### Base workflows
 
 available if *base* model is loaded
+
 - [prompting guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
 - **t2va**: *text-to-video* is used when there are no input images provided
 - **i2va**: *image-to-video* is used when a single input image is provided
@@ -67,10 +70,12 @@ available if *base* model is loaded
 ### Ref workflows
 
 available if *ref* model is loaded
+
 - [prompting guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)
 - **ref2va**: *reference-to-video*
 
 in *ref2va* workflow, you can upload any combination of:
+
 - 9 reference images
 - 3 reference videos
 - 3 reference audio files

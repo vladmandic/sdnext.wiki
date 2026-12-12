@@ -20,6 +20,7 @@ Chat messages represent individual interactions within a chat session:
 ## Chat Session
 
 Chat session represents a single conversation with the system:
+
 - You can *list, activate, create, delete, rename* chat sessions
 - Chat sessions are persistent and stored in the chat database
 - All chat parameters are stored and activated per-session
@@ -59,6 +60,7 @@ Session context refers to main areas of SD.Next.
 Setting context impacts all subsequent commands and operations
 
 Available contexts:
+
 - `context image`: used for all image generation tasks
 - `context process`: used for all image post-processing tasks
 - `context video`: used for all video generation tasks
@@ -96,6 +98,7 @@ Prefix a command with `/` to show composer suggestions, for example `/` or `/hel
 After `get`, `set` or `clear`, type a parameter prefix to complete a name available in the active context  
 
 All commands that expect a `<value>` support multiple input formats:  
+
 - `key value`, `key to value`, `key=value`, and `key: value`  
 
 When value is a choice, it accepts a unique partial match as long as the choice value can be uniquely identified  
@@ -128,6 +131,7 @@ Choose a context and control active work
 - history `[limit]`: Show recent process history  
 
 Settings import and revisions are currently implemented only for the image context. In other contexts, these actions report that they are not yet implemented.
+
 - last/details: Show active parameters from the last processing run  
 
 ### Params

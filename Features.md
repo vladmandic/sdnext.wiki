@@ -281,6 +281,7 @@ You can enable the second pass on the refine tab in the generation settings. <br
 
 You can customize the second pass to your needs: <br>
 <!-- Add image here -->
+
 - **Upscaler**: Here you can choose a upscaler model.
 - **Rescale by**: Here you can choose how much the resolution of your image gets multiplied. (You can also choose a custom resolution at Width resize and Height resize).
 - **Force HiRes**: This will force it to execute HiRes fix, that means it will not only multiply the resolution of the image, but also add more detail to it, you can also use HiRes fix without forcing it by selecting a latent upscaling method.

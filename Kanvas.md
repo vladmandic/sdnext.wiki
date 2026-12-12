@@ -65,6 +65,7 @@ Kanvas supports multiple stages.
 Each stage has its own **image layer** and **mask layer**, and each layer can contain multiple objects.
 
 The stages panel appears above the shapes list and provides:
+
 - Current active stage
 - Stage thumbnails (from the stage image layer)
 - Stage resolution
@@ -72,6 +73,7 @@ The stages panel appears above the shapes list and provides:
 - Delete stage (`×`) for non-primary stages
 
 Rules and limits:
+
 - Maximum of 10 stages
 - Stage 1 cannot be deleted
 - Clicking a stage switches active editing to that stage
@@ -87,6 +89,7 @@ Objects can be **images**, **painted shapes** (for example brush strokes), or **
 Objects are independent and can be selected, moved, transformed, cropped, filtered, or deleted.
 
 Example:
+
 1. Upload an image.
 2. Click the image to select it.
 3. Click *Move/Resize*.
@@ -103,6 +106,7 @@ Example:
 ### Shapes List
 
 Kanvas displays a live shapes list for the active layer:
+
 - The title shows the active layer and shape count
 - Each entry displays the shape type and size
 - Click an entry to select it on the canvas
@@ -112,6 +116,7 @@ This is useful when shapes overlap and are hard to select directly.
 ### Text vs Image vs Inpaint
 
 When processing starts, Kanvas rasterizes the **active stage** layers, and SD.Next selects the workflow based on available inputs:
+
 - If image is empty, SD.Next uses *text-to-image*
 - If image exists, SD.Next uses *image-to-image*
 - If mask contains content, SD.Next uses *inpainting*
@@ -155,6 +160,7 @@ Use **Remove** to delete the selected object.
 ### Undo / Redo
 
 Kanvas maintains edit history and supports both toolbar and keyboard undo/redo:
+
 - **Toolbar**: Undo (`⟲`) and Redo (`⟳`)
 - **Keyboard**:
     - Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
@@ -186,16 +192,19 @@ Use **Free Paint** to draw on the active layer with customizable brush settings.
 ### Magic Wand
 
 Use **Magic Wand** to fill contiguous regions based on color similarity:
+
 - Works in both image and mask layers
 - Uses the current brush color, opacity, and blend mode
 - For mask layer painting, color is converted to grayscale
 - Tolerance controls how broadly similar pixels are included
 
 Wand matching sources:
+
 - **Default**: Samples from the active layer
 - **Merged** (optional): Samples from the combined image and mask view
 
 Typical flow:
+
 1. Select active layer (*image* or *mask*).
 2. Click *Magic Wand*.
 3. Adjust tolerance (and optionally enable *merged*).
@@ -204,6 +213,7 @@ Typical flow:
 ### Outpaint
 
 Typical outpaint flow:
+
 1. Upload image to image layer.
 2. Resize stage to target resolution.
 3. Use *Move/Resize* to position the image.
@@ -221,6 +231,7 @@ Typical outpaint flow:
 ### Filters
 
 Use **Filters** on selected objects:
+
 1. Select the object
 2. Click **Filters**
 3. Choose a filter and adjust its value
@@ -246,6 +257,7 @@ Zoom using the mouse wheel, touch gestures, or toolbar buttons. **Zoom Lock** to
 Use **Settings** to customize Kanvas behavior and UI defaults. Settings persist in browser local storage across sessions.
 
 Available options:
+
 - **Toolbar size**: changes toolbar icon/button size.
 - **Toolbar hue**: adjusts the toolbar color theme hue.
 - **Overlay width**: changes overlay panel width.
@@ -270,6 +282,7 @@ Example auto-mask using `BEN2` model:
 <img width="1024" alt="Image" src="https://github.com/user-attachments/assets/85d44d3e-9a6f-4d7c-b88d-c8ebc61f8d41" />
 
 Server options can also post-process Kanvas masks:
+
 - **Blur**: Apply Gaussian blur
 - **Dilate/Erode**: Expand or shrink the mask
 

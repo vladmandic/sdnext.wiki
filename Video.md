@@ -49,6 +49,7 @@ Use standard or custom upscalers to increase the resolution of generated frames 
 Currently compatible families of upscalers include **ChaiNNer** and **Spandrel** engines  
 
 Recommended upscalers are low-latency upscalers that can upscale frames in near-real-time, otherwise upscaling may take significant time and resources:
+
 - Spandrel *SAFMN* and *RealSAFMN* families of upscalers
 - ChaiNNer *RealESRGAN Compact* family of upscalers
 
@@ -57,6 +58,7 @@ Recommended upscalers are low-latency upscalers that can upscale frames in near-
 Additional extensions that can run preprocessing or postprocessing steps
 
 Examples:
+
 - NudeNet: blur nudity in generated video frames before video encoding
 - Prompt Enhance: use LLM to enhance your short prompts
 
@@ -75,6 +77,7 @@ Examples:
 ## Base Models
 
 Base models supported by SD.Next include the following model families:
+
 - **Hunyuan**
 - **WAN**
 - **SkyReels**

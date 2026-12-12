@@ -93,6 +93,7 @@
 ### Highlights for 2026-12-02
 
 Slightly longer release cycle resulted in quite large set of updates:
+
 - New top-level interface: [Chat](https://vladmandic.github.io/sdnext-docs/Chat/)!  
   Allows both interactive and automated (scripted) conversational workflows for generating, editing, and processing images and videos  
 - New/Enhanced models:
@@ -326,6 +327,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
 ### Highlights for 2026-10-29
 
 *What's new in this release?*
+
 - New base model: **Bria FIBO 2.0** and improvements to **MOSS-Image** and **Ming-Image** workflows
 - Major improvements to **Prompt Enhance** functionality to make it more versatile and cover usage in new structured/json based prompts
 - New playground feature **Story Mode**
@@ -604,6 +606,7 @@ See [changelog](https://github.com/vladmandic/sdnext/blob/dev/CHANGELOG.md) belo
 ### Highlights for 2026-10-01
 
 *What's New*? This release brings:
+
 - Few new models: **Qwen-Image 2.1**, **Bria Fibo 1.5** and **ObjectClear**
 - **DLSS5** reimagined for much higher performance and full cross-platform and cross-gpu support
 - New live-preview method using **MicroDecoder**
@@ -718,6 +721,7 @@ Plus quite a few other improvements and inevitable bug-fixes, see full changelog
 
 *What's New*? Well, code-wise, this is a big one...  
 First, a-lot-of-optimizations:
+
 - Updated core packages
 - Improved **LoRA** performance and quality, especially with quantized models
 - Newly structured **attention** mechanisms
@@ -726,6 +730,7 @@ First, a-lot-of-optimizations:
 - Compute updates across the board
 
 And some cool new stuff and models:
+
 - **DLSS v5** integration  
 - New models: **Anima 2.9B**, **LLaDa-Image**  
 - And few cloud models: *Google's Gemini, NanoBanana, Veo, Omni* and *X.AI's Grok*  
@@ -876,6 +881,7 @@ Main focus is improving video workflows which also brings full support for new [
 and improvements to general video processing with flexible video upscaling, updated interpolation, etc.
 
 *What else?*
+
 - [Detailer.next](https://vladmandic.github.io/sdnext-docs/Detailer) with new support for *vision-language models* and *per-class prompts*
 - New [group offload](https://vladmandic.github.io/sdnext-docs/Offload/#group) option which is more aggressive than the default balanced offload
 - Extended model support for [Nunchaku-Lite](https://github.com/rootonchair/nunchaku-lite) engine
@@ -1002,6 +1008,7 @@ Plus quite a lot more, see full [changelog](https://github.com/vladmandic/automa
 
 This release brings **Sefi-Image** and **Mage-Flow** models, plus a new **Nunchaku-Lite** inference engine  
 *What else*?
+
 - On the server side, there are quite a few *under-the-hood* improvements, including optimized startup, optimized webserver, end-to-end profiling, storage analyzer, etc.  
 - There are also several new auxiliary models, such as **Lucida** for background removal  
 - And video processing now supports scripts such as prompt enhance, nudenet, etc.  
@@ -1104,6 +1111,7 @@ And update to process tab, several quality-of-life improvements and bug-fixes
 *What's New?* Full week(!) since the last release, we're bringing a service pack update:  
 **Anima** has new *Aesthetic* and *Turbo* variants, **Joy Image Edit** has new *Plus* variant  
 *And also*:  
+
 - UI updates to *Server info* and *Log viewer*, more informative and allows easier sharing of info
 - Quite a few *SDNQ* improvements, both to quantization and attention
 - Continuing with enhanced support for 3rd party finetunes
@@ -1161,6 +1169,7 @@ And update to process tab, several quality-of-life improvements and bug-fixes
 ### Highlights for 2026-07-07
 
 Originating as a service-pack update with a handful of fixes and quality-of-life improvements, this release also includes several larger updates  
+
 - Adds new models: **Krea 2**, **Boogu**, **Photoroom PRXPixel**, **FLUX.2 Klein KV** and some new community models  
 - Expands **SDNQ**: with *NPU* support and its own native *attention* kernels (try it, you may get a nice free performance boost)!  
 - Introduces couple of experimental features worth trying  
@@ -1266,6 +1275,7 @@ Originating as a service-pack update with a handful of fixes and quality-of-life
 ### Highlights for 2026-06-16
 
 *What's New?*
+
 - **Ideogram-4** released, Microsoft joins the game with **Lens** and **Anima** made it to release version
 - **SDNQ** new quantization algorithm with even higher quality
 - New **Image Analysis** feature and much improved **Prompt Enhance** capabilities which allow steering the model in real-time
@@ -1436,6 +1446,7 @@ And we have a new modular LoRA loader, new native Transformers loader and improv
 Just two weeks since last release, but we have a lot of new models and features to cover!
 
 *What's New?*
+
 - Image editing models now can work with multiple image inputs!
 - Six new models: *HiDream-O1 Image*, *JoyAI Image Edit*, *Step1X-Edit*, *VIBE Image Edit* and *UltraFlux*
 - Enhanced capabilities for *Anima*, *Ernie-Image*, *LTX*, *Flux.2* and *Chroma* models
@@ -1557,6 +1568,7 @@ For full details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/m
 ### Highlights for 2026-04-28
 
 *What's New?*
+
 - New image models! **ERNIE-Image**, **Zeta-Chroma**, **Nucleus**, **Bria-FIBO**, **Anima-v3**, **SDXS-1B**
 - New video model: **LTX 2.3 v1.1** *(with audio, refiner and upscaler)*
 - Major **Kanvas** update for enhanced inpaint/outpaint and overall more responsive **UI**
@@ -2126,6 +2138,7 @@ For full list of changes, see full changelog.
 ### Highlights for 2025-12-26
 
 End of year release update, just two weeks after previous one, with several new models and features:
+
 - Several new models including highly anticipated **Qwen-Image-Edit 2511** as well as **Qwen-Image-Layered**, **LongCat Image** and **Ovis Image**  
 - New features including support for **Z-Image** *ControlNets* and *fine-tunes* and **Detailer** segmentation support  
 
@@ -2379,6 +2392,7 @@ And new video model, **nVidia SANA 2B**
 ### Highlights for 2025-10-31
 
 Less than 2 weeks since last release, here's a service-pack style update with a lot of fixes and improvements:
+
 - Reorganization of **Reference Models** into *Base, Quantized, Distilled and Community* sections for easier navigation  
   and introduction of optimized **pre-quantized** variants for many popular models - use this as your quick start!  
 - New models:  
@@ -2509,6 +2523,7 @@ Less than 2 weeks since last release, here's a service-pack style update with a 
 
 It's been a month since the last release and number of changes is yet again massive with over 300 commits!  
 Highlight are:  
+
 - **Torch**: ROCm on Windows for AMD GPUs  
   if you have a compatible GPU, performance gains are significant!  
 - **Models**:  
@@ -2861,6 +2876,7 @@ A quick service release with several important hotfixes, improved localization s
 ### Highlights for 2025-08-15
 
 New release two weeks after the last one and its a big one with over 150 commits!
+
 - Several new models: [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) (plus *Lightning* variant) and [FLUX.1-Krea-Dev](https://www.krea.ai/blog/flux-krea-open-source-release)  
 - Several updated models: [Chroma](https://huggingface.co/lodestones/Chroma), [SkyReels-V2](https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P-Diffusers), [Wan-VACE](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B-diffusers), [HunyuanDiT](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled)  
 - Plus continuing with major **UI** work with new embedded **Docs/Wiki** search, redesigned real-time **hints**, **wildcards** UI selector, built-in **GPU monitor**, **CivitAI** integration and more!  
@@ -2904,8 +2920,9 @@ SD.Next will warn on startup on unused cache entries that can be removed. Also, 
     - [HunyuanDiT-Distilled](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled)  
     variant of HunyuanDiT with reduced steps and improved performance  
 **Torch**  
-    - Set default to `torch==2.8.0` for *CUDA, ROCm and OpenVINO*  
-    - Add support for `torch==2.9.0-nightly`  
+
+  - Set default to `torch==2.8.0` for *CUDA, ROCm and OpenVINO*  
+  - Add support for `torch==2.9.0-nightly`  
 - **UI**  
     - new embedded docs/wiki search!  
     **Docs** search: fully-local and works in real-time on all document pages  
@@ -3035,6 +3052,7 @@ SD.Next will warn on startup on unused cache entries that can be removed. Also, 
 This is a big one: simply looking at number of changes, probably the biggest release since the project started!  
 
 Feature highlights include:  
+
 - [ModernUI](https://github.com/user-attachments/assets/6f156154-0b0a-4be2-94f0-979e9f679501) has quite some redesign which should make it more user friendly and easier to navigate plus several new UI themes  
   If you're still using **StandardUI**, give [ModernUI](https://vladmandic.github.io/sdnext-docs/Themes/) a try!  
 - New models such as [WanAI 2.2](https://wan.video/) in 5B and A14B variants for both *text-to-video* and *image-to-video* workflows as well as *text-to-image* workflow!  
@@ -3254,6 +3272,7 @@ For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master
 ### Highlights for 2025-06-30
 
 New release with ~100 commits...So what's new? Well, its been a busy few weeks with new models coming out quite frequently:  
+
 - New T2I/I2I models: **OmniGen-2, Cosmos-Predict2, FLUX.1-Kontext, Chroma**  
 - Additional VLM models: **JoyCaption Beta, MoonDream 2**  
 - Additional upscalers: **UltraSharp v2**  
@@ -3394,6 +3413,7 @@ And (as always) many bugfixes and improvements to existing features!
 This release is all about quantization: with new SD.Next own quantization method: **SDNQ**  
 **SDNQ** is based on **NNCF**, but has been re-implemented, optimized and evolved enough to become its own quantization method!  
 It's fully cross-platform, supports all GPUs and includes tons of quantization methods:
+
 - *8-bit, 6-bit, 4-bit, 2-bit and 1-bit int and uint*
 - *8-bit e5, e4 and fnuz float*
 
@@ -3582,6 +3602,7 @@ Highlights include new [Nunchaku Wiki](https://github.com/vladmandic/sdnext/wiki
 And a new [FramePack](https://github.com/vladmandic/sd-extension-framepack) extension for high-quality *I2V* and *FLF2V* video generation with unlimited duration!  
 
 What else?
+
 - New UI **History** tab  
 - New models: **Flex.2, LTXVideo-0.9.6, WAN-2.1-14B-FLF2V**, schedulers: **UniPC and LCM FlowMatch**, features: **CFGZero**  
 - Major updates to: **NNCF, OpenVINO, ROCm, ZLUDA**  
@@ -3775,6 +3796,7 @@ And combined with *on-the-fly quantization*, support for *Local/Tiny/Remote* VAE
 Models...And support for new models: **CogView-4**, **SANA 1.5**,  
 
 *Plus...*  
+
 - New **Prompt Enhance** using LLM,
 - New pipelines such as **InfiniteYou**  
 - New **CLiP** models, improvements to **remote VAE**, additional wiki/docs/guides  
@@ -3987,6 +4009,7 @@ Primarily a hotfix/service release plus few UI improvements and one exciting new
 ### Highlight for 2025-02-18
 
 We're back with another update with nearly 100 commits!  
+
 - Starting with massive UI update with full [localization](https://vladmandic.github.io/sdnext-docs/Locale/) for 8 languages  
   and 100+ new [hints](https://vladmandic.github.io/sdnext-docs/Hints/)  
 - Big update to [Docker](https://vladmandic.github.io/sdnext-docs/Docker/) containers  
@@ -4134,6 +4157,7 @@ We're back with another update with nearly 100 commits!
 Just one week after latest release and what a week it was with over 50 commits!  
 
 *What's New?*  
+
 - Rehosted core repo to new [home](https://github.com/vladmandic/sdnext)  
 - Switched to using `torch==2.6.0` and added support for `nightly` builds required for **nVidia Blackwell** GPUs  
 - Completely new **interrogate/captioning**, now supporting 150+ **OpenCLiP** models and 20+ built-in **VLMs**  
@@ -4216,6 +4240,7 @@ Just one week after latest release and what a week it was with over 50 commits!
 Two weeks since last release, time for update!  
 
 *What's New?*  
+
 - New **Detailer** functionality including ability to use several new  
   face-restore models: *RestoreFormer, CodeFormer, GFPGan, GPEN-BFR*
 - Support for new models/pipelines:  
@@ -4327,6 +4352,7 @@ This time a bit shorter highlight reel as this is primarily a service release, b
 *(actually, there are ~60 commits, so its not that tiny)*  
 
 *What's New?"  
+
 - Large [Wiki](https://github.com/vladmandic/automatic/wiki)/[Docs](https://vladmandic.github.io/sdnext-docs/) updates  
 - New models: **Allegro Video**, new pipelines: **PixelSmith**, updates: **Hunyuan-Video**, **LTX-Video**, **Sana 4k**  
 - New version for **ZLUDA**  
@@ -4482,6 +4508,7 @@ Commit hash: `master: #dcfc9f3` `dev: #935cac6`
 ### SD.Next Xmass edition: *What's new?*
 
 While we have several new supported models, workflows and tools, this release is primarily about *quality-of-life improvements*:  
+
 - New memory management engine  
   list of changes that went into this one is long: changes to GPU offloading, brand new LoRA loader, system memory management, on-the-fly quantization, improved gguf loader, etc.  
   but main goal is enabling modern large models to run on standard consumer GPUs  
@@ -4494,6 +4521,7 @@ We've also added support for several new models such as highly anticipated [NVLa
 And several new SOTA video models: [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video), [Hunyuan Video](https://huggingface.co/tencent/HunyuanVideo) and [Genmo Mochi.1 Preview](https://huggingface.co/genmo/mochi-1-preview)  
 
 And a lot of **Control** and **IPAdapter** goodies  
+
 - for **SDXL** there is new [ProMax](https://huggingface.co/xinsir/controlnet-union-sdxl-1.0), improved *Union* and *Tiling* models  
 - for **FLUX.1** there are [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) as well as official *Canny* and *Depth* models,  
   a cool [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev) model as well as [XLabs](https://huggingface.co/XLabs-AI/flux-ip-adapter-v2) IP-adapter
@@ -4584,6 +4612,7 @@ All-in-all, we're around ~180 commits worth of updates, check the changelog for 
   *reference values*: steps 64, width 848, height 480, frames 19, guidance scale 4.5  
 
 *Notes*:
+
 - all video models are very large and resource intensive!  
   any use on gpus below 16gb and systems below 48gb ram is experimental at best  
 - sdnext support for video models is relatively basic with further optimizations pending community interest  
@@ -4926,6 +4955,7 @@ Plus tons of smaller improvements and cumulative fixes reported since last relea
     - [Offloading Wiki](https://github.com/vladmandic/automatic/wiki/Offload)  
 
 fixes:  
+
 - fix send-to-control  
 - fix k-diffusion  
 - fix sd3 img2img and hires  
@@ -5249,6 +5279,7 @@ And there are also other goodies like multiple *XYZ grid* improvements, addition
 ### Highlights for 2024-09-13
 
 Major refactor of [FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) support:  
+
 - Full **ControlNet** support, better **LoRA** support, full **prompt attention** implementation  
 - Faster execution, more flexible loading, additional quantization options, and more...  
 - Added **image-to-image**, **inpaint**, **outpaint**, **hires** modes  
@@ -5257,11 +5288,13 @@ Major refactor of [FLUX.1](https://blackforestlabs.ai/announcing-black-forest-la
   try enabling **NNCF** for quantization/compression on-the-fly!  
 
 Few image related goodies...  
+
 - **Context-aware** resize that allows for *img2img/inpaint* even at massively different aspect ratios without distortions!
 - **LUT Color grading** apply professional color grading to your images using industry-standard *.cube* LUTs!
 - Auto **HDR** image create for SD and SDXL with both 16ch true-HDR and 8-ch HDR-effect images ;)  
 
 And few video related goodies...  
+
 - [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b) **2b** and **5b** variants  
   with support for *text-to-video* and *video-to-video*!  
 - [AnimateDiff](https://github.com/guoyww/animatediff/) **prompt travel** and **long context windows**!  
@@ -5269,12 +5302,14 @@ And few video related goodies...
 
 Plus tons of other items and fixes - see [changelog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) for details!  
 Examples:
+
 - Built-in prompt-enhancer, TAESD optimizations, new DC-Solver scheduler, global XYZ grid management, etc.  
 - Updates to ZLUDA, IPEX, OpenVINO...
 
 ### Details for 2024-09-13
 
 **Major refactor of FLUX.1 support:**
+
 - allow configuration of individual FLUX.1 model components: *transformer, text-encoder, vae*  
   model load will load selected components first and then initialize model using pre-loaded components  
   components that were not pre-loaded will be downloaded and initialized as needed  
@@ -5311,6 +5346,7 @@ Examples:
   enable via *settings -> compute -> fused projections*  
 
 **Other improvements & Fixes:**
+
 - [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b)  
     - support for both **2B** and **5B** variations  
     - support for both **text2video** and **video2video** modes
@@ -5399,6 +5435,7 @@ Examples:
 Summer break is over and we are back with a massive update!  
 
 Support for all of the new models:  
+
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/)  
 - [AuraFlow 0.3](https://huggingface.co/fal/AuraFlow)  
 - [AlphaVLLM Lumina-Next-SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers)  
@@ -5497,6 +5534,7 @@ To use and of the new models, simply select model from *Networks -> Reference* a
 This release is primary service release with cumulative fixes and several improvements, but no breaking changes.
 
 **New features...**
+
 - massive updates to [Wiki](https://github.com/vladmandic/automatic/wiki)  
   with over 20 new pages and articles, now includes guides for nearly all major features  
   *note*: this is work-in-progress, if you have any feedback or suggestions, please let us know!
@@ -5512,6 +5550,7 @@ This release is primary service release with cumulative fixes and several improv
   note: this is a large upscaler at 2.5GB  
 
 **And fixes...**
+
 - enable **Florence VLM**  for all platforms, thanks @lshqqytiger!  
 - improve ROCm detection under WSL2, thanks @lshqqytiger!  
 - add SD3 with FP16 T5 to list of detected models  
@@ -5535,6 +5574,7 @@ Following zero-day **SD3** release, a 10 days later heres a refresh with 10+ imp
 including full prompt attention, support for compressed weights, additional text-encoder quantization modes.  
 
 But there's more than SD3:  
+
 - support for quantized **T5** text encoder *FP16/FP8/FP4/INT8* in all models that use T5: SD3, PixArt-Σ, etc.  
 - support for **PixArt-Sigma** in small/medium/large variants  
 - support for **HunyuanDiT 1.1**  
@@ -5588,6 +5628,7 @@ But there's more than SD3:
 - additional torch gc checks, thanks @Disty0!
 
 **Improvements: NNCF**, thanks @Disty0!  
+
 - SD3 and PixArt support  
 - moved the first compression step to CPU  
 - sequential cpu offload (lowvram) support  
@@ -5970,6 +6011,7 @@ a completely different backend/engine and a change of focus, it is time to give 
 ### Highlights 2024-03-19
 
 New models:
+
 - [Stable Cascade](https://github.com/Stability-AI/StableCascade) *Full* and *Lite*
 - [Playground v2.5](https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic)
 - [KOALA 700M](https://github.com/youngwanLEE/sdxl-koala)
@@ -5977,6 +6019,7 @@ New models:
 - [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
 
 New pipelines and features:
+
 - Img2img using [LEdit++](https://leditsplusplus-project.static.hf.space/index.html), context aware method with image analysis and positive/negative prompt handling
 - Trajectory Consistency Distillation [TCD](https://mhh0318.github.io/tcd) for processing in even less steps
 - Visual Query & Answer using [moondream2](https://github.com/vikhyat/moondream) as an addition to standard interrogate methods
@@ -5991,10 +6034,12 @@ What else?
 - **Reference models**: *Networks -> Models -> Reference*: All reference models now come with recommended settings that can be auto-applied if desired  
 - **Styles**: Not just for prompts! Styles can apply *generate parameters* as templates and can be used to *apply wildcards* to prompts  
 improvements, Additional API endpoints  
+
 - Given the high interest in [ZLUDA](https://github.com/vosen/ZLUDA) engine introduced in last release weve updated much more flexible/automatic install procedure (see [wiki](https://github.com/vladmandic/automatic/wiki/ZLUDA) for details)  
 - Plus Additional Improvements such as: Smooth tiling, Refine/HiRes workflow improvements, Control workflow  
 
 Further details:  
+
 - For basic instructions, see [README](https://github.com/vladmandic/automatic/blob/master/README.md)  
 - For more details on all new features see full [CHANGELOG](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
 - For documentation, see [WiKi](https://github.com/vladmandic/automatic/wiki)
@@ -6163,6 +6208,7 @@ This time release schedule was shorter as we wanted to get some of the fixes out
 - All reported issues since the last release are addressed and included in this release  
 
 Further details:  
+
 - For basic instructions, see [README](https://github.com/vladmandic/automatic/blob/master/README.md)  
 - For more details on all new features see full [CHANGELOG](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
 - For documentation, see [WiKi](https://github.com/vladmandic/automatic/wiki)
@@ -6309,6 +6355,7 @@ With this release, focus is more on performance.
 See [Benchmark](https://github.com/vladmandic/automatic/wiki/Benchmark) notes for details, but as a highlight, we are now hitting **~110-150 it/s** on a standard nVidia RTX4090 in optimal scenarios!  
 
 Further details:  
+
 - For basic instructions, see [README](https://github.com/vladmandic/automatic/blob/master/README.md)  
 - For more details on all new features see full [CHANGELOG](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
 - For documentation, see [WiKi](https://github.com/vladmandic/automatic/wiki)

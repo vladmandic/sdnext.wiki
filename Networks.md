@@ -1,6 +1,7 @@
 # Networks
 
 The Networks button under Generation Controls opens a convenient side menu, providing shortcuts to your:
+
 - Models
 - LoRAs: see [LoRA](LoRA) for more information
 - Styles: see [Styles](Styles) for more information

@@ -1,6 +1,7 @@
 # Stable Diffusion Pipeline
 
 For comprehensive explanations, see:
+
 - [How Stable Diffusion Works](https://stable-diffusion-art.com/how-stable-diffusion-work/) (end-to-end overview)
 - [Understanding Diffusion Probabilistic Models](https://towardsdatascience.com/understanding-diffusion-probabilistic-models-dpms-1940329d6048) (technical deep dive)
 

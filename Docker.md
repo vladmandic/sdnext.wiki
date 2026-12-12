@@ -103,6 +103,7 @@ docker build \
 ### Prebuilt
 
 SD.Next community members have provided prebuilt docker images for various platforms:  
+
 - [nVidia CUDA](https://hub.docker.com/r/vladmandic/sdnext-cuda/tags)  
   tag: `vladmandic/sdnext-cuda:latest` compressed size: 3.98GB  
 - [AMD ROCm](https://hub.docker.com/r/disty0/sdnext-rocm/tags)  
@@ -152,6 +153,7 @@ The SD.Next container can be run on any OS that supports Docker and provides GPU
 
 All state items and outputs will be read from and written to `/server/data`  
 This includes:
+
 - Configuration files: `config.json`, `ui-config.json`
 - Cache information: `cache.json`, `metadata.json`
 - Outputs of all generated images: `outputs/`
@@ -172,14 +174,19 @@ Containers built using above commands are local and can be used directly on the 
 
 > [!NOTE]
 > This is an *EXAMPLE* run command, modify as needed for your environment!
+>
 > - Republishes port from container to host directly  
 >   You may need to remap ports if you have multiple containers running on the same host  
+>
 > - Maps local server folder `/server/data` to be used by the container as data root  
 >   This is where all state items and outputs will be read from and written to  
+>
 > - Maps local server folder `/server/models` to be used by the container as model root  
 >   This is where models will be read from and written to  
+>
 > - Locations `/mnt/data` and `/mnt/models` are configured inside Dockerfile itself,  
 >   so either edit those values and rebuild container or make sure those are available  
+>
 > - If you're using network attached storage instead of local folders,  
 >   you can use those directly and skip mounting local folders  
 
@@ -215,6 +222,7 @@ There are many registries. [Docker Hub](https://hub.docker.com/) is the most com
 Other options include [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry), [AWS ECR](https://aws.amazon.com/ecr/), [Azure ACR](https://learn.microsoft.com/en-us/azure/container-registry/), [Google AR](https://cloud.google.com/artifact-registry/docs), and [Quay](https://www.projectquay.io/).  
 
 Example using [Docker Hub](https://hub.docker.com/)
+
 1. Create an account on [Docker Hub](https://hub.docker.com/)
 2. Create a [personal access token](https://hub.docker.com/settings/security) in your Docker Hub account  
 3. Login to Docker Hub from your terminal  
@@ -233,6 +241,7 @@ Once your container is published, run it on any cloud platform that supports Doc
 for example [RunPod](https://runpod.io/) or [AWS ECS](https://aws.amazon.com/ecs/).
 
 Example using [RunPod](https://runpod.io/):  
+
 1. Login to RunPod  
 2. Create Pod  
     1. Select platform with desired GPU  

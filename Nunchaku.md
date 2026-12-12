@@ -33,6 +33,7 @@ To enable Nunchaku support, set quantization options in *Settings -> Quantizatio
 ### Support
 
 At the moment, Nunchaku supports following models:  
+
 - **FLUX.1** both *Dev* and *Schnell* variants  
 - **SANA** *1.0-1600M* variant  
 - **Qwen Image** *original* and *lightning* variants  
@@ -46,6 +47,7 @@ At the moment, Nunchaku supports following models:
 
 > [!NOTE]
 > For FLUX.1, Nunchaku supports multiple base models:
+>
 > - Black-Forrest FLUX.1 Dev and Schnell  
 > - Shuttle Jaguar finetune  
 
@@ -55,12 +57,14 @@ At the moment, Nunchaku supports following models:
 > Nunchaku is **EXPERIMENTAL** and many normal features are not supported yet
 
 Nunchaku is compatible with some advanced features like:
+
 - **LoRA** loading  
   however, Nunchaku uses a custom LoRA loader, so not all LoRAs may be supported  
 - **Para-attention** first-block-cache  
   enable in *Settings -> Pipeline modifiers*  
 
 Unsupported and/or known limitations:
+
 - Batch size  
 - Model unload causes memory leaks  
 

@@ -12,11 +12,13 @@
 
 **Start terminal**  
 Launch your preferred system terminal and navigate to the directory where you want to install SD.Next  
+
 - This should be a directory which your user account has read/write/execute access to  
 
 > [!WARNING]
 > Following scenarios are not recommended and can lead to SDNext not launching properly:  
 > *Note*: this includes all folders leading up-to `sdnext` folder, not just final folder name!  
+>
 > - Installing SDNext as *superuser/administrator/root*: use user account  
 > - Using folder with admin/superuser/root permissions: use folder owned by user account  
 > - Using hidden/readonly folders or folders starting with `.`, e.g.: `.sdnext`  
@@ -50,6 +52,7 @@ Clone the repository by running following command in your desired location and t
 ### Launch SD.Next
 
 Run the appropriate launcher for your OS to start the web interface:  
+
 - Windows: `webui.bat --debug --use-xxx` or `.\webui.ps1 --debug --use-xxx`  
 - Linux & Mac: `./webui.sh --debug --use-xxx`  
 
@@ -60,16 +63,16 @@ The server is finished launching when the console shows an entry for **"Startup 
 > - For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information  
 > - All command line options can also be set via env variable  
 >   For example `--debug` is same as `set SD_DEBUG=true`  
->
+
 > [!TIP]
 > - If you don't want to use built-in `venv` support and prefer to run SD.Next in your own environment  
 >   such as *Docker* container, *Conda* environment or any other virtual environment,  
 >   you can skip `venv` create/activate and launch SD.Next directly (command line flags noted above still apply):  
 >   `python launch.py --debug`
->
+
 > [!TIP]
 > - For improved memory utilization on Linux, see [Malloc](Malloc)  
->
+
 > [!TIP]
 > - If you want to use `dev` version instead of main release `master`, see [Update](Update) guide  
 

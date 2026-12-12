@@ -47,6 +47,7 @@ Most SD.Next API endpoints are synchronous and return only after the operation f
 For example, `/sdapi/v1/txt2img` returns generated images in the response as `base64`.
 
 For long-running tasks, you can submit the request and track progress separately:
+
 - Monitor live progress with `/sdapi/v1/progress`.
 - Get completed task results with `/sdapi/v1/history/id={id}`.
 
@@ -183,6 +184,7 @@ The full field list is documented under Video Generation Parameters in [Paramete
 The `/sdapi/v1/control` endpoint supports the same operations as `txt2img` and `img2img` (with slightly different parameters), but it also supports ControlNet-specific operations. A common pattern is to generate an image with txt2img while using ControlNet units and their specific images (called `override images` in SD.Next parlance) to condition the generation.
 
 To do this with the API, prepare:
+
 - Number of ControlNet units to use (minimum `1`)
 - For each unit, the specific ControlNet model name (query `/sdapi/v1/controlnets` for available models)
 - Override image for each unit

@@ -2,6 +2,7 @@
 
 Implementation of **Lllyasviel** [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/) for **Tencent** [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo) I2V,  
 with major differences and improvements:
+
 - [T2V, I2V & FLF2V](#modes) modes support  
 - [Bi-directional and Forward-only](#variants) *(F1)* model variants  
 - [Resolution and frame-rate scaling](#resolution-scaling): output resolution in any supported aspect ratio and target resolution  

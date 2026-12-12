@@ -15,6 +15,7 @@ Use a dedicated version manager for user-managed Python installs.
 This guide uses [asdf](https://asdf-vm.com/) with the [Python plugin](https://github.com/asdf-community/asdf-python), but equivalent tools are fine.
 
 Sources / Further reading:
+
 - <https://justinmayer.com/posts/homebrew-python-is-not-for-you/>
 - <https://hackercodex.com/guide/python-development-environment-on-mac-osx/>
 - <https://github.com/asdf-community/asdf-python>

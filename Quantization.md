@@ -128,6 +128,7 @@ Limitations:
 
 TorchAO is available for quantization on-the-fly during model load as well as post-load quantization  
 Limitations:  
+
 - Requires `torch>=2.5.0`  
 - int4 based quantization cannot be used with any offload method  
 

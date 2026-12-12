@@ -39,6 +39,7 @@ For some types, use a dropdown to select values. For others, enter comma-separat
 "Prompt S/R" is Prompt Search and Replace. After selecting this type, enter the word to search for (which must be in your prompt) followed by comma-separated replacement words.
 
 Example: If generating an image with the prompt "a lazy cat" and you set Prompt S/R to `cat,dog,monkey`, the script creates 3 images:
+
 - `a lazy cat`
 - `a lazy dog`
 - `a lazy monkey`

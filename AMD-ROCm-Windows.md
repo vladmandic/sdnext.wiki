@@ -64,11 +64,13 @@ deactivate
 ### Visual C++ Redistributables
 
 Because compiled binaries (such as `libtriton.pyd`) link against MSVC, ensure the system runtime is updated:
+
 - Download and run the 64-bit runtime [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
 ### Build Environment
 
 To install build environment, follow these steps:
+
 - Download Microsoft Visual Studio bootstrapper  
   [https://aka.ms/vs/17/release/vs_BuildTools.exe](https://aka.ms/vs/17/release/vs_BuildTools.exe)  
 - Run in elevated command prompt or powershell

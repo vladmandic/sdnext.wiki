@@ -136,6 +136,7 @@ Reference mode uses its own pipeline, so it cannot use multiple units or process
 - Video -> Gallery and/or Video
 
 *Notes*:
+
 - Input/Output/Preview panels can be minimized by clicking on them  
 - For video output, make sure to set video options  
 

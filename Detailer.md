@@ -9,6 +9,7 @@ Detailer is an optional workflow step that can be enabled from the menu for text
 Using selected model(s) and settings, Detailer detects objects in the image.
 
 Settings:
+
 - Minimum confidence of detected object
 - Maximum number of detected objects
 - Max overlap between detected objects
@@ -21,6 +22,7 @@ Settings:
 3. Resize the result back to original size and place it into the original image.
 
 Settings:
+
 - Prompt and Negative prompt  
 - Steps and Strength of inpaint operation  
 - Edge padding and Edge blur  
@@ -39,6 +41,7 @@ For example, `[prompt]. blue eyes`
 ### Separating prompts
 
 If Detailer prompt contains multiple lines, each line is used separately:
+
 - For each detailer model (in order)
 - For each detected object (in order)
 
@@ -66,6 +69,7 @@ Prefix a line with `[CLASS=name]` to route that line's prompt to any detection w
 > `[CLASS=hand]` five fingers, correct anatomy  
 
 Notes:
+
 - Class names are matched case-insensitively against the classes listed in logs when the model loads  
 - Multiple classes can share one line: `[CLASS=head,face]` ....  
 - Lines without a `[CLASS=...]` tag are used as before — assigned by position to any detection with no matching class tag  
@@ -86,6 +90,7 @@ Add a line with `[SKIP=name]` to the detailer prompt or the detailer negative pr
 > `[CLASS=face]` detailed skin  
 
 Notes:
+
 - Class names are matched case-insensitively against the classes listed in logs when the model loads  
 - Multiple classes can share one line: `[SKIP=eyes,hand]`  
 - Skip lines are not used as prompt text, and a detailer prompt that only contains skip lines still uses the primary prompt  
@@ -127,6 +132,7 @@ Additional models can be added by downloading a pretrained model and placing it 
 ### Transformers
 
 In addition to YOLO models, Detailer can also use as several transformers-based models, some specific to vision-language tasks, and some for open-vocabulary detection and segmentation.:  
+
 - [Facebook-SAM3](https://huggingface.co/facebook/sam3) hybrid promptable concept segmentation and detection network
 - [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) vision-language autoregressive foundation models, in *2B, 4B, and 8B* variants
 - [Florence-2](https://huggingface.co/microsoft/Florence-2-large) lightweight multi-task vision sequence-to-sequence models, in *base and large* variants
@@ -139,6 +145,7 @@ For example:
 > *glasses, optional hat, left hand, largest tree in the background*  
 
 Notes:
+
 - VL models are much larger, so use them with caution  
 - LLMs process data sequentially, meaning if a model cannot find one specific item, it may skip subsequent items in the prompt  
 - SAM3 is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated/)  

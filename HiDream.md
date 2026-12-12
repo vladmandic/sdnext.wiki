@@ -5,14 +5,17 @@ HiDream is a large image generation foundation model with **17B** parameters.
 ![Image](https://github.com/user-attachments/assets/a1c9058a-06a3-490c-bceb-d69b2cd62008)
 
 **HiDream-I1** consists of 3 variants:  
+
 - [Full](https://huggingface.co/HiDream-ai/HiDream-I1-Full)  
 - [Dev](https://huggingface.co/HiDream-ai/HiDream-I1-Dev)  
 - [Fast](https://huggingface.co/HiDream-ai/HiDream-I1-Fast)  
 
 The main difference between variants is recommended step count:  
+
 - *full=50, dev=28, fast=16*  
 
 **HiDream-I1** is compatible with:  
+
 - FlowMatching Samplers  
 - Remote VAE feature  
 - TAE Live-preview feature  
@@ -36,6 +39,7 @@ The main difference between variants is recommended step count:
 > and the model will be auto-downloaded on first use.  
 
 Location of downloaded model is:
+
 - `hugginface` folder is used for individual components: transformers, T5 text encoder, and llama LLM
 - `diffusers` folder is used for the main model
 Exact location of both folders is shown in *Settings -> System Paths*.

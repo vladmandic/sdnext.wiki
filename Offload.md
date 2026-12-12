@@ -5,6 +5,7 @@ This reduces VRAM usage and helps run larger models on lower-VRAM GPUs.
 
 Offload mode is set in *Settings -> Models Offloading*  
 Offload mode can be:
+
 - **Balanced**: offload only when VRAM usage exceeds the user-specified threshold (default)
 - **Group**: offload model parts in groups, based on the model component type
 - **Sequential**: offload model parts one by one, layer by layer
@@ -25,6 +26,7 @@ Balanced offload works differently than all other offloading methods as it perfo
 - Thresholds are configured under *Settings -> Models & Loading -> Offload low watermark / Offload GPU high watermark*.
 
 Defaults are selected from detected GPU memory. Every detected GPU uses balanced offload; only the explicit `--lowvram` flag switches to sequential, and `--medvram` forces balanced with a low watermark of 0.
+
 - **12-24 GB (default)**: balanced, low/high watermark 0.2 / 0.6  
 - **4-12 GB**: balanced, low watermark 0.0, large text encoders always offloaded  
 - **4 GB or less**: balanced, low watermark 0.0, plus the `--lowvram` low-memory optimizations (VAE tiling, aggressive garbage collection)  
@@ -37,6 +39,7 @@ Unlike standard balanced offloading—which swaps entire sub-networks like the t
 This provides a middle ground between full model offloading and ultra-granular sequential layer offloading.  
 
 Group offloading comes with two modes: `leaf_level` and `block_level`:
+
 - **block-level** offloading swaps entire transformer layers or module groups in larger bulk transfers to balance low VRAM usage with fast asynchronous streaming
 - **leaf-level** offloading swaps parameters down to individual primitive layers (like single linear or convolution weights) for absolute minimum VRAM footprint at the cost of significantly higher overhead
 

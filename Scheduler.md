@@ -29,6 +29,7 @@ Each task keeps the prompt, model, and media inputs with it so it can be process
 ## Scheduler state
 
 Scheduler itself can be in one of the following states:
+
 - **Active**: the worker processes queued tasks regardless of the active-time window.
 - **Paused**: task processing is paused, but the worker, database, and task API remain available. Tasks can still be listed and managed.
 - **Auto**: the worker processes tasks only during the configured start/end active-time window.
@@ -93,6 +94,7 @@ You can configure the database location in *Settings -> System Paths*,
 default is `models/scheduler/scheduler.db`  
 
 Database includes:
+
 - Task parameters: all parameters related to the task, including prompt, model, and generation settings
 - Input media: all media files associated with the task (e.g. image used for img2img workflow)
 - Task result: generation infotext and processing timers

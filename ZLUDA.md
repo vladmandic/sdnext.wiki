@@ -59,6 +59,7 @@ gfx1032: RX 6600, RX 6600 XT, RX 6650 XT
 gfx1103: Radeon 780M  
 gfx803: RX 570, RX 580  
 [AMD GPU processor list](https://llvm.org/docs/AMDGPUUsage.html#processors)
+
 4. Open the zip file.
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
@@ -117,6 +118,7 @@ This section describes how to enable cuDNN.
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
 2. Download and install HIP SDK extension from the [ZLUDA releases page](https://github.com/lshqqytiger/ZLUDA/releases).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
+
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
@@ -140,6 +142,7 @@ This section describes how to enable cuBLASLt.
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
 2. Download and install HIP SDK extension from the [ZLUDA releases page](https://github.com/lshqqytiger/ZLUDA/releases).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
+
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
@@ -229,6 +232,7 @@ If you use an integrated AMD GPU (iGPU) and want HIP SDK support on Windows, you
 *If you do not need to build ROCmLibs or already have the library, please skip this.*
 
 Make sure the following software is available on your PC. Otherwise, ROCmLibs build may fail:
+
 1. Visual Studio 2022
 2. Python
 3. Strawberry Perl
@@ -372,6 +376,7 @@ to update the `vcpkg` version.
 `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt` with this
 [Tensile CMakeLists.txt replacement](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt) and place it in the same
 folder (e.g., `rocm`).
+
   * For more information, see the [official ROCm
 guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Install_Guide.html#windows-install).
 
@@ -411,6 +416,7 @@ version for your HIP programs to utilize it. Here's how:
 1. **Locate your Compiled Files:**
     * `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
 your build location).
+
    * Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
 path if needed).
 
@@ -432,6 +438,7 @@ default.( make sure to back up the original rocblas.dll )
 Tensile data files.
 
 **Important Notes:**
+
 * For ROCm 6.1.2, change the path to `C:\Program Files\AMD\ROCm\6.1\bin\`.
 * Always double-check the paths to ensure they match your installation configuration.
 * Make sure the ROCm version in the `bin` directory matches the version of rocBLAS you built.
@@ -446,6 +453,7 @@ to update two specific settings.Update the value of `" globalParameters["Support
 1. **Choose Your Architecture:**
     * Select an existing architecture folder within `rocBLAS\library\src\blas3\Tensile\Logic\asm_full` (e.g.,
 `navi21`). This will serve as a template for your new architecture.
+
    * Create a new folder with the name of your target architecture (e.g., `navi22`).
 
 2. **Copy Files:**
@@ -457,8 +465,10 @@ to update two specific settings.Update the value of `" globalParameters["Support
     * Update any `gfx1030` references to `gfx1031`  (or your target GPU's identifier).
     * Find lines containing `ISA: [10, 3, 0]` and replace them with `ISA: [10, 3, 1]`. (Remember to adjust the ISA
 code according to your GPU)
+
    * "Rename all files within the new folder to reflect your architecture name (e.g., change 'navi21' to
 'navi22'). You can use a file renaming tool like 'File Rename APP', a free application available in the Windows Store, for this task."
+
    * if build failed ,that's because ROCm architectures have different capabilities. You need to ensure your `rocblas` is tailored to each
 architecture you're targeting:
       * **gfx90c:** Doesn't support `4x8II`.  Delete any logic or files related to `4x8II` within the `asm_full`
@@ -482,6 +492,7 @@ your new `navi22` folder.
 
 * **Search for `gfx1030`:** Begin by searching within both the Tensile and rocBLAS folders for instances of
 `gfx1030`. This identifier represents a gfx1030 GPU architecture.
+
 * **Replace with Your Target Architecture:** Replace all occurrences of `gfx1030` with the corresponding code for
 your desired GPU architecture (e.g., `gfx1031`).
 

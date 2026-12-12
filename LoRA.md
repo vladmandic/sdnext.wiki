@@ -5,6 +5,7 @@
 LoRA (Low-Rank Adaptation) is a method for fine-tuning generative AI models with specific styles or concepts while keeping the process efficient and lightweight.
 
 **Here’s how it works in simple terms:**  
+
 - **The problem**: Fine-tuning a large model like Stable Diffusion to learn new styles or concepts usually needs significant compute and storage.
 
 **The LoRA Solution:**  

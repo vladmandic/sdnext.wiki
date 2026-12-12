@@ -92,8 +92,10 @@
 - `--autolaunch`: Open the UI URL in the default browser on startup. Default: `False`. Environment variable: `SD_AUTOLAUNCH`.
 - `--upgrade`: Upgrade the main repository to the latest version. Default: `False`. Environment variable: `SD_UPGRADE`.  
 **This is relatively safe to use with master branch. Dev branch is another story, be wary.**
+
 - `--debug`: Enable debug logging in the console. Default: `False`. Environment variable: `SD_DEBUG`.  
 **`sdnext.log` always includes debug output for troubleshooting.**
+
 - `--test`: Run tests only and exit. Useful for install or reinstall checks without starting the service. Default: `False`. Environment variable: `SD_TEST`.  
 **Be careful setting this option as an environment variable as it will only test on every startup, you will never get inside SDNext.**  
 
@@ -143,16 +145,21 @@ Also see [Troubleshooting Wiki page](Troubleshooting).
 
 - `--safe`: Run in safe mode with no user extensions. Safe mode can be useful when troubleshooting or when you want to restrict the execution of potentially unsafe user-provided code. Enabling this flag (`True`) runs the application in safe mode, disabling user extensions.  The default is `False`, and you can set it to `True` using the environment variable `SD_SAFE`.  
 **Try this first.**
+
 - `--requirements`: Force re-check of python (pip) package requirements and installs any that are not up-to-date. Enabling this flag (`True`) forces a re-check of requirements. The default is `False`, and you can set it to `True` using the environment variable `SD_REQUIREMENTS`.  
 **Try this second.**
+
 - `--reinstall`: Force reinstallation of all requirements. Use this option when you want to ensure that all dependencies are freshly installed, potentially resolving any issues related to outdated or corrupted installations. Also useful to change hardware backends, such as to OpenVINO or DML. Enabling this flag (`True`) forces the reinstallation of all requirements. The default is `False`, and you can set it to `True` using the environment variable `SD_REINSTALL`.  
 **Try this third.**  
 **Be careful setting this option as an environment variable as it will reinstall on every startup.**
+
 - `--reset`: Reset main repository to latest version. Enabling this flag (`True`) resets the main repository to the latest version. The default is `False`, and you can set it to `True` using the environment variable `SD_RESET`.  
 **This is more serious with consequences, but you can try this fourth.**  
 **Be careful setting this option as an environment variable as it will reset on every startup.**
+
 - `--experimental`: Allow unsupported versions of libraries. This is useful for testing or trying out features that may not be officially supported yet. Enabling this flag (`True`) allows the application to use unsupported versions of libraries.  The default is `False`, and you can set it to `True` using the environment variable `SD_EXPERIMENTAL`.  
 **Be careful setting this option as an environment variable as it can easily cause issues.**
+
 - `--ignore`: Try to ignore any errors and attempt to continue. This can be useful in scenarios where certain errors are known and can be safely bypassed. Enabling this flag (`True`) instructs the application to ignore any errors encountered during the setup process and attempt to continue. The default is `False`, and you can set it to `True` using the environment variable `SD_IGNORE`.
 
 ### Advanced Options
@@ -166,6 +173,7 @@ Also see [Troubleshooting Wiki page](Troubleshooting).
 - `--allow-code`: Allow custom script execution. This is useful for scenarios where users may want to run their own code. Enabling this flag (`True`) allows the execution of custom scripts.  The default is `False`, and you can set it to `True` using the environment variable `SD_ALLOWCODE`.
 - `--use-cpu`: This option forces the use of CPU for specified modules. You can provide a list of modules as arguments. The default is an empty list (`[]`). Customize this by providing module names or by setting the environment variable `SD_USECPU`.  
 **Not advised, legacy code with poor performance.**
+
 - `--freeze`: Disable editing settings. This is useful to lock down configurations. Enabling this flag (`True`) prevents editing of settings.  The default is `False`, and you can set it to `True` using the environment variable `SD_FREEZE`.
 
 ### API
@@ -178,8 +186,10 @@ Also see [Troubleshooting Wiki page](Troubleshooting).
 
 - `--share`: Enable UI to be accessible through the Gradio site. This is useful for sharing your SDNext with others. Enabling this flag (`True`) allows the UI to be accessible through the Gradio site.  The default is `False`, and you can set it to `True` using the environment variable `SD_SHARE`.  
 **The shared URL will be in your console log.**
+
 - `--insecure`: Enable extensions tab regardless of other options. This should only be used when you want local network or web accessible control of your extensions, **potentially dangerous on the web.** Enabling this flag (`True`) allows the extensions tab to be enabled regardless of other specified options. The default is `False`, and you can set it to `True` using the environment variable `SD_INSECURE`.  
 **Use with care when using `--share`.**
+
 - `--listen`: Launch web server to be accessible from local network. Enabling this flag (`True`) allows the web server to launch for use on your own network. The default is `False`, and you can set it to `True` using the environment variable `SD_LISTEN`.
 - `--auth`: Set access authentication like "user:pwd,user:pwd". This option allows you to set access authentication with a specified username and password combination. The default is `None`, and you can set a custom authentication string by providing the argument value or by setting the environment variable `SD_AUTH`.
 - `--auth-file`: Set access authentication using file. This option allows you to set access authentication using a file. The default is `None`, and you can set a custom file path by providing the argument value or by setting the environment variable `SD_AUTHFILE`.
@@ -197,6 +207,7 @@ CORS options control which domains can access your server resources. Restrict th
 
 - `--cors-origins`: Allowed CORS origins as a comma-separated list. For example, if your app is hosted on `http://example.com` and you want to allow access from `http://client.example.com`, set `--cors-origins http://client.example.com`.  
 **For local network use, often with other tools, you can just set `--cors-origins *`.**
+
 - `--cors-regex`: Allowed CORS origins as a regular expression. Use this when you need a dynamic origin pattern. For example, to allow any subdomain under `example.com`, set `--cors-regex "^https?://[a-z0-9-]+\.example\.com$"`.
 
 #### TLS in depth

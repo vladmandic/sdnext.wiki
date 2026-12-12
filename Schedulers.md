@@ -52,6 +52,7 @@ Schedulers available in SD.Next are grouped into three categories:
 ### 1. Foundational Gaussian Schedulers
 
 The original samplers that defined the diffusion era, focusing on iterative denoising through Markovian and non-Markovian processes.
+
 - **Foundational Math**: Based on the original Ho et al. and Song et al. formulations.
 - **Versatility**: Support for inversion and parallel sampling.
 
@@ -64,6 +65,7 @@ The original samplers that defined the diffusion era, focusing on iterative deno
 ### 2. DPM-Solver Family
 
 A suite of high-order solvers specifically designed to solve the Probability Flow ODE of diffusion models with fewer steps.
+
 - **ODE Efficiency**: Purpose-built for the semi-linear structure of diffusion ODEs.
 - **Karras Support**: Deep integration with Karras-style noise schedules.
 
@@ -77,6 +79,7 @@ A suite of high-order solvers specifically designed to solve the Probability Flo
 ### 3. Euler & Heun (Karras-style) Schedulers
 
 Classical numerical methods adapted for discrete-time diffusion, often preferred for their predictable and clean convergence.
+
 - **Prediction Modes**: Heavy support for `epsilon`, `v_prediction`, and `sample` targets.
 - **Ancestral Sampling**: Includes `ancestral` variants that add noise at each step.
 
@@ -90,6 +93,7 @@ Classical numerical methods adapted for discrete-time diffusion, often preferred
 ### 4. Modern Distillation & High-Speed Solvers
 
 State-of-the-art solvers designed for 1-4 step inference through consistency or distillation techniques.
+
 - **Extreme Speed**: Enables near real-time generation.
 - **Consistency Models**: Based on the Consistency Models (CM) and Latent Consistency (LCM) research.
 
@@ -103,6 +107,7 @@ State-of-the-art solvers designed for 1-4 step inference through consistency or 
 ### 5. Flow Matching & Rectified Flow
 
 Schedulers for the latest generation of "Flow" models (like Flux, SD3, and AuraFlow) which use linear velocity targets.
+
 - **Velocity Prediction**: Designed specifically for models trained on flow-matching objectives.
 - **Linear Trajectories**: Optimal for models that denoise along a straight line.
 
@@ -161,6 +166,7 @@ Schedulers based on specific mathematical foundations for variational objectives
 ### 1. RES Family (Refined Exponential Solvers)
 
 The core of the suite, implementing state-of-the-art exponential integration with high-order accuracy and perfect variance tracking.
+
 - **High-Order Convergence**: Maintains structural integrity at low step counts.
 - **Variance Preservation**: Eliminates brightness drift and color shift during generation.
 - **Unified Interface**: Seamless switching between multistep and multistage modes.
@@ -176,6 +182,7 @@ The core of the suite, implementing state-of-the-art exponential integration wit
 ### 2. Exponential Time Differencing (ETD) & Lawson
 
 Advanced integrators that solve the linear part of the Probability Flow ODE exactly, providing superior stability for high-order updates.
+
 - **Exact ODE Handling**: Solves the deterministic part of the diffusion process without approximation.
 - **Superior Stability**: Prevents numerical explosions in high-order (3rd and 4th) sampling steps.
 
@@ -189,6 +196,7 @@ Advanced integrators that solve the linear part of the Probability Flow ODE exac
 ### 3. Classical Numerical Integrators
 
 Standard mathematical integrators optimized and refactored for the specific dynamics of the diffusion reverse process.
+
 - **Familiar Tableaus**: Uses proven RK, Radau, and Lobatto logic.
 - **Modern Refactor**: Fully updated to operate in normalized signal space for VP/VE compatibility.
 
@@ -204,6 +212,7 @@ Standard mathematical integrators optimized and refactored for the specific dyna
 ### 4. Flow Matching & Physics-Inspired Samplers
 
 Solvers designed for Flow Matching/Rectified Flow models and physics-based sampling dynamics.
+
 - **Non-Euclidean Flows**: Supports Hyperbolic, Spherical, and Lorentzian geometries.
 - **Stochastic Refinement**: Uses Langevin and tangent-based methods for unique textures.
 
@@ -236,6 +245,7 @@ Infrastructure for controlling noise profiles and driving the integration proces
 
 The following table lists all supported schedulers and their capabilities.
 Legend:
+
 - *Epsilon*: supports model trained with epsilon prediction type
 - *VPred*: supports model trained with v-prediction prediction type
 - *Flow*: supports model trained with flow matching prediction type

@@ -98,6 +98,7 @@ If you want to use SD.Next via API or CLI:
 - [Tools examples](CLI-Tools)
 
 To understand how Stable Diffusion works:
+
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 
