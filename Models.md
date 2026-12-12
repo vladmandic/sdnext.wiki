@@ -143,6 +143,7 @@ Rows below cover base-catalog entries and variants not represented explicitly ab
 | CalamitousFelicitousness | Krea | [2 Base](https://huggingface.co/CalamitousFelicitousness/Krea-2-Base-Diffusers) | 33.5GB | | | | | | | 2026 June |
 | Photoroom | PRXPixel | | 16.25GB | | | | | | | 2026 June |
 | CalamitousFelicitousness | Anima | 1.0 Aesthetic | 4.99GB | | | | | | | 2026 July |
+| SD-Next | Anima | [1.1 Aesthetic](https://huggingface.co/SD-Next/Anima-1.1-Aesthetic) | 5.25GB | | | | | | | 2026 July |
 | JoyAI | Image Edit | [Plus](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Plus-Diffusers) | 47.98GB | | | | | | | 2026 July |
 | vladmandic | Mage-Flow | 4B | 16.19GB | | | | | | | 2026 July |
 | SeFi-Image | SeFi-Image | [1B Base](https://huggingface.co/SeFi-Image/SeFi-Image-1B-Base-diffusers) | 6.32GB | | | | | | | 2026 July |
@@ -152,6 +153,7 @@ Rows below cover base-catalog entries and variants not represented explicitly ab
 | CalamitousFelicitousness | Anima | 2.9B Preview v1 | 7.32GB | | | | | | | 2026 August |
 | MiniMaxAI | MiniMax-H3 | [Base](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 134.12GB | | | | | | | 2026 August |
 | MiniMaxAI | MiniMax-H3 | [Ref2VA](https://huggingface.co/MiniMaxAI/MiniMax-H3/tree/main/ref2va) | 134.12GB | | | | | | | 2026 August |
+| MiniMaxAI | MiniMax-H3 | [Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 135.35GB | | | | | | | 2026 November |
 | inclusionAI | LLaDA-Image | | 37.15GB | | | | | | | 2026 September |
 | inclusionAI | Ming-Image | 0.1 Design | 41.4GB | | | | | | | 2026 October |
 | inclusionAI | Ming-Image | [0.2 Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) | 49.83GB | Flow-matching DiT | 6B | Ming-Image | | RGBA VAE | MIT | 2026 November |

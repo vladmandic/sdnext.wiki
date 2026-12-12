@@ -56,7 +56,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) original, 2509, 2511, 2512, 2.1 and Layered  
 - [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/) original, 2509 and 2511  
 - [Photoroom PRX](https://huggingface.co/Photoroom/prx-1024-t2i-beta) Beta and PRXPixel
-- [Google Gemini](https://blog.google/products/gemini/gemini-nano-banana-examples/) 2.5 Flash and 3.0 Pro  
+- [Google Gemini](https://blog.google/products/gemini/gemini-nano-banana-examples/) Nano Banana (2.5 Flash), Nano Banana Pro, Nano Banana 2, 2.1, 3 and Lite
 - [Meituan LongCat Image](https://huggingface.co/meituan-longcat/LongCat-Image) and Image-Edit  
 - [Z.ai GLM Image](https://huggingface.co/zai-org/GLM-Image)  
 - [X-Omni](https://huggingface.co/X-Omni/X-Omni-SFT) SFT  
@@ -75,7 +75,7 @@ See [models overview](Models) for details on each model, including their archite
 - [JoyAI Image Edit](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers) and Edit Plus  
 - Microsoft Mage-Flow 4B  
 - [SeFi-Image](https://huggingface.co/SeFi-Image/SeFi-Image-1B-Base-diffusers) 1B, 2B, 5B Base and 5B RL  
-- [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) Base and Ref2VA  
+- [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) Base, Ref2VA and Image
 - [LLaDA-Image](https://huggingface.co/inclusionAI/LLaDA-Image)  
 - [inclusionAI Ming-Image](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) 0.1 and 0.2 Design
 - OpenMOSS MOSS-Image SFT and Base
