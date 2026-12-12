@@ -145,16 +145,16 @@ Currently supported models:
 - Moondream 2
 - GiT Textcaps
 - GIT VQA
-  - Base
-  - Large
+    - Base
+    - Large
 - Blip
-  - Base
-  - Large
+    - Base
+    - Large
 - ViLT Base
 - Pix Textcaps
 - MS Florence 2
-  - Base
-  - Large
+    - Base
+    - Large
 
 <br>
 

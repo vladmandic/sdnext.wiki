@@ -409,21 +409,21 @@ After successfully building rocBLAS from source, you need to replace the default
 version for your HIP programs to utilize it. Here's how:
 
 1. **Locate your Compiled Files:**
-   * `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
+    * `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
 your build location).
    * Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
 path if needed).
 
 2. **Replace the Default rocBLAS:**
 
-   * Copy `rocblas.dll`  to `C:\Program Files\AMD\ROCm\5.7\bin`. This is where the HIP SDK looks for it by
+    * Copy `rocblas.dll`  to `C:\Program Files\AMD\ROCm\5.7\bin`. This is where the HIP SDK looks for it by
 default.( make sure to back up the original rocblas.dll )
 
 
 3. **Place Tensile Data Files:**
 
-   * Navigate to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\`
-   * Replace the `library` with new build ( back up the original library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
+    * Navigate to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\`
+    * Replace the `library` with new build ( back up the original library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
 
 
 4. **Test Your HIP Program:**
@@ -444,7 +444,7 @@ to update two specific settings.Update the value of `" globalParameters["Support
 **Here's a step-by-step guide:**
 
 1. **Choose Your Architecture:**
-   * Select an existing architecture folder within `rocBLAS\library\src\blas3\Tensile\Logic\asm_full` (e.g.,
+    * Select an existing architecture folder within `rocBLAS\library\src\blas3\Tensile\Logic\asm_full` (e.g.,
 `navi21`). This will serve as a template for your new architecture.
    * Create a new folder with the name of your target architecture (e.g., `navi22`).
 
@@ -452,10 +452,10 @@ to update two specific settings.Update the value of `" globalParameters["Support
     * Copy all the files from your chosen template folder into your new architecture folder.
 
 3. **Modify Files:**
-   * Open the copied files in a code editor (like VS Code or Visual Studio).
-   * Search for instances of `navi21` and replace them with `navi22`.
-   * Update any `gfx1030` references to `gfx1031`  (or your target GPU's identifier).
-   * Find lines containing `ISA: [10, 3, 0]` and replace them with `ISA: [10, 3, 1]`. (Remember to adjust the ISA
+    * Open the copied files in a code editor (like VS Code or Visual Studio).
+    * Search for instances of `navi21` and replace them with `navi22`.
+    * Update any `gfx1030` references to `gfx1031`  (or your target GPU's identifier).
+    * Find lines containing `ISA: [10, 3, 0]` and replace them with `ISA: [10, 3, 1]`. (Remember to adjust the ISA
 code according to your GPU)
    * "Rename all files within the new folder to reflect your architecture name (e.g., change 'navi21' to
 'navi22'). You can use a file renaming tool like 'File Rename APP', a free application available in the Windows Store, for this task."
@@ -469,7 +469,7 @@ folder under `rocBLAS\library\src\blas3\Tensile\Logic`.
 defined. Carefully review it and remove any unsupported calculations.
 
 4. **Use Your New Architecture:**
-   * In `Tensile/Common.py`, update `"CACHED_ASM_CAPS"` or the relevant entries in  `architectureMap` to reference
+    * In `Tensile/Common.py`, update `"CACHED_ASM_CAPS"` or the relevant entries in  `architectureMap` to reference
 your new `navi22` folder.
 
 **Important Notes:**
@@ -488,14 +488,14 @@ your desired GPU architecture (e.g., `gfx1031`).
 **Important Files to Modify:**
 
 * **Tensile:** Within the Tensile folder, make changes to:
-  * `CMakeLists.txt`: This file configures the build process and needs adjustments for new architectures.
-  * `AMDGPU.hpp`: Defines the architecture-specific interface.
-  * `PlaceholderLibrary.hpp`, `Predicaters.hpp`, `OclUtiles.cpp`: These files contain code related to specific
+    * `CMakeLists.txt`: This file configures the build process and needs adjustments for new architectures.
+    * `AMDGPU.hpp`: Defines the architecture-specific interface.
+    * `PlaceholderLibrary.hpp`, `Predicaters.hpp`, `OclUtiles.cpp`: These files contain code related to specific
 functionalities, which might require modifications for your target GPU.
 
 * **rocBLAS:** In the rocBLAS folder:
-  * `CMakeLists.txt`: Similar to Tensile, update this file for your new architecture.
-  * `handle.cpp`, `tensile_host.cpp`, `handle.hpp`: These files are likely involved in communication and
+    * `CMakeLists.txt`: Similar to Tensile, update this file for your new architecture.
+    * `handle.cpp`, `tensile_host.cpp`, `handle.hpp`: These files are likely involved in communication and
 interactions between rocBLAS and the GPU.
 
 **Caution:**

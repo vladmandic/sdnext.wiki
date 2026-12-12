@@ -75,8 +75,8 @@ It is also the most compute- and memory-intensive step in the pipeline.
 - *Image generation results in a black image*  
   This is usually caused by numerical instability in the VAE model combined with chosen GPU settings.
   Many VAE models are unstable at **float16** precision and need either **float32** (higher memory use) or **bfloat16** (slightly lower precision, but fewer overflows).  
-  - If your model is generating black images, try switching to **bfloat16** precision in the GPU settings.
-  - If that doesn't help, try using a custom VAE model that is more stable at lower precision.  
+    - If your model is generating black images, try switching to **bfloat16** precision in the GPU settings.
+    - If that doesn't help, try using a custom VAE model that is more stable at lower precision.  
     Such VAE may be commonly named as *fp16-fixed*
 
 - *Image generation hangs at 100%*  

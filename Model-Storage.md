@@ -73,9 +73,9 @@ All individual folder locations can be customized in: *Settings -> System Paths*
 
 - Folder with all Control models  
   *Default*: `<models>/control`  
-  - `<control>/processor`: image pre-processing models  
-  - `<control>/controlnet`: ControlNet models  
-  - ...  
+    - `<control>/processor`: image pre-processing models  
+    - `<control>/controlnet`: ControlNet models  
+    - ...  
 
 ## Other Folders
 

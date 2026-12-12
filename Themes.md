@@ -17,10 +17,10 @@ SD.Next supports two native theme engines and an option to disable theming entir
 - Available types: `standard`, `modern`, `gradio`, `huggingface`
 - If type is omitted, defaults to `standard`
 - If name is omitted, defaults to:
-  - `default` for modern
-  - `black-teal` for standard
-  - `gradio/default` for gradio
-  - `huggingface/none` for huggingface
+    - `default` for modern
+    - `black-teal` for standard
+    - `gradio/default` for gradio
+    - `huggingface/none` for huggingface
 - Extensions can also provide themes: `lobe`, `cozy-next`
 
 The selected theme appears in startup logs. For example:

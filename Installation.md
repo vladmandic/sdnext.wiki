@@ -80,9 +80,9 @@ The server is finished launching when the console shows an entry for **"Startup 
   You will see a brief loading screen, then you should be taken to the `Text` tab  
 - Adjust paths  
   You may want to adjust these settings in the `System`:`Settings` tab:  
-  - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now  
-  - Pay special attention to the `Folder with Huggingface models` and `Folder for Huggingface Cache` as they can grow to significant size  
-  - You can use `Base path` to set a common root for all paths  
+    - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now  
+    - Pay special attention to the `Folder with Huggingface models` and `Folder for Huggingface Cache` as they can grow to significant size  
+    - You can use `Base path` to set a common root for all paths  
 - Set your desired look & feel  
   You can change the theme in the `User Interface` section  
 - Save your settings  

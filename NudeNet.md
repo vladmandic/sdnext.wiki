@@ -13,9 +13,9 @@
 - Add information to image metadata
   e.g. *"NudeNet: female-face:0.86; belly:0.54"*, *NSFW: True*  
 - Censor as desired (or not):
-  - blur *(adjust block size for effect)*
-  - pixelate *(adjust block size for effect)*
-  - cover with pasty (overlay image) :)  
+    - blur *(adjust block size for effect)*
+    - pixelate *(adjust block size for effect)*
+    - cover with pasty (overlay image) :)  
     *note: RGBA image is recommended for overlays*  
 - Use as extension from UI or via CLI  
   `python nudenet.py --help`  

@@ -235,8 +235,8 @@ for example [RunPod](https://runpod.io/) or [AWS ECS](https://aws.amazon.com/ecs
 Example using [RunPod](https://runpod.io/):  
 1. Login to RunPod  
 2. Create Pod  
-   1. Select platform with desired GPU  
-   2. Edit template:  
+    1. Select platform with desired GPU  
+    2. Edit template:  
       > Container image: *username*/sdnext-cuda:latest  
       > Expose HTTP port: 7860  
 3. Deploy Pod  

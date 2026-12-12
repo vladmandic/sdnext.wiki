@@ -1,13 +1,13 @@
 # Schedulers
 
 - [Introduction](#introduction)
-  - [The Core Concept](#the-core-concept)
-  - [Speed vs Quality Trade-offs](#speed-vs-quality-trade-offs)
-  - [Model Compatibility](#model-compatibility)
+    - [The Core Concept](#the-core-concept)
+    - [Speed vs Quality Trade-offs](#speed-vs-quality-trade-offs)
+    - [Model Compatibility](#model-compatibility)
 - [Complete List](#list)
-  - [Diffusers Library](#diffusers)
-  - [SDNext Extensions](#sdnext)
-  - [RES4LYF Custom Suite](#res4lyf)
+    - [Diffusers Library](#diffusers)
+    - [SDNext Extensions](#sdnext)
+    - [RES4LYF Custom Suite](#res4lyf)
 - [Table with Capabilities](#scheduler-capabilities)
 
 ## Introduction

@@ -17,9 +17,9 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 ## Features
 
 * SDNQ is fully cross-platform, supports all GPUs, iGPUs, CPUs and NPUs and includes many quantization methods:  
-  - Supports bit rates all the way from 1-bit to 16-bit  
-  - Supports *integer*, *unsigned integer*, *floating point*, *unsigned floating point* formats and their variants  
-  - Supports 33 int-based and 143 float-based quantization schemes totaling to 176 supported quantization schemes  
+    - Supports bit rates all the way from 1-bit to 16-bit  
+    - Supports *integer*, *unsigned integer*, *floating point*, *unsigned floating point* formats and their variants  
+    - Supports 33 int-based and 143 float-based quantization schemes totaling to 176 supported quantization schemes  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs, CPUs and NPUs  
@@ -53,17 +53,17 @@ You can override this option using this environment variable: `SDNQ_USE_TORCH_CO
 ### Triton with Nvidia  
 
 * **Linux**  
-  - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+    - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
-  - Windows requires manual installation of Triton.  
+    - Windows requires manual installation of Triton.  
     Installation steps are available in the [Quantization Wiki](Quantization#triton)  
 
 ### Triton with AMD  
 
 * **Linux**  
-  - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+    - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
-  - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
+    - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
     Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA#triton)  
 
 ### Triton with Intel  
@@ -196,8 +196,8 @@ Having a working Triton or Inductor install is highly recommended.
 - **AMD**  
   Requires RDNA2 (RX 6000) or newer GPUs for INT8 matmul.  
   Requires MI300X or RDNA4 (RX 9000) for FP8 matmul.  
-  - RDNA3 (RX 7000) supports INT8 matmul but runs at the same speed as FP16.  
-  - RDNA2 (RX 6000) and older GPUs are supported via Triton with INT8 DP4A.  
+    - RDNA3 (RX 7000) supports INT8 matmul but runs at the same speed as FP16.  
+    - RDNA2 (RX 6000) and older GPUs are supported via Triton with INT8 DP4A.  
 - **Intel**  
   Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
   Intel doesn't support FP8 matmul.  

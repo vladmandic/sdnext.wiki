@@ -50,11 +50,11 @@ The allowed weight range is `[0:1]`. If a weight is above 1, the whole range is 
   A line inside a wildcard file can reference another wildcard.
 - Supports filename-only and path-based wildcards with full subfolder support  
   If wildcard is referenced as `__color__`, it looks for:
-  - file `color.txt` in *any* subfolders  
+    - file `color.txt` in *any* subfolders  
   If wildcard is referenced as `__color/__`, it looks for:
-  - folder `color` with any wildcard files inside it  
+    - folder `color` with any wildcard files inside it  
   If wildcard is referenced as `__nsp/color__`, it looks for:
-  - `color.txt` *only* in `nsp` folder inside wildcards folder  
+    - `color.txt` *only* in `nsp` folder inside wildcards folder  
 - Wildcard files can use one choice per line, or multiple choices per line separated by `|`
 
 ### Validation

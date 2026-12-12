@@ -129,8 +129,8 @@ sudo docker run -it \
 - `IPEX_ATTENTION_SLICE_RATE`: Dynamic attention slicing rate for 32-bit GPUs, in GB. Default: `0.5`.
 
 - `IPEX_FORCE_ATTENTION_SLICE`: Enables or disables dynamic attention slicing. Default: `0`.
-  - `1` will force enable dynamic attention slicing even if the GPU supports 64 bit.
-  - `-1` will force disable dynamic attention slicing even if the GPU doesn't support 64 bit.
-  - `0` will automatically enable or disable dynamic attention based on the GPU.
+    - `1` will force enable dynamic attention slicing even if the GPU supports 64 bit.
+    - `-1` will force disable dynamic attention slicing even if the GPU doesn't support 64 bit.
+    - `0` will automatically enable or disable dynamic attention based on the GPU.
 
 - `IPEXRUN`: Launches the web UI with ipexrun when set to `True`. Default: unset.

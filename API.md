@@ -74,13 +74,13 @@ You will get back a JSON dictionary with these keys:
 - `eta_relative`: an indication of time remaining relative to the current step of the generation
 - `images`: A list of base64-encoded images. The list can contain multiple images for batch generation. If `skip_current_image` is `true`, this list is empty.
 - `state`: A JSON object with these keys:
-  - `job_count`: Number of active jobs. `0` means idle.
-  - `sampling_step`: Current sampling step.
-  - `sampling_steps`: Total sampling steps for the current job.
-  - `skipped`: `true` if the current generation was skipped.
-  - `interrupted`: `true` if the current generation was interrupted.
-  - `job`: Current job ID.
-  - `job_no`: Current job number.
+    - `job_count`: Number of active jobs. `0` means idle.
+    - `sampling_step`: Current sampling step.
+    - `sampling_steps`: Total sampling steps for the current job.
+    - `skipped`: `true` if the current generation was skipped.
+    - `interrupted`: `true` if the current generation was interrupted.
+    - `job`: Current job ID.
+    - `job_no`: Current job number.
 
 A common usage pattern is to poll the progress endpoint while generation is running and stop when `progress` reaches `1`.
 You can also check that `job_count` is `0`, but note it may briefly be `0` right before a new task starts.
@@ -196,11 +196,11 @@ Control-specific fields are:
 - `height_before`: Output height (use instead of `height`)
 - `input_type`: Input mode. Set to `0` for "Control only" (txt2img + ControlNet)
 - `control`: List of ControlNet units, where each unit contains:
-  - `process`: ControlNet preprocessor, or `None`
-  - `model`: ControlNet model name
-  - `strength`: Conditioning strength from `0` to `1`
-  - `start`: When conditioning starts, from `0` (start) to `1` (end)
-  - `end`: When conditioning stops, from `0` (start) to `1` (end)
-  - `override`: Base64-encoded override image
+    - `process`: ControlNet preprocessor, or `None`
+    - `model`: ControlNet model name
+    - `strength`: Conditioning strength from `0` to `1`
+    - `start`: When conditioning starts, from `0` (start) to `1` (end)
+    - `end`: When conditioning stops, from `0` (start) to `1` (end)
+    - `override`: Base64-encoded override image
 
 After that, submit the entire request as POST to the server, and generation will start.

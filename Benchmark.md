@@ -38,10 +38,10 @@ Basic tests using UI:
   SDP is built into Torch and usually works out of the box, while xFormers requires manual install and is version-sensitive.
 - Some extensions add measurable pre/post-processing overhead even when not actively used.
 - Not worth consideration: *cuDNN*, *NHWC*, *inference mode*, *eval*
-  - cuDNN full bench finds best math algorithm for specific GPU, but default is nearly identical
-  - channels-last should better trigger tensor core utilization, but in practice results are nearly identical
-  - inference mode should offer more optimization than default `no_grad`, but in practice results are nearly identical
-  - eval mode should allow removal of some model parameters, but in practice results are nearly identical
+    - cuDNN full bench finds best math algorithm for specific GPU, but default is nearly identical
+    - channels-last should better trigger tensor core utilization, but in practice results are nearly identical
+    - inference mode should offer more optimization than default `no_grad`, but in practice results are nearly identical
+    - eval mode should allow removal of some model parameters, but in practice results are nearly identical
 - The main benefit of *BF16* over *FP16* is numerical range, not raw performance. BF16 can avoid cases where FP16 produces *NaN*.
 - Running in *FP32* causes a large performance drop (about 60%).
 - `lowvram` has a high cost because model parts are swapped in memory. `medvram` also has a noticeable cost.

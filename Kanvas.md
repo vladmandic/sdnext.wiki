@@ -13,31 +13,31 @@ with tools for upload, paste, paint, resize, crop, filters, text, outpainting, m
 ## Quick Navigation
 
 - [Kanvas](#kanvas)
-  - [At a Glance](#at-a-glance)
-  - [Quick Navigation](#quick-navigation)
-    - [Stages](#stages)
-    - [Working with Objects](#working-with-objects)
-    - [Shapes List](#shapes-list)
-    - [Text vs Image vs Inpaint](#text-vs-image-vs-inpaint)
-    - [Toolbar](#toolbar)
-    - [Overlay](#overlay)
-    - [Layer Selection](#layer-selection)
-    - [Upload / Paste / Remove / Reset](#upload--paste--remove--reset)
-    - [Undo / Redo](#undo--redo)
-    - [Opacity](#opacity)
-    - [Move / Resize](#move--resize)
-    - [Crop](#crop)
-    - [Paint](#paint)
-    - [Magic Wand](#magic-wand)
-    - [Outpaint](#outpaint)
-    - [Filters](#filters)
-    - [Text](#text)
-    - [Zoom / Scale](#zoom--scale)
-    - [Practical Tips](#practical-tips)
-    - [Settings](#settings)
-    - [Server-side Masking](#server-side-masking)
-    - [Disable Kanvas](#disable-kanvas)
-    - [Implementation](#implementation)
+    - [At a Glance](#at-a-glance)
+    - [Quick Navigation](#quick-navigation)
+        - [Stages](#stages)
+        - [Working with Objects](#working-with-objects)
+        - [Shapes List](#shapes-list)
+        - [Text vs Image vs Inpaint](#text-vs-image-vs-inpaint)
+        - [Toolbar](#toolbar)
+        - [Overlay](#overlay)
+        - [Layer Selection](#layer-selection)
+        - [Upload / Paste / Remove / Reset](#upload--paste--remove--reset)
+        - [Undo / Redo](#undo--redo)
+        - [Opacity](#opacity)
+        - [Move / Resize](#move--resize)
+        - [Crop](#crop)
+        - [Paint](#paint)
+        - [Magic Wand](#magic-wand)
+        - [Outpaint](#outpaint)
+        - [Filters](#filters)
+        - [Text](#text)
+        - [Zoom / Scale](#zoom--scale)
+        - [Practical Tips](#practical-tips)
+        - [Settings](#settings)
+        - [Server-side Masking](#server-side-masking)
+        - [Disable Kanvas](#disable-kanvas)
+        - [Implementation](#implementation)
 
 ![Image](https://github.com/user-attachments/assets/6a857a2c-313a-4bf6-9f64-b2f2b716e2fe)
 
@@ -157,8 +157,8 @@ Use **Remove** to delete the selected object.
 Kanvas maintains edit history and supports both toolbar and keyboard undo/redo:
 - **Toolbar**: Undo (`⟲`) and Redo (`⟳`)
 - **Keyboard**:
-  - Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
-  - Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
+    - Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
+    - Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
 
 History tracks structural edits (upload, remove, resize, filters, text, outpainting, stage operations) and paint/wand operations.
 

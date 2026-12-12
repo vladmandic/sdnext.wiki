@@ -87,8 +87,8 @@ For example, with 3 sections and 3 lines, each section uses one different line.
 
 - main prompt: *astronaut on the moon*  
 - section prompts:  
-  - line-1: *walking*  
-  - line-2: *jumping*  
+    - line-1: *walking*  
+    - line-2: *jumping*  
 
 The number of lines in section prompts does not need to match the number of sections.  
 If there are fewer lines than sections, prompts are interpolated to stretch across the full video duration.  

@@ -12,9 +12,9 @@ SD.Next includes built-in prompt enhancer that uses LLM to enhance your prompts:
   **Gemma-3, Qwen-2.5, Phi-4, Llama-3.2, SmolLM2, Dolphin-3**  
 - Supports custom system prompts.  
 - Supports custom models.  
-  - Load any models hosted on [huggingface](https://huggingface.co/models?pipeline_tag=text-generation)  
-  - Supports models in `huggingface` format.  
-  - Supports models in `gguf` format.  
+    - Load any models hosted on [huggingface](https://huggingface.co/models?pipeline_tag=text-generation)  
+    - Supports models in `huggingface` format.  
+    - Supports models in `gguf` format.  
 - Models are auto-downloaded on first use.  
 - Supports quantization and offloading.  
 - Advanced options: `max tokens`, `sampling`, `temperature`, `repetition penalty`.
