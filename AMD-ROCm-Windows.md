@@ -39,7 +39,7 @@ pip install torch[device-{arch}]==2.14.0+rocm10.1.0" "torchvision[device-{arch}]
 deactivate
 ```
 
-where `{arch}` should be replaced with your target device architecture, for example `gfx1201`    
+where `{arch}` should be replaced with your target device architecture, for example `gfx1201`
 For a full list of GPU names and corresponding architecture strings, refer to [documentation](https://llvm.org/docs/AMDGPUUsage.html#processors)
 
 For details, refer to [AMD Torch ROCm Install Documentation](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html?rocm-ver=10.1.0&fam=radeon&os=windows&pytorch-ver=2.14.0&i=pip&w=compute&gpu=amd-radeon-rx-9070-xt&gfx=gfx1201)

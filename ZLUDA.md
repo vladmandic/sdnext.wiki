@@ -417,24 +417,24 @@ version for your HIP programs to utilize it. Here's how:
     * `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
 your build location).
 
-   * Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
+  * Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
 path if needed).
 
-2. **Replace the Default rocBLAS:**
+1. **Replace the Default rocBLAS:**
 
-    * Copy `rocblas.dll`  to `C:\Program Files\AMD\ROCm\5.7\bin`. This is where the HIP SDK looks for it by
+   * Copy `rocblas.dll`  to `C:\Program Files\AMD\ROCm\5.7\bin`. This is where the HIP SDK looks for it by
 default.( make sure to back up the original rocblas.dll )
 
 
-3. **Place Tensile Data Files:**
+2. **Place Tensile Data Files:**
 
-    * Navigate to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\`
-    * Replace the `library` with new build ( back up the original library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
+   * Navigate to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\`
+   * Replace the `library` with new build ( back up the original library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
 
 
-4. **Test Your HIP Program:**
+3. **Test Your HIP Program:**
 
-    * Now, when you run your HIP program, it should use your newly compiled `rocblas.dll` and its associated
+   * Now, when you run your HIP program, it should use your newly compiled `rocblas.dll` and its associated
 Tensile data files.
 
 **Important Notes:**
@@ -454,16 +454,16 @@ to update two specific settings.Update the value of `" globalParameters["Support
     * Select an existing architecture folder within `rocBLAS\library\src\blas3\Tensile\Logic\asm_full` (e.g.,
 `navi21`). This will serve as a template for your new architecture.
 
-   * Create a new folder with the name of your target architecture (e.g., `navi22`).
+  * Create a new folder with the name of your target architecture (e.g., `navi22`).
 
-2. **Copy Files:**
-    * Copy all the files from your chosen template folder into your new architecture folder.
+1. **Copy Files:**
+   * Copy all the files from your chosen template folder into your new architecture folder.
 
-3. **Modify Files:**
-    * Open the copied files in a code editor (like VS Code or Visual Studio).
-    * Search for instances of `navi21` and replace them with `navi22`.
-    * Update any `gfx1030` references to `gfx1031`  (or your target GPU's identifier).
-    * Find lines containing `ISA: [10, 3, 0]` and replace them with `ISA: [10, 3, 1]`. (Remember to adjust the ISA
+2. **Modify Files:**
+   * Open the copied files in a code editor (like VS Code or Visual Studio).
+   * Search for instances of `navi21` and replace them with `navi22`.
+   * Update any `gfx1030` references to `gfx1031`  (or your target GPU's identifier).
+   * Find lines containing `ISA: [10, 3, 0]` and replace them with `ISA: [10, 3, 1]`. (Remember to adjust the ISA
 code according to your GPU)
 
    * "Rename all files within the new folder to reflect your architecture name (e.g., change 'navi21' to
@@ -478,8 +478,8 @@ folder under `rocBLAS\library\src\blas3\Tensile\Logic`.
    * **Checking Logic Files:**  The "new named logic file" is likely a critical place where these operations are
 defined. Carefully review it and remove any unsupported calculations.
 
-4. **Use Your New Architecture:**
-    * In `Tensile/Common.py`, update `"CACHED_ASM_CAPS"` or the relevant entries in  `architectureMap` to reference
+3. **Use Your New Architecture:**
+   * In `Tensile/Common.py`, update `"CACHED_ASM_CAPS"` or the relevant entries in  `architectureMap` to reference
 your new `navi22` folder.
 
 **Important Notes:**
