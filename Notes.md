@@ -85,7 +85,8 @@ SD.Next supports a range of hardware, with GPU acceleration and CPU-only executi
 - *AMD* GPUs on Windows using **ZLUDA** libraries
 - *Intel Arc* GPUs using **OneAPI** with *IPEX XPU* libraries on both *Windows and Linux*  
 - Any *CPU/GPU* or device compatible with **OpenVINO** libraries on both *Windows and Linux*  
-- *Apple M1/M2* on *OSX* using built-in support in Torch with **MPS** optimizations  
+- *Apple M1/M2* on *OSX* using built-in support in Torch with **MPS** optimizations
+- Any *GPU* with a Vulkan driver using the **Vulkan** compute backend on both *Windows and Linux*  
 
 Plus **Docker** container recipes for: [CUDA, ROCm, Intel IPEX and OpenVINO](https://vladmandic.github.io/sdnext-docs/Docker/)
 
@@ -95,7 +96,7 @@ Follow the [installation guide](https://vladmandic.github.io/sdnext-docs/Install
 
 > [!TIP]
 > For platform-specific instructions, see:  
-> [nVidia CUDA](https://vladmandic.github.io/sdnext-docs/nVidia/) | [AMD ROCm](https://vladmandic.github.io/sdnext-docs/AMD-ROCm/) | [Intel Arc XPU](https://vladmandic.github.io/sdnext-docs/Intel-ARC/) | [OpenVINO](https://vladmandic.github.io/sdnext-docs/OpenVINO/) | [ZLUDA](https://vladmandic.github.io/sdnext-docs/ZLUDA/) | [MacOS](https://vladmandic.github.io/sdnext-docs/MacOS-Python/) | [WSL](https://vladmandic.github.io/sdnext-docs/WSL/) | [Docker](https://vladmandic.github.io/sdnext-docs/Docker/)
+> [nVidia CUDA](https://vladmandic.github.io/sdnext-docs/nVidia/) | [AMD ROCm](https://vladmandic.github.io/sdnext-docs/AMD-ROCm/) | [Intel Arc XPU](https://vladmandic.github.io/sdnext-docs/Intel-ARC/) | [OpenVINO](https://vladmandic.github.io/sdnext-docs/OpenVINO/) | [ZLUDA](https://vladmandic.github.io/sdnext-docs/ZLUDA/) | [Vulkan](https://vladmandic.github.io/sdnext-docs/Vulkan/) | [MacOS](https://vladmandic.github.io/sdnext-docs/MacOS-Python/) | [WSL](https://vladmandic.github.io/sdnext-docs/WSL/) | [Docker](https://vladmandic.github.io/sdnext-docs/Docker/)
 
 ### Quick start
 

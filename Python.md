@@ -34,4 +34,5 @@ Known missing features with Python 3.13 and 3.14:
 Compute backends like `torch` and `onnxruntime` have varying support for different Python versions:
 
 - **CUDA and ROCm**: Under active development; generally good support for all Python versions
+- **Vulkan**: Actively developed; wheels currently available for Python 3.11+
 - **ZLUDA and DirectML**: Older and less actively maintained; support for newer Python versions is often delayed or unavailable

@@ -8,7 +8,7 @@ Download: <https://github.com/vladmandic/sdnext-launcher/releases>
 
 - **No setup hassles** — All dependencies bundled. `Python` and `Git` included, nothing extra to install.
 - **One-click installation** — Just download the `EXE` and run. The installer guides you through everything.
-- **Customizable setup** — Choose which GPU backend (*CUDA, ROCm, Zluda, IPex, DirectML, OpenVino*), where to install, and advanced options.
+- **Customizable setup** — Choose which GPU backend (*CUDA, ROCm, Zluda, IPex, DirectML, OpenVino, Vulkan*), where to install, and advanced options.
 - **Built-in launcher** — After installation, launch SD.Next directly from the app. No command line needed.
 - **Real-time progress** — Watch the install/launch unfold with live terminal output and helpful status updates.
 

@@ -4,7 +4,7 @@
 
 This guide covers practical ways to improve SD.Next throughput (**it/s**) across different hardware.
 
-Performance tuning is highly system-dependent. Results vary by GPU generation, VRAM size, OS, selected backend, and inference platform (CUDA, ROCm, ONNX Runtime/Olive, ZLUDA).
+Performance tuning is highly system-dependent. Results vary by GPU generation, VRAM size, OS, selected backend, and inference platform (CUDA, ROCm, ONNX Runtime/Olive, ZLUDA, Vulkan).
 
 Some combinations are unstable or incompatible on certain setups. Treat recommendations in this page as starting points, then test on your own system.
 

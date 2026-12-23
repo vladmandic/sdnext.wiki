@@ -20,3 +20,4 @@ They may still work, but require installation of older versions of dependencies 
 - [ZLUDA](ZLUDA.md)
 - [DirectML](DirectML.md)
 - [ONNX & Olive](ONNX-Runtime.md)
+- [Vulkan](Vulkan.md)

@@ -72,4 +72,4 @@ When active, the backend device string is `vulkan` (for example `vulkan:1`), vis
 
 - [Platforms](Platforms) platform overview
 - [Installation](Installation) general installation guide
-- [nVidia CUDA](nVidia) | [AMD ROCm](AMD-ROCm) | [Intel ARC](Intel-ARC) primary backends
+

@@ -121,6 +121,7 @@
 - `--use-cuda`: Force use NVIDIA CUDA backend. Enabling this flag (`True`) forces the use of the NVIDIA CUDA backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USECUDA`.
 - `--use-rocm`: Force use AMD ROCm backend. Enabling this flag (`True`) forces the use of the AMD ROCm backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USEROCM`.
 - `--use-zluda`: Force use [ZLUDA](https://github.com/vosen/ZLUDA) backend. Enabling this flag (`True`) forces the use of the AMD ROCm backend wrapped with ZLUDA. The default is `False` and you can set it to `True` using the environment variable `SD_USEZLUDA`. You should not have `torch` installed before enabling this flag.
+- `--use-vulkan`: Force use [Vulkan](Vulkan) backend. Enabling this flag (`True`) forces the use of the Vulkan compute backend via `torchvulkan` on any GPU with a Vulkan driver. The default is `False` and you can set it to `True` using the environment variable `SD_USEVULKAN`. See the [Vulkan](Vulkan) page for details.
 
 #### IPEX Environment Variables
 

@@ -48,7 +48,7 @@ Clone the repository by running following command in your desired location and t
 > nVidia CUDA, AMD ROCm, and Intel OneAPI XPU are autodetected when available  
 > all other compute backends require explicit selection on first startup  
 > For platform specific information, check out  
-> [nVidia CUDA](nVidia) | [AMD ROCm](AMD-ROCm) | [Intel Ipex](Intel-ARC) | [OpenVINO](OpenVINO) | [DirectML](DirectML) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [MacOS](MacOS-Python) | [WSL](WSL)
+> [nVidia CUDA](nVidia) | [AMD ROCm](AMD-ROCm) | [Intel Ipex](Intel-ARC) | [OpenVINO](OpenVINO) | [DirectML](DirectML) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [Vulkan](Vulkan) | [MacOS](MacOS-Python) | [WSL](WSL)
 
 ### Launch SD.Next
 
