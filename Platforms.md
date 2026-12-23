@@ -11,6 +11,7 @@ For GPU architectures, support is split between primary platforms that are activ
 - [AMD ROCm](AMD-ROCm.md)
 - [Intel ARC](Intel-ARC.md)
 - [Intel OpenVINO](OpenVINO.md)
+- [Vulkan](Vulkan.md)
 
 ## Secondary GPU architectures
 
@@ -20,4 +21,3 @@ They may still work, but require installation of older versions of dependencies 
 - [ZLUDA](ZLUDA.md)
 - [DirectML](DirectML.md)
 - [ONNX & Olive](ONNX-Runtime.md)
-- [Vulkan](Vulkan.md)

@@ -62,14 +62,10 @@ When active, the backend device string is `vulkan` (for example `vulkan:1`), vis
 
 ## Limitations
 
-- The Vulkan backend is secondary to the primary backends (CUDA, ROCm, XPU) and may be slower.
 - Not all PyTorch operations and features are accelerated on Vulkan; some may fall back or be unsupported.
 - Models that require bfloat16 (bf16) only run when the GPU reports bf16 support.
-- For the current state of features on Vulkan, see the
-  [Stability Matrix](Stability-Matrix) page.
 
 ## See also
 
 - [Platforms](Platforms) platform overview
 - [Installation](Installation) general installation guide
-
