@@ -66,7 +66,7 @@
       --use-cuda                                         Force use nVidia CUDA backend, default: False
       --use-rocm                                         Force use AMD ROCm backend, default: False
       --use-zluda                                        Force use ZLUDA, AMD GPUs only, default: False
-      --use-vulcan                                       Force use Vulcan backend, default: False
+      --use-vulkan                                       Force use Vulcan backend, default: False
       --use-xformers                                     Force use xFormers cross-optimization, default: False
 
     Diagnostics:

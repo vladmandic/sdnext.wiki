@@ -18,7 +18,7 @@ Stability Matrix installs basic requirements before starting **SD.Next** for the
 webui.bat --use-cuda --reinstall      # for nVidia CUDA
 webui.bat --use-rocm --reinstall      # for AMD ROCm
 webui.bat --use-ipex --reinstall      # for Intel XPU
-webui.bat --use-vulcan --reinstall    # for Vulcan
+webui.bat --use-vulkan --reinstall    # for Vulcan
 webui.bat --use-openvino --reinstall  # for OpenVINO
 ```
 
@@ -28,7 +28,7 @@ webui.bat --use-openvino --reinstall  # for OpenVINO
 ./webui.sh --use-cuda --reinstall      # for nVidia CUDA
 ./webui.sh --use-rocm --reinstall      # for AMD ROCm
 ./webui.sh --use-ipex --reinstall      # for Intel XPU
-./webui.sh --use-vulcan --reinstall    # for Vulcan
+./webui.sh --use-vulkan --reinstall    # for Vulcan
 ./webui.sh --use-openvino --reinstall  # for OpenVINO
 ```
 
