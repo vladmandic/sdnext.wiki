@@ -41,6 +41,7 @@ Clone the repository by running following command in your desired location and t
     --use-rocm       Use AMD ROCm backend (autodetected by default)  
     --use-ipex       Use Intel OneAPI XPU backend (autodetected by default)  
     --use-openvino   Use Intel OpenVINO backend  
+    --use-vulcan     Use Vulcan backend
     --use-zluda      Use ZLUDA  
 
 > [!NOTE]
