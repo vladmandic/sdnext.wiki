@@ -45,7 +45,7 @@ up the environment.
 Alternatively, the backend can be selected with the environment variable:
 
 ```bash
-set SD_USEVULKAN=True   # Windows
+set SD_USEVULKAN=True    # Windows
 export SD_USEVULKAN=True # Linux
 ```
 
